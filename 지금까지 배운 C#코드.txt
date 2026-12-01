@@ -1,0 +1,4986 @@
+지금까지 배운 C#코드
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace day01
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            int age;
+            string name;
+            name = "홍길동";
+            age = 1;
+            Console.WriteLine("내 나이는 " + age + "살 입니다.");
+            age = 10;
+            Console.WriteLine("나는 " + age + "살이 되었습니다. 내 이름은 " + name + " 입니다.");
+
+            //정수타입에는int 말고도 long, short, byte가 있고 long을 제외한 나머지 2개는 거의 사용하지 않는다.
+            short b = 2;
+            long c = 10000l; // long은 뒤에 항상 l 혹은 L을 붙혀줘야함.
+
+            //소수용은 double, float, decimal이 있는데 주로 사용되는건 double 이고 float 는 소수점자리가 크지 않을때 사용 가능하다.
+            float f = 10.25f; // float는 뒤에 f를 둩혀야한다, unity 혹은 게임에서 계산한다.
+            double g = 3.1415; // 가장 자주 사용한다.
+            decimal m = 10.324534m; // 사용시 뒤에 m을 붙혀야한다.
+
+            //문장형은 char, string 이 있다.
+            char n = 'a'; // char는 문자 하나밖에 지정할 수 없고 " 가 아닌 '로 지정해야한다.
+            string o = "이순신"; // string은 문자 여러개와 문장도 지정 가능하고 ' 가 아닌 "로 지정해야한다.
+
+            int ages;
+            string names;
+            ages = 20;
+            names = "홍길동";
+            Console.WriteLine("내 이름은 " + names + "이고, 나이는 " + ages + "살 입니다."); //가장 올드한 방식
+            Console.WriteLine($"내 이름은 {names}이고, 나이는 {ages}살 입니다."); // 가장 최신 방식
+            Console.WriteLine("내 이름은 {0}이고, 나이는 {1}살 입니다.", names, ages); //사실상 거의 사용하지 않는 방식
+
+            //bool은 참/거짓, true/false, t/f를 위한 타입이고, 보통 스위치를 켜거나 끄거나 할 때,
+            //탄막게임에서 캐릭터가 한방에 죽게 하기 위해서 캐릭터의 채력을 t/f로 설정한다.
+            bool hp = true;
+            if(hp)
+            {
+                Console.WriteLine("살아 있습니다.");
+            }
+
+            //var타입은 특이하게 내가 뭘 지정하기 전까지 그 어떤것도 가능하다. 그래서 가장 유용하다.
+            //하지만 역설적으로, 정해진 타입이 아니여서 햇갈리고 한번 타입이 정해지면 타입 변경이 어려워서 잘 쓰이지 않는다.
+            var q = 25;
+            var r = "Tom";
+            var s = 50.3;
+            var t = 3.14f;
+
+            //추가로 변수를 만들 땐 숫자부터 x, 띄어쓰기 x, 타입이름(ex: int string) x, 대소문자가 구분된다.
+
+            //이름: 홍길동, 나이: 37세, 직업: 도적, 레벨:24
+
+            string Name = "홍길동";
+            int Age = 37;
+            string Job = "도적";
+            int Level = 24;
+
+            Console.WriteLine($"이름: {Name}, 나이: {Age}, 직업: {Job}, 레벨: {Level}");
+
+            var Names = "홍길동";
+            var Ages = 37;
+            var Jobs = "도적";
+            var Levels = 24;
+
+            Console.WriteLine("이름: " + Names + ", 나이: " + (Ages + 17) + ", 직업: " + Jobs + ", 레벨: " + Levels);
+            Console.WriteLine("이름: " + Names + ", 나이: " + Ages + 17 + ", 직업: " + Jobs + ", 레벨: " + Levels);
+            // 괄호없이 더하면 문자로 인식해서 뒤에 붙음 ex:3717
+
+            int A = 20;
+            int B = 30;
+            Console.WriteLine($"{A} + {B} = {A + B} 입니다.");
+        }
+    }
+}
+
+using UnityEngine;
+
+public class PlayerController : MonoBehaviour
+{
+    float point_x = -6.3f;
+    float point_y = -3.3f; // 나중에 얘네 2개 Vector2로 묶어보자.
+    private int speed = 5;
+
+    Vector2 point = new Vector2(-6.3f, -3.3f);
+
+    void Start()
+    {
+        Vector2 pos = transform.position;
+        Debug.Log(pos);
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (point_x < 5)
+        {
+            //point = point + 0.001f;
+            point_x += (0.001f * speed);
+        } 
+
+        else
+        {
+            point_y += (0.001f * speed);
+        }
+        
+        Vector2 pos = new Vector2(point_x, point_y);
+        transform.position = pos;
+    }
+}
+
+using UnityEngine;
+
+public class Player2Controller : MonoBehaviour
+{
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        Vector2 move = new Vector2(0.001f, -0.001f);
+        transform.Translate(move); // Translate = 현재 좌표를 기준으로 움직이게 하는 함수, 등속운동을 하는 물체를 움직일 때 좋음.
+    }
+}
+
+using UnityEngine;
+
+public class Player3Controller : MonoBehaviour
+{
+
+    Rigidbody2D rb;
+
+    void Start()
+    {
+        rb = GetComponent<Rigidbody2D>(); //GetComponent<a> = 컴포넌트 a를 가져와라 라는 뜻, 정말 자주 쓰니 굉장히 중요하다.
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        // rb.linearVelocity = new Vector2(1, 0); 속도 변화의 방식, linearVelocity = 직선속도
+        //rb.AddForce(new Vector2(1, 0), ForceMode2D.Force); ; //rb.AddForce(방향, 방식) Force = 서서히 힘을 가하는 방식 ex) 자전거, 자동차
+        rb.AddForce(new Vector2(1, 0), ForceMode2D.Impulse); ; //Impulse = 순간적으로 빠르게 힘을 주는 방식 ex) 총알, 광선
+
+    }
+}
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace day02
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            /*int age; //선언, 변수를 지정해주는 것을 선언이라고 한다.
+            age = 20; //초기화, 우리가 아는 일반적인 초기화의 뜻이 아니라 초기의 값을 정해준다 해서 초기화라고 함.
+            //Console.WriteLine(age);
+            age = 22; //항상 위에서부터 아래로 읽기 때문에 가장 마지막에 지정된 변수를 새로 작성함.
+            //Console.WriteLine(age);
+            int age2 = 21;
+            //Console.WriteLine(age + age2);*/
+            /*char a = 'k'; //char 단일 문자 (k, 가..)를 작성할때 사용, " 가 아니라 ' 를 사용
+            float hp = 10.32f; //float 유니티에서 가장 많이 씀
+            double att = 5.448; //double 가장 광범위하게 소수를 표현 가능함
+            decimal def = 6.3m; //decimal 가장 디테일하게 소수 표현 가능
+            //Console.WriteLine("체력이 " + hp + "이고, 공격력이 " + att + "입니다"); //옛날 방식의 Console.WriteLine 작성방법
+            //Console.WriteLine($"체력이 {hp}이고, 방어력이 {def}입니다."); //가장 최신의 Console.WriteLine 작성방법*/
+
+            //int sum = age + age2;
+            //Console.WriteLine(sum);
+
+            /*float hp3;
+            //hp2 = hp + att; //double의 자리수가 더 넓기 때문에 float로 선언하면 double의 변수는 사용 불가.
+            //따라서 double을 쓸 거면 float hp3가 아니라 double hp3으로 선언하면 double과 float 더하기 가능*/
+
+            /*double hp2;
+            hp2 = hp + att;
+            Console.WriteLine(hp2);
+
+            string Job;
+            string Weapon;
+
+            Job = "기사";
+            Weapon = "검";
+
+            int JobAtk = 4;
+            int WeaponAtk = 2;
+            Console.WriteLine($"{Job}의 공격력은 {JobAtk}이고, {Weapon}의 공격력은 {WeaponAtk}일 때, '검을 든 기사의 공격력 : {JobAtk + WeaponAtk}'");*/
+
+            /*int num1;
+            int num2;
+            double num3;
+            double cal;
+            num1 = 15;
+            num2 = 37;
+            num3 = 23;
+            cal = num2 / num3;
+            Console.WriteLine(cal); //Write 줄바꿈 없이 한줄로 출력, WriteLine 줄바꿈으로 출력
+                                    //결과값을 소수로 받기 위해 결과 변수를 double로 선언해도 결과를 위한 num1, num2... 가 int로 선언됐다면
+                                    //결과값은 항상 int형식으로 나오게 됨.*/
+
+            /*int a;
+            for (a = 1; a < 10; a++)
+            {
+                if(a % 2 == 0)
+                {
+                    Console.WriteLine(a);
+                }
+
+                Console.WriteLine($"이건 a의 값: {a}");
+            }*/
+
+
+            int a = int.Parse(Console.ReadLine());
+            if(a % 2 == 1)
+            {
+                Console.WriteLine($"{a}는 홀수입니다.");
+            }
+            else
+            {
+                Console.WriteLine($"{a}는 짝수입니다.");
+            }
+         
+        }
+    }
+}
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace day02_2
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            /*int a = 3;
+
+            if(a > 4)
+            {
+                Console.WriteLine("이건 참인 조건문");
+            }
+
+            else
+            {
+                Console.WriteLine("이건 거짓인 조건문");
+            }*/
+
+            /*//내가 진행한 예재
+            int num1 = 37;
+
+            if(num1 % 2 == 1)
+            {
+                Console.WriteLine("이것은 홀수 입니다.");
+            }*/
+
+            /*int num = int.Parse(Console.ReadLine());
+            if(num % 3 == 0 || num % 4 == 0)
+            {
+                Console.WriteLine("3 또는 4의 배수입니다.");
+            }
+
+            else
+            {
+                Console.WriteLine("3 또는 4의 배수가 아닙니다.");
+            }*/
+
+            /*string id;
+            string pw;
+            id = "jamjam";
+            pw = "1234";
+            string inputid = "jamjam";
+            string inputpw = "1234";
+
+            if (inputid == id && inputpw == pw)
+            {
+                Console.WriteLine("로그인에 성공하셨습니다.");
+            }
+            else
+            {
+                Console.WriteLine("아이디와 비밀번호를 확인해 주세요");
+            }*/
+
+            /*int score = 85;
+            if(score >= 90)
+            {
+                Console.WriteLine("A등급 입니다.");
+            }
+            else if(score >= 80)
+            {
+                Console.WriteLine("B등급 입니다.");
+
+            }
+            else if(score >= 70)
+            {
+                Console.WriteLine("C등급 입니다.");
+
+            }
+            else
+            {
+                Console.WriteLine("탈락입니다.");
+
+            }*/
+
+            /*int age = int.Parse(Console.ReadLine());
+            if(age >= 20)
+            {
+                Console.WriteLine("성인 입니다.");
+            }
+            else
+            {
+                Console.WriteLine("미성년자 입니다.");
+            }*/
+
+            /*int age = int.Parse(Console.ReadLine());
+            if(age < 10)
+            {
+                Console.WriteLine("잼민이");
+            }
+
+            else if(age >= 70)
+            {
+                Console.WriteLine("노년");
+            }
+            else if(age >= 20)
+            {
+                Console.WriteLine("청년");
+            }
+            else
+            {
+                Console.WriteLine("청소년");
+            }    */
+
+            /*int age = 25;
+            bool hasti = true;
+            if(age >= 20)
+            {
+                if(hasti)
+                {
+                    Console.WriteLine("입장이 가능합니다.");
+                }
+                else
+                {
+                    Console.WriteLine("티켓이 없습니다.");
+                }
+            }
+            else
+            {
+                Console.WriteLine("성인이 아닙니다.");
+            }*/
+
+            bool SignUp = true;
+            int LuckyNum = 24;
+            if(SignUp)
+            {
+
+                Console.WriteLine("지금부터 당첨을 확인하겠습니다!");
+                Console.WriteLine(" ");
+
+                if(LuckyNum % 10 == 0)
+                {
+                    Console.WriteLine("축하합니다! 당첨되셨습니다!");
+                }
+                else
+                {
+                    Console.WriteLine("아쉽지만 다음 기회에~");
+                }
+            }
+            else
+            {
+                Console.WriteLine("회원만 조회 가능합니다.");
+            }
+        }
+    }
+}
+
+namespace day03_2
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            //for문 예재
+            /*int i;
+            int sum = 0;
+            for(i = 0; i < 101; i++)
+            {
+                sum += i;
+            }
+            Console.WriteLine(sum);*/
+
+            /*Console.WriteLine("원하시는 단의 숫자를 입력하세요.");
+            int num = int.Parse(Console.ReadLine());
+            for (int i = 1; i < 10; i++)
+            {
+                Console.WriteLine($"{num} * {i} = {num * i}");
+            }*/
+
+            //for 안에 if문
+            int sum = 0;
+            for (int i = 0;  i <= 10000; i++)
+            {
+                if(i % 2 == 0)
+                {
+                    sum += i;
+                }
+            }
+            Console.WriteLine(sum);
+
+            //for문 안에 for문
+            /*for (int i = 1; i < 10; i++)
+            {
+                Console.WriteLine($"구구단을 외자, {i}단");
+                for(int j = 1; j < 10; j++)
+                {
+                    Console.WriteLine($"{i} * {j} = {i * j}");
+                }
+            }*/
+        }
+    }
+}
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace day03
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            /*int menu = 2;
+            switch (menu)
+            {
+                case 1:
+                    Console.WriteLine("게임 시작");
+                    break;
+
+                case 2:
+                    Console.WriteLine("게임 설정");
+                    break;
+
+                case 3:
+                    Console.WriteLine("게임 종료");
+                    break;
+
+                default:
+                    Console.WriteLine("잘못된 번호를 입력하였습니다.");
+                    break;
+            }*/
+
+            /*//위 switch문을 if문으로 바꿔보기
+            int menu = 2;
+            if(menu == 1)
+            {
+                Console.WriteLine("게임 시작");
+            }
+            else if(menu == 2)
+            {
+                Console.WriteLine("게임 설정");
+            }
+            else if(menu == 3)
+            {
+                Console.WriteLine("게임 종료");
+            }
+            else
+            {
+                Console.WriteLine("잘못된 번호를 입력하였습니다.");
+            }*/
+
+            /*int score = 95;
+            switch (score) 
+            {
+                case >= 90:
+                    Console.WriteLine("A");
+                    break;
+                case >= 80:
+                    Console.WriteLine("B");
+                    break;
+                case >= 70:
+                    Console.WriteLine("C");
+                    break;
+                default:
+                    Console.WriteLine("D");
+                    break;
+            }*/
+
+            /*string name = Console.ReadLine();
+            switch(name)
+            {
+                case "마법사":
+                    Console.WriteLine("직업이 마법사 입니다.");
+                    break;
+                case "기사":
+                    Console.WriteLine("직업이 기사 입니다.");
+                    break;
+                case "도적":
+                    Console.WriteLine("직업이 도적 입니다.");
+                    break;
+                default:
+                    Console.WriteLine("선택한 직업이 없습니다.");
+                    break;
+            }*/
+
+            /*string name = Console.ReadLine();
+            switch (name)
+            {
+                case "마법사":                                   
+                case "기사":                    
+                case "도적":
+                    Console.WriteLine($"{name}을(를) 선택하셨습니다.");
+                    break;
+                default:
+                    Console.WriteLine("선택한 직업이 없습니다.");
+                    break;
+            }*/
+
+            //switch를 사용해서 계산기 만들기
+            Console.WriteLine("첫번째 숫자를 입력해주세요.");
+            double num1 = double.Parse(Console.ReadLine());
+            Console.WriteLine("원하시는 사칙연산을 입력해주세요.");
+            string cal = Console.ReadLine();
+            Console.WriteLine("두번째 숫자를 입력해주세요.");
+            double num2 = double.Parse(Console.ReadLine());
+            Console.WriteLine();
+            double result;
+            switch (cal)
+            {
+                case "+":
+                    result = num1 + num2;
+                    Console.WriteLine($"{num1} {cal} {num2} = {result}");
+                    break;
+                case "-":
+                    result = num1 - num2;
+                    Console.WriteLine($"{num1} {cal} {num2} = {result}");
+                    break;
+                case "*":
+                    result = num1 * num2;
+                    Console.WriteLine($"{num1} {cal} {num2} = {result}");
+                    break;
+                case "/":
+                    result = num1 / num2;
+                    Console.WriteLine($"{num1} {cal} {num2} = {result}");
+                    break;
+                default:
+                    Console.WriteLine("잘못된 수식입니다.");
+                    break;
+            }
+
+        }
+    }
+}
+using UnityEngine;
+
+public class Old : MonoBehaviour
+{
+
+    Vector2 move; //조작장비(조이스틱...)로부터 입력된 값을 저장할 변수
+
+    void Start()
+    {
+        
+    }
+
+    void Update()
+    {
+        /*move.x = Input.GetAxis("Horizontal");
+        move.y = Input.GetAxis("Vertical"); //천천히 숫자가 올라가서 누르면 1까지 올라간다. 
+                                              손을 때면 천천히 숫자가 내려간다.*/
+
+        /*move.x = Input.GetAxisRaw("Horizontal");
+        move.y = Input.GetAxisRaw("Vertical"); //GetAxis와는 반대로 1, -1, 0 만 나오게 하는 역할 GetAxisRaw.
+                                               //대쉬처럼 따당 눌리거나 패드의 십자키용으로 사용한다.*/
+
+        move = Vector2.zero;
+
+        if (move != Vector2.zero)
+        {
+            Debug.Log(move);
+        }
+
+        if(Input.GetAxisRaw("Horizontal") != 0)
+        {
+            Debug.Log("가로 이동 버튼 눌림");
+            move.x = Input.GetAxisRaw("Horizontal");
+        }
+
+        if(Input.GetAxisRaw("Vertical") != 0)
+        {
+            Debug.Log("새로 이동 버튼 눌림");
+            move.y = Input.GetAxisRaw("Vertical");
+        }
+
+        move = move.normalized; //정규화는 이동하는 물체를 만들 때 반드시 넣어야한다.
+
+        transform.Translate(move * 0.005f);
+    }
+}
+using UnityEngine;
+
+public class VeryOld : MonoBehaviour
+{
+
+    Vector2 pos;
+    Vector2 move = new Vector2(0,0);
+    bool flag=false;
+
+    void Start()
+    {
+        pos = transform.position;
+    }
+
+    void Update()
+    {
+
+        flag = false;
+        move.x = 0;
+        move.y = 0;
+        if (Input.GetKey(KeyCode.W))
+        {
+            Debug.Log("위로 이동 키가 눌렸음");
+            //pos.y = pos.y + 0.001f;
+            //transform.position = pos;
+            move.y += 0.001f; //여기에서 += 을 사용하면 감당이 안될 정도로 가속(현재 위치를 기준으로 y의 값이 증가하는거라
+                              //나중에 가면 0.01이 아니라 10, 100씩 증가함
+                              //원하는 결과를 나타내려면 move.y += 0.001f; 가 아니라 move.y = 0.001f; 가 되어야함.
+            flag = true;
+        }
+
+        if (Input.GetKey(KeyCode.S))
+        {
+            //Debug.Log("아래로 이동 키가 눌렸음");
+            //pos.y = pos.y - 0.001f;
+            //transform.position = pos;
+            move.y -= 0.001f;
+        }
+
+        if (Input.GetKey(KeyCode.A))
+        {
+            //Debug.Log("왼쪽으로 이동 키가 눌렸음");
+            //pos.x = pos.x - 0.001f;
+            //pos.x -= 0.001f;
+            //transform.position = pos;
+            move.x = -0.001f;
+        }
+
+        if (Input.GetKey(KeyCode.D))
+        {
+            //Debug.Log("오른쪽으로 이동 키가 눌렸음");
+            //pos.x = pos.x + 0.001f;
+            //pos.x += 0.001f;
+            //transform.position = pos;
+            move.x = 0.001f;
+        }
+
+        //transform.position = pos;
+        transform.Translate(move);
+    }
+}
+using UnityEngine;
+using UnityEngine.Rendering.Universal.Internal;
+using UnityEngine.InputSystem;
+
+public class CarController : MonoBehaviour
+{
+
+    //구형 입력체계용 변수 및 불러오기
+    private float speed = 10f; //전진 및 후진 속도
+    private float turn_speed = 40f; //회전속도
+    float forward_input; //전진 및 후진 입력값
+    float hori_input; //좌우 입력값
+
+    //신형 입력체계용 변수 및 불러오기
+    public InputActionAsset IAA;
+    InputActionMap player;
+    InputAction move;
+    Vector2 input_move;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        player = IAA.FindActionMap("Player");
+        move = player.FindAction("Move");
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        // <<구형 입력처리 OLD)
+        /*hori_input = Input.GetAxis("Horizontal");
+        forward_input = Input.GetAxis("Vertical");
+
+        transform.Translate(Vector3.forward * Time.deltaTime * speed * forward_input);
+        if(forward_input != 0)
+        {
+            transform.Rotate(Vector3.up * Time.deltaTime * turn_speed * hori_input);
+        }*/
+
+        //<<신형 입력처리 NEW>>
+        input_move = move.ReadValue<Vector2>();
+
+        forward_input = input_move.y;
+        transform.Translate(Vector3.forward * Time.deltaTime * speed * forward_input);
+
+        hori_input = input_move.x;
+        transform.Rotate(Vector3.up * Time.deltaTime * turn_speed * hori_input);
+    }
+
+}
+using UnityEngine;
+
+public class CameraController : MonoBehaviour
+{
+    public GameObject car;
+    public Vector3 offset = new Vector3(0, 7, -10);
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update() //컴퓨터 상황에 따라 갱신 주기를 가짐
+    {
+        //Debug.Log("Update 실행");
+    }
+
+    void LateUpdate() //항상 Update 이후에 실행, 따라가는 애를 만들 때 씀
+    {
+        transform.position = car.transform.position + offset;
+        //Debug.Log("LateUpdate 실행");
+    }
+
+    private void FixedUpdate() //컴퓨터 상황을 무시하고 일정한 갱신 주기를 가짐
+    {
+        //Debug.Log("FixedUpdate 실행");
+    }
+}
+using UnityEngine;
+
+public class CameraMovement : MonoBehaviour
+{
+    public GameObject player;
+    public Vector3 offset = new Vector3(0, 8, -8);
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void LateUpdate()
+    {
+        transform.position = player.transform.position + offset;
+    }
+}
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerMove : MonoBehaviour
+{
+    public InputActionAsset IAA;
+    InputActionMap player;
+    InputAction move;
+    public float speed = 10f;
+    float ver_input;
+    float hor_input;
+
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        player = IAA.FindActionMap("Player");
+        move = player.FindAction("Move");
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        Vector2 input = move.ReadValue<Vector2>();
+        ver_input = input.x;
+        transform.Translate(Vector3.right * Time.deltaTime * speed * ver_input);
+
+        hor_input = input.y;
+        transform.Translate(Vector3.forward * Time.deltaTime * speed * hor_input);
+    }
+}
+namespace day04
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            /*int age = 40;
+            if (age <= 19 && age >= 10)
+            {
+                Console.WriteLine("10대 입니다.");
+            }
+            else if(age < 30)
+            {
+                Console.WriteLine("20대 입니다.");
+            }
+            else if (age < 40)
+            {
+                Console.WriteLine("30대 입니다.");
+            }
+            else
+            {
+                Console.WriteLine("중년입니다.");
+            }*/
+
+            int score = int.Parse(Console.ReadLine());
+            if (score >= 70 && score <= 79)
+            {
+                Console.WriteLine("C등급");
+            }
+            else if (score >= 80 && score <= 89)
+            {
+                Console.WriteLine("B등급");
+            }
+            else if (score >= 90)
+            {
+                Console.WriteLine("A등급");
+            }
+            else
+            {
+                Console.WriteLine("재시험");
+            }
+        }
+    }
+}
+namespace day05
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            /*while (true)
+            {
+                Console.WriteLine("원하는 단을 입력하세요.");
+                int dan = int.Parse(Console.ReadLine());
+                Console.WriteLine("");
+
+                if (dan == 0)
+                {
+                    Console.WriteLine("프로그램을 정말 종료하시겠습니까? Y/N");
+                    
+                    string decide = Console.ReadLine();
+                    if (decide == "y" || decide == "Y")
+                    {
+                        Console.WriteLine("프로그램을 종료합니다.");
+                        break;
+                    }
+                    else
+                    {
+                        continue;
+                    }
+                    
+                }
+
+                for (int i = 1; i <= 9; i++)
+                {
+                    Console.WriteLine($"{dan} X {i} = {dan * i}");
+                }
+                Console.WriteLine("");
+            }*/
+
+            /*int dan;
+            for (dan = 2; dan <= 9; dan++)
+            {
+                if (dan % 2 == 0)
+                {
+                    for (int i = 1; i <= 9; i++)
+                    {
+                        Console.WriteLine($"{dan} X {i} = {dan * i} ___ 짝수");
+                    }
+                }
+                else
+                {
+                    for (int i = 1; i <= 9; i++)
+                    {
+                        Console.WriteLine($"{dan} X {i} = {dan * i} ___ 홀수");
+                    }
+                }
+                
+                Console.WriteLine();
+            }*/
+
+            /*int num1 = int.Parse(Console.ReadLine());
+            int num2 = int.Parse(Console.ReadLine());
+
+            int i;
+            int j;
+
+            for (i = num1; i <= num2; i++)
+            {
+                for (j = 1; j <= 9; j++)
+                {
+                    Console.WriteLine($"{i} X {j} = {j * i}");
+                }
+            }*/
+
+            int dan;
+            for (dan = 2; dan <= 9; dan++)
+            {
+                int sum = 0;
+                for (int i = 1; i <= 9; i++)
+                {
+                    int num = dan * i;
+                    sum = sum + num;
+                    if(sum <= 90)
+                    {
+                        Console.WriteLine($"{dan} X {i} = {dan * i}");
+                    }  
+                }
+                Console.WriteLine();
+            } 
+        }
+    }
+}
+using UnityEngine;
+
+public class PlayerController : MonoBehaviour
+{
+    Rigidbody rb;
+    public bool isGround = true;
+    public bool isGameOver = false;
+    Animator ani;
+    public ParticleSystem explosion;
+    public ParticleSystem dirt;
+
+    //효과음 재생처리용 변수
+    public AudioClip crash_sound; //충돌 소리
+    public AudioClip jump_sound; //점프 소리
+    AudioSource speaker; //소리를 재생할 스피커
+
+    void Start()
+    {
+        //상대좌표 이동방식
+        //transform.Translate(new Vector3(0, 100, 0));
+        //절대좌표 이동방식
+        //transform.position = new Vector3(0, 100, 0);
+        //물리력 처리 이동방식
+        rb = GetComponent<Rigidbody>();
+        Physics.gravity *= 2f; //게임 월드 자체의 중력계수를 변경하는 코드
+        ani = GetComponent<Animator>();
+        speaker = GetComponent<AudioSource>();
+    }
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space) == true && isGround == true && isGameOver != true)
+        {
+            speaker.PlayOneShot(jump_sound, 1.0f); //AudioSource.PlayOneShot(오디오클립, 볼륨): 한번 소리를 틀어주는 기능
+            rb.AddForce(Vector3.up * 15, ForceMode.Impulse);
+            isGround = false;
+            ani.SetTrigger("Jump_trig");
+            // ani.SetFloat("Speed_f", 1.25f);
+            // ani.SetBool("Static_b", false);
+            dirt.Stop();
+        }
+    }
+
+    void OnCollisionEnter(Collision collision) //trigger 없이 충돌 감지
+    {
+        if (collision.gameObject.CompareTag("Ground") == true)
+        {
+            isGround = true;
+            Debug.Log("바닥과 충돌");
+            dirt.Play();
+        }
+        else if (collision.gameObject.CompareTag("Box") == true)
+        {
+            speaker.PlayOneShot(crash_sound, 1.0f);
+            isGameOver = true;
+            ani.SetInteger("DeathType_int", 2);
+            ani.SetBool("Death_b", true);
+            explosion.Play();
+            dirt.Stop();
+        }
+    }
+}
+using UnityEngine;
+
+public class SpawnManager : MonoBehaviour
+{
+    public GameObject prefab;
+    PlayerController pc;
+
+    void Start()
+    {
+        InvokeRepeating("SpawnTest", 2, 2);
+        pc = GameObject.Find("Player").GetComponent<PlayerController>();
+    }
+
+    void Update()
+    {
+        
+    }
+
+    void SpawnTest()
+    {
+        if (pc.isGameOver == false)
+        {
+            Instantiate(prefab, transform.position, prefab.transform.rotation);
+        }
+    }
+}
+using UnityEngine;
+
+public class Move : MonoBehaviour
+{
+    public float speed = 10f;
+
+    //GameObject player;
+    PlayerController pc;
+    //bool isGamevOver;
+
+    void Start()
+    {
+        //player = GameObject.Find("Player");
+        //pc = player.GetComponent<PlayerController>();
+        //isGamevOver = pc.isGamevOver;
+        //isGamevOver = GameObject.Find("Player").GetComponent<PlayerController>().isGamevOver;
+        pc = GameObject.Find("Player").GetComponent<PlayerController>();
+    }
+
+    void Update()
+    {
+        if (pc.isGameOver == false)
+        {
+            transform.Translate(Vector3.left * speed * Time.deltaTime);
+        }
+
+        if (transform.position.y < -1)
+        {
+            Destroy(gameObject);
+        }
+    }
+}
+using UnityEngine;
+
+public class BackRepeat : MonoBehaviour
+{
+    Vector3 startPos; //배경그림의 시작 좌표
+    float colli_size_x; //배경그림의 가로 길이
+
+    void Start()
+    {
+        startPos = transform.position;
+        colli_size_x = GetComponent<BoxCollider>().size.x; //크기를 알 수 없는 사물의 크기를 제는 코드
+        Debug.Log(colli_size_x);
+    }
+
+    void Update()
+    {
+        if(transform.position.x < startPos.x - colli_size_x / 2)
+        {
+            transform.position = startPos;
+        }
+    }
+}
+using UnityEngine;
+
+public class DestroyController : MonoBehaviour
+{
+    void Start()
+    {
+        
+    }
+
+    void Update()
+    {
+        if (transform.position.z > 25)
+        {
+            Destroy(gameObject);
+            //GameObject : 게임오브젝트를 담을 수 있는 규격
+            //gameObject : 해당 스크립트가 부여된 오브젝트
+        }
+
+        else if(transform.position.z < -15)
+        {
+            Destroy(gameObject);
+        }
+    }
+}
+using UnityEngine;
+
+public class MoveObject : MonoBehaviour
+{
+    public float speed = 6;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        transform.Translate(Vector3.forward * Time.deltaTime * speed);
+    }
+}
+using UnityEngine;
+
+public class PlayerController : MonoBehaviour
+{
+
+    float hori_input;
+    float vert_input;
+    public float speed = 15f;
+    public GameObject food_tool;
+
+    void Start()
+    {
+        
+    }
+
+    void Update()
+    {
+        hori_input = Input.GetAxis("Horizontal");
+        vert_input = Input.GetAxis("Vertical");
+        transform.Translate(Vector3.right * hori_input * Time.deltaTime * speed);
+        transform.Translate(Vector3.forward * vert_input * Time.deltaTime * speed);
+
+        if (transform.position.x < -15)
+        {
+            transform.position = new Vector3(-15, 0, transform.position.z);
+        }
+
+        if (transform.position.x > 15)
+        {
+            transform.position = new Vector3(15, 0, transform.position.z);
+        }
+
+        if (transform.position.z < 0)
+        {
+            transform.position = new Vector3(transform.position.x, 0, 0);
+        }
+
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            Instantiate(food_tool, transform.position, food_tool.transform.rotation);
+        }
+    }
+}
+using UnityEngine;
+
+public class ColliController : MonoBehaviour
+{
+    void OnTriggerEnter(Collider other)
+    {
+        Destroy(gameObject);
+        Destroy(other.gameObject);
+    }
+}
+using UnityEngine;
+
+public class SpawnManager : MonoBehaviour
+{
+    public GameObject[] animal;
+
+    void Start()
+    {
+        InvokeRepeating("Spawn", 3, 1);
+        //InvokeReapeating("동작이름", 시작까지의 시간, 반복시간);
+    }
+
+    void Update()
+    {
+
+    }
+
+    void Spawn()
+    {
+        int rand = Random.Range(0, animal.Length);
+        int pos = Random.Range(-15, 16);
+        Instantiate(animal[rand], new Vector3(pos, 0, 23), animal[rand].transform.rotation);
+    }
+}
+
+study 09
+using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+public class GameManager : MonoBehaviour
+{
+    public List<GameObject> targets;
+    public TextMeshProUGUI gameOverText;    //게임오버 문자 표시
+    public Button restartBtn;               //리스타트 버튼 문자 표시
+    public TextMeshProUGUI scoreText;       //점수 표시
+    int score = 0;                          //실제 점수
+    public bool isGameActive;        //게임이 동작해야하는지 여부
+
+    void Start()
+    {
+
+    }
+
+    public void StartGame(float diff)
+    {
+        isGameActive = true;
+        score = 0;
+        SetScore(0);
+        //StartCoroutine(SpawnManager()); 코루틴 실행용 방식
+        InvokeRepeating("SpawnTarget", 1, 1 / diff); //기존 방식
+        gameOverText.gameObject.SetActive(false);
+        restartBtn.gameObject.SetActive(false);
+    }
+
+    void DummyRestart()
+    {
+        InvokeRepeating("SpawnTarget", 1, 1);
+    }
+
+    void Update()
+    {
+        
+    }
+
+    //코루틴(Coroutine)
+    /*IEnumerator SpawnManager()
+    {
+        while(true)
+        {
+            yield return new WaitForSeconds(1);
+            int index = Random.Range(0, targets.Count);
+            Instantiate(targets[index]);
+        }
+    }*/
+
+    void SpawnTarget()
+    {
+        if(isGameActive == true)
+        {
+            int index = Random.Range(0, targets.Count);
+            Instantiate(targets[index]);
+        }
+    }
+
+    public void SetScore(int plus)
+    {
+        score += plus;                      //점수를 변경하는 코드
+        scoreText.text = "Score : " + score;    //점수를 적는 코드
+    }
+
+    public void GameOver()
+    {
+        gameOverText.gameObject.SetActive(true);
+        restartBtn.gameObject.SetActive(true);
+        isGameActive = false;
+        //CancelInvoke("SpawnTarget"); InvokeRepeating을 끄는 함수
+    }    
+
+    public void RestartGame()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name); //현재 씬을 다시 불러오는 효과
+        //SceneManager.LoadScene(씬의 이름)
+        //SceneManager.GetActiveScene().name : 지금 활성화되어있는 씬을 가져옴, 여기서는 Prototype 5
+    }
+}
+using UnityEngine;
+using TMPro;
+
+public class Target : MonoBehaviour
+{
+    Rigidbody rb;
+    float minSpeed = 12.0f;
+    float maxSpeed = 16.0f;
+    float xRange = 4.0f;
+    float spinSpeed = 5.0f;
+    GameManager gm;
+    public ParticleSystem boom; //폭발 효과
+
+    void Start()
+    {
+        gm = GameObject.Find("GameManager").GetComponent<GameManager>();
+        rb = GetComponent<Rigidbody>();
+        rb.AddTorque(RandomTroque(spinSpeed), RandomTroque(spinSpeed), RandomTroque(spinSpeed), ForceMode.Impulse);
+        //rb.AddTorque(x축 방향 힘, y축 방향 힘, z축 방향 힘, 힘의 강도)
+
+        rb.AddForce(RandomForce(), ForceMode.Impulse);
+        transform.position = RandomPosition();
+    }
+
+    Vector3 RandomForce()
+    {
+        return Vector3.up* Random.Range(minSpeed, maxSpeed);
+    }
+
+    float RandomTroque(float test)
+    {
+        return Random.Range(-test, test + 1);
+    }
+
+    Vector3 RandomPosition()
+    {
+       return new Vector3(Random.Range(-xRange, xRange), 0, 0);
+    }
+
+    void Update()
+    {
+        
+    }
+
+    void OnMouseDown()                      //마우스로 물건을 클릭한 경우
+    {
+        if (gm.isGameActive == true)
+        {
+            //파티클 폭발 구현 위치
+            Instantiate(boom, gameObject.transform.position, gameObject.transform.rotation);
+            Destroy(gameObject);
+            if (gameObject.CompareTag("Bad") == false)
+            {
+                gm.SetScore(10);
+            }
+
+            if (gameObject.CompareTag("Bad") == true)
+            {
+                gm.GameOver();
+            }
+        }
+            
+    }
+
+    void OnTriggerEnter(Collider other)     //하단 센서에 물건이 떨어진 경우
+    {
+        Destroy(gameObject);
+        if(gameObject.CompareTag("Bad") == false)
+        {
+            gm.GameOver();
+        }
+    }
+}
+using UnityEngine;
+using UnityEngine.UI;
+
+public class Difficulty : MonoBehaviour
+{
+    Button btn;
+    GameManager gm;
+    public float difficulty;
+
+    void Start()
+    {
+        btn = GetComponent<Button>();
+        btn.onClick.AddListener(SetDifficulty);
+        gm = GameObject.Find("GameManager").GetComponent<GameManager>();
+    }
+
+    void Update()
+    {
+        
+    }
+
+    void SetDifficulty()
+    {
+        Debug.Log(difficulty);
+        GameObject.Find("TitleScreen").SetActive(false);
+        gm.StartGame(difficulty);
+    }
+}
+day06
+namespace day06
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            //배열
+            /*int[] scores = new int[5];
+            scores[0] = 90;
+            scores[1] = 86;
+            scores[2] = 97;
+
+            string[] names = { "철수", "영희", "민수", "상훈", "민지"};
+            console.writeline($"{scores[0]} : {names[0]}");
+            console.writeline($"{scores[1]} : {names[1]}");
+            console.writeline($"{scores[2]} : {names[2]}");
+
+            for (int i = 0; i < scores.Length; i++)
+            {
+                Console.WriteLine($"{names[i]} : {scores[i]}");
+            }*/
+
+
+            //배열 안에 숫자의 합, 평균 구하기
+            /*int[] scores = new int[5];
+            scores[0] = 87;
+            scores[1] = 94;
+            scores[2] = 73;
+            scores[3] = 92;
+            scores[4] = 79;
+            int sum = 0;
+
+            for (int i = 0; i < scores.Length; i++)
+            {
+                sum += scores[i];
+            }
+
+            Console.WriteLine(sum);
+            Console.WriteLine(sum / scores.Length);*/
+
+            //배열 안에 숫자들을 비교해서 제일 큰 수를 맨 앞으로 놓기
+            /*int[] scores = {  587, 59, 94, 64, 79 };
+            int max = scores[0];
+            int min = scores[0];
+            for (int i = 1; i < scores.Length; i++)
+            {
+                if (scores[i] > max)
+                {
+                    max = scores[i]; //최대값
+                }
+
+                if (scores[i] < min)
+                {
+                    min = scores[i]; //최소값
+                }
+            }
+            Console.WriteLine(max);
+            Console.WriteLine(min);*/
+
+            //리스트
+            /*List<int> scores = new List<int>();
+            scores.Add(80);
+            scores.Add(90);
+
+            List<string> names = new List<string>();
+            names.Add("철수");
+            names.Add("영희");
+
+            //Console.WriteLine(names.Count);
+
+            names.Add("민수");
+            names.Remove("철수");
+            names.RemoveAt(0);
+            names.Clear();
+
+            foreach(string na in names)
+            {
+                Console.WriteLine(na);
+            }*/
+
+            //배열 : 크기 고정, 값도 인데스에 저장, Length로 갯수 확인, 개별 삭제 불편, for문을 주로 사용해서 필요한 정보 뽑음
+            //리스트 : 크기 유동적(자동 증감), 값은 Add로 추가, Remove, RemoveAt을 활용해서 각 데이터 삭제 가능, Count로 갯수 확인, foreach문을 사용해서 필요한 정보 뽑음
+
+            //foreach(자료형 변수명 in 배열 혹은 리스트 이름), 그 대신 배열[i]를 사용할 수 없음, 값 변동이 안됨. 
+            /*int[] numbers = new int[3];
+            numbers[0] = 80;
+            numbers[1] = 79;
+            numbers[2] = 91;
+            int sum = 0;
+            int max = numbers[0];
+            foreach(int num in numbers)
+            {
+                if(num > max)
+                {
+                    max = num;
+                }
+                //num = 100, number[1] = 100; 이런건 foreach문에서 사용이 불가능하다, 대신에 리스트나 배열 안에 있는 처음부터 끝까지 다 가져오는건 훨씬 더 간편하다.
+            }
+            Console.WriteLine(max);*/
+
+            /*List<string> names = new List<string>();
+            names.Add("숙이");
+            names.Add("철수");
+            names.Add("영희");
+            names.Add("민수");
+            names.Add("철수");
+            
+            foreach(string na in names)
+            {
+                if (na == "영희")
+                {
+                    Console.WriteLine("영희가 맞습니다");
+                }
+
+                else
+                {
+                    Console.WriteLine("영희가 아닙니다.");
+                }
+            }*/
+
+            //학생 점수 관리 프로그램
+            //1. 1을 누르면 추가가 된다.
+            //2. 2를 누르면 목록이 나온다.
+            //3. 3을 누르면 평균이 나온다.
+            //4. 4를 누르면 종료가 된다.
+
+            bool key = true;
+            List<int> scores = new List<int>(); //리스트 생성
+
+            while (key)
+            {
+                Console.WriteLine("원하시는 기능의 숫자를 입력해주세요.");
+                Console.WriteLine("1. 추가 2. 목록 3. 평균 4. 삭제 0. 종료");
+                Console.Write("선택 : ");
+                int menu = int.Parse(Console.ReadLine());
+
+                if(menu == 1)
+                {
+                    Console.Write("점수를 입력해주세요 : ");
+                    scores.Add(int.Parse(Console.ReadLine()));
+                }
+                else if(menu == 2)
+                {
+                    foreach(int score in scores)
+                    {
+                        Console.WriteLine(score);
+                    }
+                }
+                else if(menu == 3)
+                {
+                    if(scores.Count == 0)
+                    {
+                        Console.WriteLine("점수가 존재하지 않습니다.");
+                        continue;
+                    }
+                    int sum = 0;
+                    foreach (int score in scores)
+                    {
+                        sum += score;
+                    }
+                    Console.WriteLine($"평균 : {sum / scores.Count}");
+                }
+                else if(menu == 4)
+                {
+                    Console.Write("몇번째 점수를 삭제하시겠습니까? : ");
+                    int num = int.Parse(Console.ReadLine());
+                    scores.RemoveAt(num - 1);
+                }
+                else if(menu == 0)
+                {
+                    key = false;
+                }
+            }
+
+        }
+    }
+}
+day07
+namespace day07
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            //배열과 리스트 복습
+            /*int[] nums = new int[3];
+            nums[0] = 1;
+
+            List<int> scores = new List<int>();
+            scores.Add(90);*/
+
+            /*Console.Write("이름을 입력해 주세요 : ");
+            string name = Console.ReadLine();
+            Console.Write("나이를 입력해 주세요 : ");
+            int age = int.Parse(Console.ReadLine());
+            Hello(name, age); //메서드 명(); : 메서드 호출 (실행)*/
+
+            //메소드를 사용한 간단한 계산기
+            /*Console.WriteLine("1. 덧셈 2. 뺄셈 3. 곱셈 4. 나눗셈 중 선택하세요.");
+            int key = int.Parse(Console.ReadLine());
+            if (key == 1)
+            {
+                Console.WriteLine("원하시는 두 수를 입력해주세요.");
+                int a = int.Parse(Console.ReadLine());
+                int b = int.Parse(Console.ReadLine());
+
+                Add(a, b);
+
+            }
+            if (key == 2)
+            {
+                Console.WriteLine("원하시는 두 수를 입력해주세요.");
+                int a = int.Parse(Console.ReadLine());
+                int b = int.Parse(Console.ReadLine());
+
+                Sub(a, b);
+
+            }
+            if (key == 3)
+            {
+                Console.WriteLine("원하시는 두 수를 입력해주세요.");
+                int a = int.Parse(Console.ReadLine());
+                int b = int.Parse(Console.ReadLine());
+
+                Mul(a, b);
+
+            }
+            if (key == 4)
+            {
+                Console.WriteLine("원하시는 두 수를 입력해주세요.");
+                int a = int.Parse(Console.ReadLine());
+                int b = int.Parse(Console.ReadLine());
+
+                Div(a, b);
+
+            }*/
+
+            //void가 아닌 return을 받는 메소드
+            /*int num = mama(20, 10);
+            Console.WriteLine(num);*/
+
+            //메소드에 배열을 넣어서 활용 가능
+            /*int[] scores = { 20, 70, 90 };
+            int avg = arraympa(scores);
+            Console.WriteLine(avg);*/
+
+            //리스트도 활용 가능
+            /*List<int> scores = new List<int>();
+            scores.Add(28);
+            scores.Add(36);
+            scores.Add(54);
+            listmpa(scores);*/
+
+            Console.Write(" 1.덧셈 2.뺄셈 3.곱셈 4.나눗셈 중 선택해 주세요 : ");
+            //string name1 = Console.ReadLine();
+            string cal = Console.ReadLine();
+            Console.Write("수를 입력해 주세요 : ");
+            int a = int.Parse(Console.ReadLine());
+            Console.Write("수를 입력해 주세요 : ");
+            int b = int.Parse(Console.ReadLine());
+
+            pppp(cal, a, b);
+        }
+
+        static void Hello(string name, int age)
+        {
+            Console.WriteLine("안녕하세요.");
+            Console.WriteLine($"제 이름은 {name} 이고 제 나이는 {age}살 입니다.");
+            Console.WriteLine("잘 부탁드립니다.");
+        }
+
+        static void Goodbye()
+        {
+            Console.WriteLine("안녕히 가세요.");
+            Console.WriteLine("저는 떠납니다.");
+            Console.WriteLine("여러분들도 행복하세요.");
+        }
+
+        static void Add(int a, int b)
+        {
+            Console.WriteLine(a + b);
+        }
+
+        static void Sub(int a, int b)
+        {
+            Console.WriteLine(a - b);
+        }
+
+        static void Mul(int a, int b)
+        {
+            Console.WriteLine(a * b);
+        }
+        
+        static void Div(int a, int b)
+        {
+            Console.WriteLine(a / b);
+        }
+
+        static void mama(int a, int b)
+        { 
+            Console.WriteLine(a - b);
+        }
+
+        static int arraympa(int[] scores)
+        {
+            int sum = 0;
+            foreach(int score in scores)
+            {
+                sum += score;
+            }
+            return sum / scores.Length;
+        }
+        static void listmpa(List<int> scores)
+        {
+            int sum = 0;
+            foreach (int score in scores)
+            {
+                Console.WriteLine(score);
+            }
+        }
+
+        static void pppp(string a, int b, int c)
+        {
+            if (a == "1")
+            {
+                Add(b, c);
+            }
+            else if (a == "2")
+            {
+                Sub(b, c);
+            }
+            else if (a == "3")
+            {
+                Mul(b, c);
+            }
+            else if (a == "4")
+            {
+                Div(b, c);
+            }
+            else
+            {
+                Console.WriteLine("잘못된 옵션입니다.");
+            }
+        }
+    }
+}
+namespace day07_2
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            //지금까지 배운 내용을 활용하여 계산기 만들기
+            Console.Write("원하시는 사칙연산 기호를 넣어주세요 : ");
+            string Symbol = Console.ReadLine();
+            Console.WriteLine("첫번째 숫자를 작성해주세요");
+            float num1 = float.Parse(Console.ReadLine());
+            Console.WriteLine("두번째 숫자를 작성해주세요");
+            float num2 = float.Parse(Console.ReadLine());
+
+            Result(Symbol, num1, num2);
+        }
+
+        static void Add(float a, float b)
+        {
+            Console.WriteLine($"두 수의 합은 {a + b}입니다.");
+        }
+
+        static void Sub(float a, float b)
+        {
+            Console.WriteLine($"두 수의 차는 {a - b}입니다.");
+        }
+
+        static void Mul(float a, float b)
+        {
+            Console.WriteLine($"두 수의 곱은 {a * b}입니다.");
+        }
+
+        static void Div(float a, float b)
+        {
+            Console.WriteLine($"두 수를 나누면 {a / b}입니다.");
+        }
+
+        static void Result(string a, float b, float c)
+        {
+            if (a == "+")
+            {
+                Add(b, c);
+            }
+            else if (a == "-")
+            {
+                Sub(b, c);
+            }
+            else if (a == "*")
+            {
+                Mul(b, c);
+            }
+            else if (a == "/")
+            {
+                Div(b, c);
+            }
+            else
+            {
+                Console.WriteLine("정확한 사칙연산 기호를 넣어주세요.");
+            }
+        }
+    }
+}
+study10
+using UnityEngine;
+using UnityEngine.UIElements;
+
+public class UIController : MonoBehaviour
+{
+    PanelRenderer renderer;
+    VisualElement root;
+    public GameObject sphere;
+    Button btn1;
+    Button btn2;
+
+    void Start()
+    {
+        renderer = GetComponent<PanelRenderer>();
+        renderer.RegisterUIReloadCallback(OnUiReload);
+    }
+    //변경 가능성 있음, 해당 방식이 구현되지 않을 가능성 농후함
+
+    void OnUiReload(PanelRenderer penelRenderer, VisualElement root, int version)
+    {
+        this.root = root;
+        btn1 = root.Q<Button>("Btn1");
+        btn2 = root.Q<Button>("Btn2");
+
+        btn1.clicked += Show;
+        btn2.clicked += Hide;
+    }
+
+    void Update()
+    {
+        
+    }
+
+    void Show()
+    {
+        Debug.Log("공 나타나게 할거임");
+       sphere.SetActive(true);
+    }
+
+    void Hide()
+    {
+        sphere.SetActive(false);
+    }
+}
+study11
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerController : MonoBehaviour
+{
+    Animator ani;
+    public InputActionAsset IAA;
+    InputActionMap player;
+    InputAction move;
+
+    void Start()
+    {
+        player = IAA.FindActionMap("Player");
+        move = player.FindAction("Move");
+        ani = GetComponent<Animator>();
+        /*ani.SetBool("Test", true);
+        ani.SetFloat("Speed", 5.1f);*/
+    }
+
+    void Update()
+    {
+            if(move.IsPressed() == true)
+            {
+                Running();
+            }
+            if(move.WasReleasedThisFrame() == true)
+            {
+                ani.SetFloat("Speed", 0f);
+                ani.SetBool("Test", false);
+            }
+    }
+
+    void Running()
+    {
+        if (move.ReadValue<Vector2>().x > 0)
+        {
+            gameObject.transform.rotation = Quaternion.Euler(0, 0, 0);
+        }
+        else if (move.ReadValue<Vector2>().x < 0)
+        {
+            gameObject.transform.rotation = Quaternion.Euler(0, 180, 0);
+        }
+        ani.SetBool("Test", true);
+        ani.SetFloat("Speed", 5.1f);
+    }
+}
+study12
+using UnityEngine;
+
+[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(SpriteRenderer))]
+[RequireComponent(typeof(Animator))]
+public class PlayerController : MonoBehaviour
+{
+    [Header("애니메이션 스피드 세팅")]
+    [SerializeField] private float targetSpeed = 5f;       // 입력 시 도달할 최대 가상 속도 (3 초과)
+    [SerializeField] private float acceleration = 15f;     // 애니메이션 속도 증가율
+    [SerializeField] private float deceleration = 20f;     // 애니메이션 속도 감소율
+
+    [Header("물리 이동 및 점프 세팅 (AddForce)")]
+    [SerializeField] private float moveForce = 45f;        // 좌우 가속 힘
+    [SerializeField] private float maxSpeed = 6f;          // Rigidbody 최대 수평 이동 속도
+    [SerializeField] private float jumpForce = 12f;        // 점프 임펄스 힘
+
+    [Header("이동 제한 영역 (화면 경계)")]
+    [SerializeField] private float minX = -8f;
+    [SerializeField] private float maxX = 8f;
+    [SerializeField] private float minY = -4f;
+    [SerializeField] private float maxY = 4f;
+
+    private Rigidbody2D rb;
+    private SpriteRenderer spriteRenderer;
+    private Animator anim;
+
+    private float currentSpeed; // 실제 Animator에 전달할 Speed 값
+    private float horizontalInput;
+    private bool jumpRequested;
+    private bool isGrounded;
+
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        anim = GetComponent<Animator>();
+    }
+
+    private void Update()
+    {
+        // 1. 입력 감지
+        horizontalInput = Input.GetAxisRaw("Horizontal");
+
+        // 바닥 접지 확인 (하단 경계인 minY 근처에 도달하면 바닥으로 판정)
+        isGrounded = transform.position.y <= minY + 0.1f;
+
+        // 2. 이동 입력 여부에 따라 currentSpeed를 점진적으로 증감 (3을 기준으로 전환)
+        if (Mathf.Abs(horizontalInput) > 0.01f)
+        {
+            currentSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, acceleration * Time.deltaTime);
+        }
+        else
+        {
+            currentSpeed = Mathf.MoveTowards(currentSpeed, 0f, deceleration * Time.deltaTime);
+        }
+
+        // Animator의 Speed 파라미터 갱신 (3을 넘으면 Run, 3 이하로 떨어지면 Idle)
+        anim.SetFloat("Speed", currentSpeed);
+
+        // 3. 스프라이트 좌우 반전
+        if (horizontalInput > 0.01f)
+        {
+            spriteRenderer.flipX = false;
+        }
+        else if (horizontalInput < -0.01f)
+        {
+            spriteRenderer.flipX = true;
+        }
+
+        // 4. 점프 트리거 (Space) - 바닥에 있을 때만 점프 가능
+        if (Input.GetButtonDown("Jump") && isGrounded)
+        {
+            jumpRequested = true;
+            anim.SetTrigger("Jump");
+        }
+
+        // 5. 공격 트리거 (Fire1: 좌클릭 / Left Ctrl)
+        if (Input.GetButtonDown("Fire1"))
+        {
+            anim.SetTrigger("Attack");
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        ApplyMovement();
+        ApplyJump();
+        ClampPositionAndVelocity();
+    }
+
+    private void ApplyMovement()
+    {
+        // 수평 AddForce 적용
+        if (Mathf.Abs(horizontalInput) > 0.01f)
+        {
+            rb.AddForce(new Vector2(horizontalInput * moveForce, 0f), ForceMode2D.Force);
+
+            // Rigidbody 수평 속도 상한선 제한
+            float clampedX = Mathf.Clamp(rb.linearVelocity.x, -maxSpeed, maxSpeed);
+            rb.linearVelocity = new Vector2(clampedX, rb.linearVelocity.y);
+        }
+        else
+        {
+            // 키를 뗐을 때 미끄러짐 방지 (지면에서 수평 속도 신속 감속)
+            if (isGrounded)
+            {
+                float dampedX = Mathf.MoveTowards(rb.linearVelocity.x, 0f, 15f * Time.fixedDeltaTime);
+                rb.linearVelocity = new Vector2(dampedX, rb.linearVelocity.y);
+            }
+        }
+    }
+
+    private void ApplyJump()
+    {
+        if (jumpRequested)
+        {
+            // 기존 수직 속도를 초기화하고 일정한 높이로 임펄스 전달
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+            rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            jumpRequested = false;
+        }
+    }
+
+    private void ClampPositionAndVelocity()
+    {
+        Vector2 pos = transform.position;
+        Vector2 vel = rb.linearVelocity;
+
+        // X축 경계 제한 (-8 ~ 8)
+        if (pos.x < minX)
+        {
+            pos.x = minX;
+            if (vel.x < 0f) vel.x = 0f; // 경계 밖으로 향하는 가속 제거 (떨림 방지)
+        }
+        else if (pos.x > maxX)
+        {
+            pos.x = maxX;
+            if (vel.x > 0f) vel.x = 0f;
+        }
+
+        // Y축 경계 제한 (-4 ~ 4)
+        if (pos.y < minY)
+        {
+            pos.y = minY;
+            if (vel.y < 0f) vel.y = 0f; // 바닥 아래로 떨어지는 가속 제거
+        }
+        else if (pos.y > maxY)
+        {
+            pos.y = maxY;
+            if (vel.y > 0f) vel.y = 0f; // 천장을 뚫는 가속 제거
+        }
+
+        transform.position = pos;
+        rb.linearVelocity = vel;
+    }
+}
+day08
+using Microsoft.VisualBasic;
+
+namespace day08
+{
+
+    /*class 클래스이름
+    {
+        메소드, 필드(변수)
+    }*/
+
+    class car
+    {
+        public string name;
+        private int price;
+        public string option;
+
+        /*public void newprice(int cost)
+        {
+            price += cost;
+        }*/
+
+        private void newprice(int cost)
+        {
+            price += cost;
+        }
+
+        public void model(int cost)
+        {
+            newprice(cost);
+            Console.WriteLine($"상품명: {name}, 가격: {price}만원, 옵션: {option}");
+        }
+    }
+
+    internal class Program
+    {
+        /*반환형(리턴 형태)/메서드이름(parameter)
+        {
+            실행할 코드
+        }*/
+
+        /*static void hello(string name, int age)
+        {
+            Console.WriteLine($"안녕하세요, {name}입니다. 나이는 {age}살 입니다.");
+        }
+
+        static string sum(string name, int age)
+        {
+            return name + "나이: " + age;
+        }*/
+
+        /* static void method(int a)
+         {
+             Console.WriteLine($"Method 연습 {a}일차");
+         }
+
+         static int mul(int a, int b, int c)
+         {
+             return a * b * c;
+
+         }*/
+
+        static void Main(string[] args)
+        {
+            /*void goodbye()
+            {
+                Console.WriteLine("잘가세요");
+            }
+
+            hello("김철수", 19);
+
+            goodbye();
+
+            string num = sum("김철수", 19);
+            Console.WriteLine(num);*/
+
+            /*method(3);
+            Console.WriteLine(mul(2, 3, 4));*/
+
+            /*car car1 = new car(); //객체 조립
+            car1.name = "소나타";
+            //car1.newprice(200);
+            car1.option = "HUD";
+            car1.model(300);*/
+
+            Hero hero = new Hero();
+            hero.name = "마법사";
+            hero.ShowInfo();
+
+        }
+    }
+
+    class Hero
+    {
+        public string name;
+        private int hp = 50;
+
+        public void addHP(int a)
+        {
+            hp += a;
+        }
+
+        public void ShowInfo()
+        {
+            addHP(10);
+            Console.WriteLine($"직업: {name}, HP: {hp}");
+        }
+    }
+}
+
+day13
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerMouseInput : MonoBehaviour
+{
+    public InputActionAsset IAA;
+    InputActionMap player;
+    InputActionMap ui;
+    InputAction look;
+    InputAction click;
+    InputAction point;
+    Vector3 target;
+    Rigidbody rb;
+    bool isMoving;
+
+    void Start()
+    {
+        //player = IAA.FindActionMap("Player");
+        //look = player.FindAction("Look");
+        ui = IAA.FindActionMap("UI");
+        point = ui.FindAction("Point");
+        click = ui.FindAction("Click");
+        rb = GetComponent<Rigidbody>();
+        target = transform.position;
+    }
+    void Update()
+    {
+        if(click.WasPressedThisFrame() == true)
+        {
+            Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+            RaycastHit hit;
+            Physics.Raycast(ray, out hit);
+            target = hit.point;
+            isMoving = true;
+            //방향 = (목적지좌표 - 현재좌표).normalized
+            //Vector#d(차원수) direction = (target.transform.position - gameObject.transform.postion).normalized;
+        }
+
+        if (isMoving == true)
+        {
+            float stop = Vector3.Distance(transform.position, target);
+            if (stop <= 0.01f)
+            {
+                isMoving = false;
+                return;
+            }
+            Vector3 dir = (target - transform.position).normalized;
+            rb.AddForce(dir * 10, ForceMode.Force);
+        }
+
+        
+    }
+}
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerNewInput : MonoBehaviour
+{
+    public InputActionAsset IAA;
+    InputActionMap player;
+    InputAction move;
+    InputAction jump;
+    Rigidbody rb;
+    void Awake()
+    {
+
+    }
+    void Start()
+    {
+        player = IAA.FindActionMap("Player");
+        move = player.FindAction("Move");
+        jump = player.FindAction("Jump");
+        rb = GetComponent<Rigidbody>();
+    }
+
+
+    void Update()
+    {
+        if (move.IsPressed()==true)
+        {
+            Vector2 input = move.ReadValue<Vector2>();
+            Vector3 pointXZ = new Vector3(input.x, 0f, input.y);
+
+            //string str = move.GetBindingDisplayString();
+            //좌표값 기반 이동방식
+                //절대좌표 기반 이동방식 : 어느 위치에 있건 지정된 위치로 이동
+                //transform.position = pointXZ;
+                //상대좌표 기반 이동방식 : 자기 현재 위치를 기준으로 위치 이동
+                //transform.Translate(pointXZ * Time.deltaTime * 5);
+            //물리엔진 기반 이동방식
+            rb.AddForce(pointXZ * 3, ForceMode.Force);
+        }
+        if(jump.WasPressedThisFrame() == true)
+        {
+            Vector3 force = new Vector3(0, 1, 0) * 10;
+            rb.AddForce(force, ForceMode.Impulse);
+        }
+        
+    }
+}
+
+study14
+using System;
+using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+public class InventoryController : MonoBehaviour
+{
+    PanelRenderer renderer;         //Inspecter에서 볼 수 있는 애
+    VisualElement slotContainer;    //UI툴킷 창을 열어야 보이는 애들
+    Label itemInfoLable;            //UI툴킷 창을 열어야 보이는 애들
+
+    //인벤토리 구조화
+    public int totalSlotCount = 12; //인벤토리 총 칸수
+    public List<InventoryItem> initItems = new List<InventoryItem>(); //초기 아이템
+    //리스트에서 자료의 수를 제는 방법 List.Count
+    InventoryItem[] slots; //아이템 칸
+    bool isInit = false; //초기화가 된 인벤토리 인지를 확인, Scene 전환이나 Save/Load시에도 isinit의 현재 상태는 바뀌면 안됨
+
+    VisualElement root; //드랍포인트 보정용
+    VisualElement dragGhostIcon; //고스트아이콘(무언가를 마우스로 옮길 때 나오는 반투명한 아이콘)
+    bool isDragging = false;    //클릭 이후 클릭을 떼기 전까지 구별용
+    int dragStartIndex = -1;    //클릭된 아이템의 번호 저장용
+    int dragEndIndex = -1;      //내려놓은 아이템의 번호 저장용
+
+
+    //슬롯 초기화 method
+    void InitSlotData()
+    {
+        if (isInit == true)
+        {
+            return;
+        }
+
+        slots = new InventoryItem[totalSlotCount]; //인벤토리 총 칸수 구현
+        for (int i = 0; i < totalSlotCount; i++)
+        {
+            if (i < initItems.Count && initItems[i] != null)
+            {
+                //초기 지급 아이템을 빈 인벤토리에 저장
+                slots[i] = initItems[i].Clone(); //주소 참조로 인한 공멸 방지(사용자가 초기 아이템을 섭취하면 원본 아이템도 없어지는걸 방지) 
+            }
+            else
+            {
+                slots[i] = new InventoryItem(); //빈칸을 저장
+            }
+        }
+        isInit = true;
+    }
+
+    void Start()
+    {
+        InitSlotData();
+        renderer = GetComponent<PanelRenderer>();
+        renderer.RegisterUIReloadCallback(OnUIReload); //Renderer에 아래 만든 메서드를 주입, UI를 그릴 때 실행해줌
+     
+    }
+
+    //UIToolkit 사용시 필요한 method
+    //PanelRenderer로 부터 내부 Element를 추출하기 위해 반드시 갖춰야 하는 규격 void OnUIReload(PanelRenderer renderer, VisualElement root, int version)
+    //void타입의 메서드여야 하고 매개계변수로 PanelRenderer, VisualElement, int 세개의 값을 가져야 한다.
+    //이름은 마음대로 지어도 된다.
+    //1번 패러미터 PanelRenderer renderer: 함수를 실행시킨 Renderer가 해당 매개변수에 저장
+    //2번 패러미터 VisualElement root: 함수를 실행시킨 Renderer가 가진 UXML파일의 root를 해당 매개변수에 저장
+    //3번 패러미터 int version: Renderer가 몇 차례 다른 UXML을 변경해가며 그려야 할 경우 비교의 대상이 될 고유번호 지정
+    void OnUIReload(PanelRenderer renderer, VisualElement root, int version)
+    {
+        this.root = root;
+        slotContainer = root.Q<VisualElement>("SlotContainer");
+        itemInfoLable = root.Q<Label>("ItemInfoLabel");
+        CreateDragGhostIcon();
+        root.RegisterCallback<PointerMoveEvent>(OnRootPointerMove);
+        root.RegisterCallback<PointerUpEvent>(OnSlotPointerUp);
+
+        BuildInventorySlots();
+    }
+
+    //고스트 아이콘 제작
+    void CreateDragGhostIcon()
+    {
+        dragGhostIcon = new VisualElement();
+        dragGhostIcon.name = "Ghost";
+
+        dragGhostIcon.style.position = Position.Absolute;
+        dragGhostIcon.style.width = 120;
+        dragGhostIcon.style.height = 120;
+        dragGhostIcon.style.opacity = 0.5f;
+        //dragGhostIcon.style.backgroundColor = Color.red;
+
+        dragGhostIcon.pickingMode = PickingMode.Ignore;
+        dragGhostIcon.style.display = DisplayStyle.None;
+        root.Add(dragGhostIcon);
+        Debug.Log(dragGhostIcon);
+    }
+
+    void OnRootPointerMove(PointerMoveEvent e)
+    {
+        if(isDragging == false || dragGhostIcon == null)
+        {
+            return;
+        }
+        dragGhostIcon.style.left = e.position.x - 60;
+        dragGhostIcon.style.top = e.position.y - 60;
+    }
+
+    void BuildInventorySlots()
+    {
+        if(slotContainer == null)
+        {
+            return;
+        }
+
+        slotContainer.Clear();  //VisualElement.Clear(): 자식Node를 제거하는 기능(원래 있던 기능)
+                                //InventoryItem.Clear(): 객체 내부의 데이터를 0으로 변경(우리가 만듬)
+
+        for (int i = 0; i < totalSlotCount; i++)
+        {
+            VisualElement slotElement = new VisualElement();
+            slotElement.name = $"Slot_{i}";
+            slotElement.userData = i;
+            slotElement.AddToClassList("inventory-slot");
+            slotElement.RegisterCallback<PointerDownEvent>(OnSlotPointerDown);
+            slotElement.RegisterCallback<PointerUpEvent>(OnSlotPointerUp);
+            slotElement.RegisterCallback<PointerEnterEvent>(OnSlotPointerEnter);
+            slotElement.RegisterCallback<PointerLeaveEvent>(OnSlotPointerLeave);
+
+            InventoryItem currentItem = slots[i];
+            if(currentItem.IsEmpty() == false)
+            {
+                //아이콘 표시 처리
+                VisualElement iconElement = new VisualElement();
+                iconElement.AddToClassList("slot-icon");
+                iconElement.pickingMode = PickingMode.Ignore;// 아이콘을 클릭해도 마우스 가로채기 금지
+                if(currentItem.icon != null)
+                {
+                    iconElement.style.backgroundImage = new StyleBackground(currentItem.icon);
+                }
+                slotElement.Add(iconElement);
+
+                //수량 표시 처리
+                Label currentLabel = new Label("" + currentItem.amount);
+                currentLabel.AddToClassList("slot-label");
+                currentLabel.pickingMode = PickingMode.Ignore;//숫자를 클릭해도 마우스 가로채기 금지
+                slotElement.Add(currentLabel);
+            }
+            slotContainer.Add(slotElement);
+        }
+    }
+
+    //마우스 포인터가 특정 슬롯에 들어간 이벤트
+    void OnSlotPointerEnter(PointerEnterEvent e)
+    {
+        VisualElement slot = (VisualElement)e.currentTarget;
+        if (slot != null && slot.userData != null)
+        {
+            dragEndIndex = (int)slot.userData;
+        }
+    }
+
+    void OnSlotPointerLeave(PointerLeaveEvent e)
+    {
+        VisualElement slot = (VisualElement)e.currentTarget;
+        if (slot != null && slot.userData != null)
+        {
+           int index = (int)slot.userData;
+            if (dragEndIndex == index)
+            {
+                dragEndIndex = -1;
+            }
+        }
+    }
+
+    void OnSlotPointerUp(PointerUpEvent e)
+    {
+        if (isDragging == false)
+        {
+            return;
+        }
+
+        isDragging = false;
+        if(dragGhostIcon != null)
+        {
+            dragGhostIcon.style.display = DisplayStyle.None;
+        }
+        //아이템 이동, 교체, 함침, 조합
+        //슬롯에 아이템이 없을 때
+        if(dragEndIndex >= 0 && dragEndIndex < totalSlotCount && dragEndIndex != dragStartIndex)
+        {
+            if (slots[dragEndIndex].IsEmpty() == true)
+            {
+                slots[dragEndIndex] = slots[dragStartIndex].Clone();
+                slots[dragStartIndex].Clear();
+            }
+        }
+
+        dragStartIndex = -1;
+        BuildInventorySlots();
+    }
+
+    //인벤토리 클릭 이벤트
+    void OnSlotPointerDown(PointerDownEvent e)
+    {
+        VisualElement clickedSlot = (VisualElement)e.currentTarget;
+
+        if (clickedSlot == null || clickedSlot.userData == null)
+        {
+            return;
+        }
+
+        int slotIndex = (int)clickedSlot.userData;
+        if (e.button == 0) //왼쪽 버튼이 눌렸을 때
+        {
+            //아이템 이름과 설명 표시 기능
+            ShowItemInfo(slotIndex);
+            //드래그 시작, 고스트 아이콘 등장
+            if (slots[slotIndex].IsEmpty() == false)
+            {
+                isDragging = true;
+                dragStartIndex = slotIndex;
+                dragGhostIcon.style.backgroundImage = new StyleBackground(slots[slotIndex].icon);
+                dragGhostIcon.style.display = DisplayStyle.Flex;
+                dragGhostIcon.style.left = e.position.x - 60;
+                dragGhostIcon.style.top = e.position.y - 60;
+            }
+        }
+        else if (e.button == 1) //오른쪽 버튼이 눌렸을 때
+        {
+            //아이템 사용 기능
+            UseItem(slotIndex);
+            BuildInventorySlots();
+        }
+    }
+
+    void ShowItemInfo(int index)
+    {
+        InventoryItem clickeditem = slots[index];
+        if (clickeditem.IsEmpty() == true)
+        {
+            itemInfoLable.text = $"{index + 1}번 슬롯은 비어있습니다.";
+        }
+        else
+        {
+            itemInfoLable.text = $"[{clickeditem.name}] {clickeditem.description}";
+
+        }
+    }
+
+    void UseItem(int index)
+    {
+        InventoryItem item = slots[index];
+        if (item.IsEmpty() == true)
+        {
+            itemInfoLable.text = $"{(index + 1)}번 슬롯에는 사용할 아이템이 없습니다.";
+            return;
+        }
+        if (item.maxStack <= 1)
+        {
+            itemInfoLable.text = $"{item.name}은/는 사용할 수 없습니다.";
+            return;
+        }
+
+        string usedItem = item.name;
+        item.amount -= 1;
+        if(item.amount <= 0)
+        {
+            item.Clear(); //아이템 소멸
+            itemInfoLable.text = $"{usedItem}을/를 모두 소모하였습니다.";
+        }
+        else
+        {
+            itemInfoLable.text = $"{usedItem}사용! 남은 수량 {item.amount}개.";
+        }
+    }
+}
+
+[Serializable]
+public class InventoryItem
+{
+    public string name; //물약
+    public string description; //체력을 50 회복시킨다.
+    public Sprite icon; // 물약 모양
+    public int amount; //물약 갯수 현재 5개
+    public int maxStack; //최대 겹치기 최대 갯수 20개
+
+    public InventoryItem()
+    {
+        Clear();
+    }
+
+    public InventoryItem(string a, string b, Sprite c, int d, int e)
+    {
+        name = a;
+        description = b;
+        icon = c;
+        amount = d; 
+        maxStack = e;
+    }
+
+    public void Clear()
+    {
+        name = "";
+        description = "";
+        icon = null;
+        amount = 0;
+        maxStack = 0;
+    }
+
+    public InventoryItem Clone()
+    {
+        return new InventoryItem(name, description, icon, amount, maxStack);
+    }
+
+    public bool IsEmpty() //지금 클릭된 좌표의 데이터가 빈칸인지 아닌지 판별
+    {
+        if (name == null || name == "" || amount == 0)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
+    public bool IsSameItem(InventoryItem other)
+    {
+        if (other == null)
+        {
+            return false;
+        }
+        if (this.IsEmpty() == true || other.IsEmpty() == true)
+        {
+            return false;
+        }
+        if (this.name ==  other.name)
+        {
+            return true;
+        }
+        else
+        {
+            return false; //다른 경우의 예외가 발생할 때 변경할 것
+        }
+    }
+}
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Inventory.uss?fileID=7433441132597879392&amp;guid=0d8e36fdecb0c72499f114c986ce9954&amp;type=3#Inventory"/>
+    <ui:VisualElement name="InventoryRoot" class="intventory-panel" style="flex-grow: 1;">
+        <ui:Label text="inventory" name="TitleLabel" class="inventory-title"/>
+        <ui:VisualElement name="SlotContainer" class="slot-grid" style="flex-grow: 1;"/>
+        <ui:VisualElement name="InfoBox" class="info-box" style="flex-grow: 1;">
+            <ui:Label text="" name="ItemInfoLabel" class="info-text"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
+:root {
+}
+
+.intventory-panel {
+    width: 845px;
+    height: 900px;
+    position: absolute;
+    background-color: rgb(0, 0, 0);
+    align-self: center;
+    margin-top: 80px;
+    padding-left: 30px;
+    padding-right: 30px;
+    padding-top: 30px;
+    padding-bottom: 30px;
+    border-top-color: rgb(200, 160, 38);
+    border-left-color: rgb(200, 160, 38);
+    border-right-color: rgb(200, 160, 38);
+    border-bottom-color: rgb(200, 160, 38);
+    border-top-width: 10px;
+    border-left-width: 10px;
+    border-bottom-width: 10px;
+    border-right-width: 10px;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    border-bottom-right-radius: 16px;
+    border-bottom-left-radius: 16px;
+}
+
+.inventory-title {
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    font-size: 40px;
+    -unity-text-align: upper-center;
+    margin-bottom: 20px;
+}
+
+.slot-grid {
+    border-left-color: rgb(255, 255, 255);
+    border-right-color: rgb(255, 255, 255);
+    border-top-color: rgb(255, 255, 255);
+    border-bottom-color: rgb(255, 255, 255);
+    border-top-width: 6px;
+    border-right-width: 6px;
+    border-bottom-width: 6px;
+    border-left-width: 6px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+    border-bottom-left-radius: 8px;
+    background-color: rgb(93, 94, 97);
+    padding-top: 16px;
+    padding-right: 16px;
+    padding-bottom: 16px;
+    padding-left: 16px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    height: 500px;
+}
+
+.info-box {
+    border-top-width: 6px;
+    border-right-width: 6px;
+    border-bottom-width: 6px;
+    border-left-width: 6px;
+    margin-top: 20px;
+    border-left-color: rgb(255, 255, 255);
+    border-right-color: rgb(255, 255, 255);
+    border-top-color: rgb(255, 255, 255);
+    border-bottom-color: rgb(255, 255, 255);
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+.info-text {
+    color: rgb(255, 255, 255);
+    font-size: 30px;
+    padding-left: 40px;
+    padding-top: 20px;
+    position: absolute;
+}
+
+.inventory-slot {
+    width: 160px;
+    background-color: rgb(255, 255, 255);
+    height: 160px;
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-left-color: rgb(0, 0, 0);
+    border-right-color: rgb(0, 0, 0);
+    border-top-color: rgb(0, 0, 0);
+    border-bottom-color: rgb(0, 0, 0);
+    margin-top: 10px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    margin-left: 10px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+    border-bottom-left-radius: 8px;
+    justify-content: center;
+    align-items: center;
+}
+
+.inventory-slot:hover {
+    background-color: rgb(128, 128, 128);
+    border-color: yellow;
+}
+
+.slot-icon {
+    width: 120px;
+    height: 120px;
+}
+
+.slot-label {
+    position: absolute;
+    -unity-font-style: bold;
+    text-allign: right;
+    right: 8px;
+    bottom: 8px;
+    font-size: 20px;
+}
+
+day09
+namespace day09
+{
+    internal class Program
+    {
+        static int Sum(int a, int b)
+        {
+            return a + b;
+        }
+
+        static int Sub(int a, int b)
+        {
+            return a - b;
+        }
+
+        static int Mul(int a, int b)
+        {
+            return a * b;
+        }
+
+        static int Div(int a, int b)
+        {
+                return a / b; 
+        }
+        
+        static void Cal(int a, string b, int c)
+        {
+            if (b == "+")
+            {
+                Console.WriteLine(Sum(a, c));
+            }
+            else if (b == "-")
+            {
+                Console.WriteLine(Sub(a, c));
+            }
+            else if (b == "*")
+            {
+                Console.WriteLine(Mul(a, c));
+            }
+            else if (b == "/")
+            {
+                if (c != 0)
+                {
+                    Console.WriteLine(Div(a, c));
+                }
+                else
+                {
+                    Console.WriteLine("0으로 나눌 수 없습니다.");
+                }
+            }
+            else
+            {
+                Console.WriteLine("잘못된 연산자 입니다.");
+            }
+        }
+
+        static void Main(string[] args)
+        {
+            Console.Write("첫번째 숫자: ");
+            int a = int.Parse(Console.ReadLine());
+            Console.Write("연산자(+, -, *, /): ");
+            string b = Console.ReadLine();
+            Console.Write("두번째 숫자: ");
+            int c = int.Parse(Console.ReadLine());
+
+            Cal(a, b, c);
+        }
+    }
+}
+
+namespace day_11
+{
+    class Character
+    {
+        public int hp;
+        protected string name;
+        public int level;
+
+        public Character(string name, int hp)
+        {
+            this.name = name;
+            this.hp = hp;
+        }
+
+        public virtual void attack()
+        {
+            Console.WriteLine($"{name}이/가 기본공격을 하였습니다.");
+        }
+
+        public void ShowInfo()
+        {
+            Console.WriteLine($"{name}의 체력: {hp}");
+        }
+    }
+
+    class Warrior : Character
+    {
+        public int att = 30;
+
+        public Warrior(string name, int hp, int att) : base(name, hp)
+        {
+            this.att = att;
+            base.hp = hp;
+            this.name = name; //부모에게 상속받는 parameter를 쓴 순간, 이미 자식에게도 보이진 않지만 해당 parameter가 존재한다.
+        }
+
+        public override void attack()
+        {
+            Console.WriteLine($"{name}이/가 검으로 공격하였습니다");
+        }
+
+        public void ShowInfo()
+        {
+            Console.WriteLine($"전사의 닉네임: {name}, 전사의 체력: {hp}, 전사의 공격력: {att}");
+        }
+    }
+
+    class Magician : Character
+    {
+        public int att;
+        public int mana;
+
+        public Magician(string name,int hp, int att, int mana) : base(name, hp)
+        {
+            this.name = name;
+            this.hp = hp;
+            this.att = att;
+            this.mana = mana;
+        }
+
+        public override void attack()
+        {
+            base.attack();
+            Console.WriteLine($"{name}이/가 지팡이로 공격하였습니다");
+        }
+
+        public void magic()
+        {
+            mana -= 10;
+            Console.WriteLine($"{name}이/가 마법으로 공격하였습니다. 남은 마나: {mana}");
+        }
+
+        public new void ShowInfo()
+        {
+            Console.WriteLine($"닉네임: {name}, Mana량: {mana}");
+        }
+    }
+    
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Warrior w1 = new Warrior("타락파워전사", 20, 6);
+            Character c1 = new Character("기본", 10);
+            Magician m1 = new Magician("니나노",10, 50, 100);
+            Magician m2 = new Magician("말포이", 5, 20, 40);
+            Character c2 = new Magician("론", 10, 30, 30);
+
+            //w1.ShowInfo();
+            /*c1.Show(); 자식은 부모의 매서드를 사용할 수 있지만 부모는 자식의 매서드를 사용할 수 없다.*/
+            //c1.ShowInfo();
+            /*w1.name = ""; //name이 public이 아니라 protected라서 parameter 선언 불가*/
+
+            /*w1.hp = 10;
+            c1.attack();
+            w1.attack();
+            m1.attack();
+            m1.magic();*/
+
+            m2.ShowInfo();
+            c2.ShowInfo();
+        }
+    }
+}
+
+namespace day11_2
+{
+    abstract class Parent
+    {
+        protected string name;
+        protected int age;
+
+        public Parent(string name, int age)
+        {
+            this.name = name;
+            this.age = age;
+        }
+
+        public abstract void intro();
+    }
+
+    class Son : Parent
+    {
+        public Son(string name, int age) : base(name, age)
+        {
+            this.name = name;
+            this.age = age;
+        }
+
+        public override void intro()
+        {
+            Console.WriteLine($"아들 이름: {name}, 아들 나이: {age}");
+        }
+    }
+
+    class Daughter : Parent
+    {
+        public int money;
+
+        public Daughter(string name, int age, int money) : base(name, age)
+        {
+            this.name = name;
+            this.age = age;
+            this.money = money;
+        }
+
+        public override void intro()
+        {
+            Console.WriteLine($"딸 이름: {name}, 딸 나이: {age}, 용돈: {money}만원");
+        }
+    }
+
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Son s1 = new Son("김철수", 25);
+            Daughter d1 = new Daughter("김영희", 22, 30);
+            s1.intro();
+            d1.intro();
+        }
+    }
+}
+using System.Xml.Schema;
+
+namespace day11_3
+{
+    interface IAttack
+    {
+        void Attack();
+    }
+
+    interface IHeal
+    {
+        void Heal();
+    }
+
+    class Character
+    {
+        public string name;
+        public int hp;
+        public Character(string name, int hp)
+        {
+            this.name = name;
+            this.hp = hp;
+        }
+    }
+
+    class Warrior : Character, IAttack
+    {
+        int att;
+
+        public Warrior(string name, int hp, int att) : base(name, hp)
+        {
+            this.name = name;
+            this.hp = hp;
+            this.att = att;
+        }
+
+        public void Attack()
+        {
+            Console.WriteLine("검으로 공격");
+        }
+    }
+
+    class Healer : Character, IAttack, IHeal
+    {
+        int att;
+        int mana;
+
+        public Healer(string name, int hp, int att, int mana) : base(name, hp)
+        {
+            this.name = name;
+            this.hp = hp;
+            this.att = att;
+            this.mana = mana;
+        }
+
+        public void Attack()
+        {
+            Console.WriteLine("책으로 공격");
+        }
+
+        public void Heal()
+        {
+            Console.WriteLine("체력 회복");
+        }
+    }
+
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            /*Warrior w1 = new Warrior();
+            Healer h1 = new Healer();
+            w1.Attack();
+            h1.Attack();*/
+
+            /*IAttack a1 = new Warrior();
+            IAttack a2 = new Healer();
+            a1.Attack();
+            a2.Attack();*/
+
+            Warrior w1 = new Warrior("워로드", 50, 20);
+            Healer h1 = new Healer("바드", 30, 10, 40);
+            w1.Attack();
+            h1.Attack();
+            h1.Heal();
+        }
+    }
+}
+namespace day11_4
+{
+    interface IAttack
+    {
+        void attack();
+    }
+
+    class Character : IAttack
+    {
+        public string name;
+        public int hp;
+        public int att;
+
+        public Character(string name, int hp, int att) //생성자 생성
+        {
+            this.name = name;
+            this.hp = hp;
+            this.att = att;
+        }
+
+        public virtual void attack(Character t) //인터페이스 공격 메서드 실행
+        {
+            Console.WriteLine($"{name}의 공격");
+            t.getDamage(att);
+        }
+
+        public void getDamage(int damage)
+        {
+            hp -= damage;
+            if(hp <= 0)
+            {
+                hp = 0;
+            }
+
+            Console.WriteLine($"{name} 이/가 {damage}만큼의 피해를 입었습니다.");
+            Console.WriteLine($"남은 체력은 {hp}입니다.");
+        }
+
+        public bool Dead()
+        {
+            return hp <= 0;
+        }
+    }//부모 클래스 끝
+
+    class Player : Character
+    {
+        public Player(string name, int hp, int att) : base(name, hp, att)
+        {
+            this.name = name;
+            this.hp = hp;
+            this.att = att;
+        }
+
+        public virtual void SkillAtt(Character t)
+        {
+            Console.WriteLine("스킬 공격을 진행하였습니다.");
+            t.getDamage(att);
+        }
+    }
+
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+
+        }
+    }
+}
+
+namespace day13
+{
+    delegate void Mydele(); //dele 델리게이트 선언
+
+    delegate void Mydele2(int damage); //매개 변수가 있는 델리게이트 선언
+
+    interface IAttack //인터페이스 생성
+    {
+        void Att(); //꼭 구형해야 할 메서드
+    }
+
+    class Player
+    {
+        private int hp = 100;
+        public int damage = 3;
+        
+        public int Controlhp
+        {
+            get
+            {
+                return hp;
+            }
+            set
+            {
+                if (value <= 0)
+                {
+                    hp = 0;
+                }
+                else if (value > 100)
+                {
+                    hp = 100;
+                }
+                else
+                {
+                    hp = value;
+                }
+            }
+        }
+        /*public string Name { get; set; } //자동 구현 속성
+
+        public int Level { get; set; } //값이 저장되는 필드(변수)를 자동으로 생성한다, 보이지 않음.*/
+
+        public int Level { get;  private set; } //클래스 외부 읽기 전용, 클래스 내부에서는 수정 가능
+
+        public string Name { get; } //읽기 전용, 한번 값이 만들어지면 수정 불가능
+
+        public Player()
+        {
+            Name = "김철수";
+            Level = 3;
+        }
+        /*public void Changename()
+        {
+            Name = "악동";
+        }*/
+        public void Changelevel()
+        {
+            Level += 1;
+        }
+    }
+
+    class Warrior : IAttack
+    {
+        public void Att()
+        {
+            Console.WriteLine("인터페이스로 전사가 공격함");
+        }
+    }
+
+    class Mage : IAttack
+    {
+        public void Att()
+        {
+            Console.WriteLine("인터페이스로 마법사가 공격함");
+        }
+    }
+
+    internal class Program
+    {
+        static void Defen()
+        {
+            Console.WriteLine("방어합니다.");
+        }
+
+        static void Counter()
+        {
+            Console.WriteLine("반격합니다.");
+        }
+
+        static void Attack(int damage)
+        {
+            Console.WriteLine($"{damage}만큼 피해를 입었습니다.");
+        }
+
+        static void Main(string[] args)
+        {
+            Warrior warrior = new Warrior();
+            Mage mage = new Mage();
+            warrior.Att();
+            mage.Att();
+            Console.WriteLine("============================================");
+            IAttack ch1 = new Warrior();
+            IAttack ch2 = new Mage();
+            ch1.Att();
+            ch2.Att();
+            Console.WriteLine("============================================");
+            Mydele dele = Defen; //매세드를 넣지만 ()(괄호)는 넣지 않아야 한다.
+            dele(); //실행할 땐 ()(괄호)를 붙힌다.
+            dele = Counter;
+            dele();
+            dele = warrior.Att;
+            dele();
+            Console.WriteLine("============================================");
+            Mydele newdele = ch1.Att;
+            newdele += Defen;
+            newdele += Counter;
+            newdele();
+            Console.WriteLine("============================================");
+            Mydele2 dele2 = Attack;
+            dele2(23);
+            dele2(128);
+            Console.WriteLine("============================================");
+            Player p1 = new Player();
+            /*p1.hp = -200; //Class 안에 내용이 public이 아닌 private라면 해당 부분은 사용 불가능*/
+            p1.Controlhp = -200;
+            Console.WriteLine(p1.Controlhp);
+            p1.Controlhp = 300;
+            Console.WriteLine(p1.Controlhp);
+            p1.Controlhp = 89;
+            Console.WriteLine(p1.Controlhp);
+            Console.WriteLine("============================================");
+            /*p1.Name = "도적";
+            p1.Level = 3;*/
+            Console.WriteLine($"자동구현 속성 이름 : {p1.Name}, 레벨 : {p1.Level}");
+        }
+    }
+}
+
+namespace day13_2
+{
+    interface IAttack
+    {
+        void Attack();
+    }
+
+    delegate void AttackControl(Player p);
+
+    class Player : IAttack
+    {
+        public Player(string name, int hp)
+        {
+            Name = name;
+            Controlhp = hp;
+        }
+
+        public string Name { get; /*set;*/ } //자동구현 속성, set을 주석처리 했기 때문에 더이상 수정 불가능
+        private int Maxhp = 100;
+        private int hp;
+        public int Controlhp //속성 기본형
+        {
+            get
+            {
+                return hp;
+            }
+            private set
+            {
+                if(value <= 0)
+                {
+                    hp = 0;
+                }
+                else if(value > Maxhp)
+                {
+                    hp = Maxhp;
+                }
+                else
+                {
+                    hp = value;
+                }
+            }
+        }
+        public AttackControl chp; //델리게이트 변수 chp 만듬
+
+        public void Attack() //인터페이스 안에 메서드 구현
+        {
+            Console.WriteLine($"{Name}이/가 공격");
+            if(chp != null)
+            {
+                chp(this);
+            }
+        }
+
+        public void MinusHP()
+        {
+            Controlhp -= 10;
+        }
+
+    }
+
+    internal class Program
+    {
+        static void Critical(Player p) //치명타 메서드, 델리게이트 안에 들어갈 부분
+        {
+            Console.WriteLine("치명타 발생");
+        }
+
+        static void Defense(Player p)
+        {
+            Random rand = new Random();
+            int num = rand.Next(1, 11);
+            if(num > 5)
+            {
+                Console.WriteLine("방어 성공");
+            }
+            else
+            {
+                Console.WriteLine("방어 실패");
+                p.MinusHP();
+            }
+            
+        }
+
+        static void Main(string[] args)
+        {
+            Random rand = new Random(); //랜덤함수 rand 생성
+            int num = rand.Next(1, 11); //1~10까지의 수를 랜덤하게 뽑아서 num변수에 넣는 것
+
+            Player p1 = new Player("활잡이", 150);
+            /*p1.Name = "아처";
+            p1.Controlhp = 100;*/ //이부분은 생성자로 대신 처리함
+
+            if(num > 5) //크리티컬 확률
+            {
+                p1.chp = Critical;
+            }
+            p1.chp += Defense;
+            p1.Attack();
+            Console.WriteLine($"남은 체력 : {p1.Controlhp}");
+        }
+    }
+}
+
+using System.Security.Cryptography.X509Certificates;
+
+namespace day13_3
+{
+    interface IAttack// 어택 인터패이스
+    {
+        void Attack(Character c);
+    }
+    delegate void Damagehandler(Character c);
+    delegate void Deadhandler(Character c);// 델리게이트 케릭터 타입의 매개변수를 가짐 
+    class Character : IAttack // 플레이어 몬스터 부모 클래스 : 인터페이스
+    {
+        private string name;
+        private int hp;
+        public string Name//속성-- 
+        {
+            get { return name; }
+            private set { name = value; }
+        }//Name 속성 끝
+        public int Hp//hp 속성
+        {
+            get { return hp; }
+            set 
+            {
+                if (value < 0 )
+                {
+                    hp = 0;
+                }
+                else
+                {
+                    hp = value;
+                }
+            }
+        }//hp 속성 끝 
+        public bool Deadok// 메서드 아니고 속성 
+        {
+            get { return Hp <= 0; }
+        }//죽음 확인 속성 끝
+        public Damagehandler dam;// 데미지 델리게이트 변수
+        public Deadhandler dead;// 사망 델리게이트 변수
+        public Character(string name, int hp )//케릭터 생성자
+        {
+            Name = name;
+            Hp = hp;//속성에 받아온 매개 변수 저장
+        }
+        public virtual void Attack(Character c)// 인터페이스에 공격 메서드-- 
+        {
+            Console.WriteLine(Name + "의 기본공격");
+            c.Takedamage(10);
+        }// 공격 메서드 끝
+        public void Takedamage(int da)// 데미지로 hp 감소 메서드 
+        {
+            if (Deadok || da <= 0)
+            {
+                return;
+            }// 죽었거나 데미지가 0 이면 종료
+            Hp -= da;// 아니면 hp 에 데미지 만큼 감소
+            if (dam !=null)
+            {
+                dam(this);
+            }//데미지를 주는 델리게이트
+            if (Deadok && dead !=null)//사망 시 델리게이트
+            {
+                dead(this);
+            }
+        }
+        public void Showinfo()//케릭터 정보 확인
+        {
+            Console.WriteLine("클래서 : "+Name+" 체력 : "+Hp);
+        }
+    }
+    class Warrior : Character
+    {
+        public Warrior(string name, int hp) : base(name, hp)// 자식 생성자 base를 꼭 확인
+        {
+
+        }
+        public override void Attack(Character c)// 어택 메서드 오버라이드--> 부모하고 다른 형태로 실행되게 하는것 
+        {
+            Console.WriteLine(Name + "가 창으로 공격");
+            c.Takedamage(20);
+        }// 오버라이드 된 메서드 끝
+    }//전사 클래스 끝 
+    class Mage : Character
+    {
+        public Mage(string name, int hp) : base(name, hp)
+        {
+
+        }
+        public override void Attack(Character c)
+        {
+            Console.WriteLine(Name + "가 파이어볼로 공격");
+            c.Takedamage(24);
+        }
+    }//메이지 클래스 끝 
+    class Monster : Character
+    {
+        public Monster(string name, int hp) : base(name,hp)// 몬스터 생성자
+        {
+
+        }
+        public override void Attack(Character c)
+        {
+            Console.WriteLine(Name + "가 몽둥이로 공격");
+            c.Takedamage(15);
+        }
+    }//몬스터 클래스 끝
+    class Gamehandler
+    {
+        private Character Player;// 워리어, 메이지
+        private Monster monster;// 몬스터 타입 변수 
+        private int stage = 1;
+        private int killcount = 0;
+        private bool mboss = false;// 스테이지 넘어가는 보스
+        public Gamehandler()// 게임 핸들러 생성자
+        {
+            Console.WriteLine("직업 선택");
+            Console.WriteLine("1번 : 전사");
+            Console.WriteLine("2번 : 마법사");
+            ConsoleKey key = Console.ReadKey(true).Key;// 키값 받아와서 콘솔키 타입의 키라는 변수에 저장
+
+            if (key == ConsoleKey.D2 || key == ConsoleKey.NumPad2)
+            {
+                Player = new Mage("마법사", 80);
+            }
+            else
+            {
+                Player = new Warrior("전사",120);
+            }
+            Player.dam += Printhp;// 델리게이트에 메서드 추가 
+            Player.dam += Warning;// 데미지 관련 델리게이트 추가
+            Player.dead += Playerdead;// 사망관련 델리게이트 추가
+        }
+        public void Creatmon()
+        {
+            if (killcount < 4)
+            {
+                monster = new Monster("고블린",37);
+            }
+            else
+            {
+                mboss = true;
+                monster = new Monster("드래곤",75);
+            }
+            monster.dam += Printhp;// 몬스터 데미지 델리게이트
+            monster.dead += Monsterdead;// 몬스터 죽음 델리게이트 
+
+            Console.WriteLine();
+            Console.WriteLine("스테이지 : "+ stage);
+            Console.WriteLine(monster.Name +" 출몰 -- 물리치세요");
+        }//몬스터 생성 메서드 끝
+        public void Printhp(Character c)//체력 확인용 
+        {
+            Console.WriteLine(c.Name +"의 HP : "+c.Hp);
+        }
+        public void Warning(Character c)
+        {
+            if (c.Hp >0 && c.Hp <= 25)
+            {
+                Console.WriteLine("체력이 일정 수치 이하로 떨어졌습니다. ");
+            }
+        }
+        public void Playerdead(Character c)
+        {
+            Console.WriteLine("게임 오버 ---" +c.Name + " 사망!!!!!");
+        }//플레이어 사망 끝
+        public void Monsterdead(Character c)
+        {
+            Console.WriteLine(c.Name +" 처지");
+            if (mboss)
+            {
+                Console.WriteLine("보스를 처치하였습니다.");
+                stage++;
+                killcount = 0;
+                mboss = false;
+                Console.WriteLine("다음 스테이지로 ");
+            }
+            else
+            {
+                killcount++;
+                Console.WriteLine("고블린 처치 "+ killcount);
+            }
+        }
+        public void Start()// r게임 시작 메서드 
+        {
+            Creatmon();// 몬스터 생성
+            while (! Player.Deadok)
+            {
+                Console.WriteLine();
+                Console.WriteLine("1.공격");
+                Console.WriteLine("2.상태");
+                Console.WriteLine("Q.종료");
+                ConsoleKey key = Console.ReadKey(true).Key;
+                if (key == ConsoleKey.D1 || key == ConsoleKey.NumPad1)
+                {
+                    Player.Attack(monster);
+                    if (!monster.Deadok)
+                    {
+                        monster.Attack(Player);// 몬스터가 살아있으면 반격
+                    }
+                    if (Player.Deadok)// 플레이어가 죽으면 종료
+                    { 
+                        break;
+                    }
+                    if (monster.Deadok)
+                    {
+                        Creatmon();
+                    }
+                }else if (key == ConsoleKey.D2 || key == ConsoleKey.NumPad2)
+                {
+                    Player.Showinfo();
+                    monster.Showinfo();
+                }else if (key == ConsoleKey.Q)
+                {
+                    Console.WriteLine("게임 종료");
+                    return;
+                }
+            }
+        }
+    } 
+
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Gamehandler gh = new Gamehandler();
+            gh.Start();
+        }
+    }
+}
+
+아이템 인벤토리 제작 추가 기능 삽입(아이템 위치 이동)
+using System;
+using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+public class InventoryController : MonoBehaviour
+{
+    PanelRenderer renderer;         //Inspecter에서 볼 수 있는 애
+    VisualElement slotContainer;    //UI툴킷 창을 열어야 보이는 애들
+    Label itemInfoLable;            //UI툴킷 창을 열어야 보이는 애들
+
+    //인벤토리 구조화
+    public int totalSlotCount = 12; //인벤토리 총 칸수
+    public List<InventoryItem> initItems = new List<InventoryItem>(); //초기 아이템
+    //리스트에서 자료의 수를 제는 방법 List.Count
+    InventoryItem[] slots; //아이템 칸
+    bool isInit = false; //초기화가 된 인벤토리 인지를 확인, Scene 전환이나 Save/Load시에도 isinit의 현재 상태는 바뀌면 안됨
+
+    VisualElement root; //드랍포인트 보정용
+    VisualElement dragGhostIcon; //고스트아이콘(무언가를 마우스로 옮길 때 나오는 반투명한 아이콘)
+    bool isDragging = false;    //클릭 이후 클릭을 떼기 전까지 구별용
+    int dragStartIndex = -1;    //클릭된 아이템의 번호 저장용
+    int dragEndIndex = -1;      //내려놓은 아이템의 번호 저장용
+
+
+    //슬롯 초기화 method
+    void InitSlotData()
+    {
+        if (isInit == true)
+        {
+            return;
+        }
+
+        slots = new InventoryItem[totalSlotCount]; //인벤토리 총 칸수 구현
+        for (int i = 0; i < totalSlotCount; i++)
+        {
+            if (i < initItems.Count && initItems[i] != null)
+            {
+                //초기 지급 아이템을 빈 인벤토리에 저장
+                slots[i] = initItems[i].Clone(); //주소 참조로 인한 공멸 방지(사용자가 초기 아이템을 섭취하면 원본 아이템도 없어지는걸 방지) 
+            }
+            else
+            {
+                slots[i] = new InventoryItem(); //빈칸을 저장
+            }
+        }
+        isInit = true;
+    }
+
+    void Start()
+    {
+        InitSlotData();
+        renderer = GetComponent<PanelRenderer>();
+        renderer.RegisterUIReloadCallback(OnUIReload); //Renderer에 아래 만든 메서드를 주입, UI를 그릴 때 실행해줌
+     
+    }
+
+    void OnRootPointUp(PointerUpEvent e)
+    {
+        if(!isDragging /* = isDragging == false*/)
+        {
+            return; //마우스가 때진 상태에서는 아무것도 하지 않음
+        }
+
+        isDragging = false; //마우스가 클릭 된 상태면 때진 상태이기 때문에 false로 바꿔줌.
+        if(dragGhostIcon != null)
+        {
+            dragGhostIcon.style.display = DisplayStyle.None; 
+        }
+        if(dragEndIndex >= 0 || dragEndIndex < totalSlotCount && dragEndIndex != dragStartIndex)
+        {
+
+        }
+        dragStartIndex = -1;
+    }
+
+    void HandleItemDrop(int fromIndex, int toIndex)
+    {
+        InventoryItem fromItem = slots[fromIndex];
+        InventoryItem toItem = slots[toIndex];
+        if(toItem.IsEmpty() == true) //옮기는 곳이 빈곳인 경우
+        {
+            slots[toIndex] = fromItem.Clone(); //복사
+            slots[fromIndex].Clear(); //기존 칸에 있는 아이템 지우기
+            itemInfoLable.text = $"[{slots[toIndex].name}]아이템을 {toIndex + 1}로 이동했습니다!!";
+        }
+        else if(fromItem.IsSameItem(toItem) == true && toItem.maxStack > 1) //이름이 똑같고 소모품인 것을 드래그해서 합친 상황
+        {
+            int totalAmount = toItem.amount + fromItem.amount;
+            if (totalAmount <= toItem.maxStack)
+            {
+                toItem.amount = totalAmount;
+                slots[fromIndex].Clear();
+                itemInfoLable.text = $"[{slots[toIndex].name}] 수량을 합쳤습니다! 현재수량: {toItem.amount}개!!";
+            }
+            else
+            {
+                toItem.amount = toItem.maxStack;
+                fromItem.amount = totalAmount - fromItem.maxStack;
+                itemInfoLable.text = $"[{slots[toIndex].name}] 최대 수량! {toItem.amount}개 와 {fromItem.amount}개로 나눴습니다!!";
+            }
+        }
+        else
+        {
+            InventoryItem temp = slots[toIndex];
+            slots[toIndex] = slots[fromIndex];
+            slots[fromIndex] = temp;
+            itemInfoLable.text = $"[{slots[toIndex].name}] 과 {slots[fromIndex].name}의 위치를 교환했습니다!!";
+        }
+
+        BuildInventorySlots();
+    }
+
+    //UIToolkit 사용시 필요한 method
+    //PanelRenderer로 부터 내부 Element를 추출하기 위해 반드시 갖춰야 하는 규격 void OnUIReload(PanelRenderer renderer, VisualElement root, int version)
+    //void타입의 메서드여야 하고 매개계변수로 PanelRenderer, VisualElement, int 세개의 값을 가져야 한다.
+    //이름은 마음대로 지어도 된다.
+    //1번 패러미터 PanelRenderer renderer: 함수를 실행시킨 Renderer가 해당 매개변수에 저장
+    //2번 패러미터 VisualElement root: 함수를 실행시킨 Renderer가 가진 UXML파일의 root를 해당 매개변수에 저장
+    //3번 패러미터 int version: Renderer가 몇 차례 다른 UXML을 변경해가며 그려야 할 경우 비교의 대상이 될 고유번호 지정
+    void OnUIReload(PanelRenderer renderer, VisualElement root, int version)
+    {
+        this.root = root;
+        slotContainer = root.Q<VisualElement>("SlotContainer");
+        itemInfoLable = root.Q<Label>("ItemInfoLabel");
+        CreateDragGhostIcon();
+        root.RegisterCallback<PointerMoveEvent>(OnRootPointerMove);
+        //root.RegisterCallback<PointerUpEvent>(OnSlotPointerUp);
+        root.RegisterCallback<PointerUpEvent>(OnRootPointUp);
+        BuildInventorySlots();
+    }
+
+    //고스트 아이콘 제작
+    void CreateDragGhostIcon()
+    {
+        dragGhostIcon = new VisualElement();
+        dragGhostIcon.name = "Ghost";
+
+        dragGhostIcon.style.position = Position.Absolute;
+        dragGhostIcon.style.width = 120;
+        dragGhostIcon.style.height = 120;
+        dragGhostIcon.style.opacity = 0.5f;
+        //dragGhostIcon.style.backgroundColor = Color.red;
+
+        dragGhostIcon.pickingMode = PickingMode.Ignore;
+        dragGhostIcon.style.display = DisplayStyle.None;
+        root.Add(dragGhostIcon);
+        Debug.Log(dragGhostIcon);
+    }
+
+    void OnRootPointerMove(PointerMoveEvent e)
+    {
+        if(isDragging == false || dragGhostIcon == null)
+        {
+            return;
+        }
+        dragGhostIcon.style.left = e.position.x - 60;
+        dragGhostIcon.style.top = e.position.y - 60;
+    }
+
+    void BuildInventorySlots()
+    {
+        if(slotContainer == null)
+        {
+            return;
+        }
+
+        slotContainer.Clear();  //VisualElement.Clear(): 자식Node를 제거하는 기능(원래 있던 기능)
+                                //InventoryItem.Clear(): 객체 내부의 데이터를 0으로 변경(우리가 만듬)
+
+        for (int i = 0; i < totalSlotCount; i++)
+        {
+            VisualElement slotElement = new VisualElement();
+            slotElement.name = $"Slot_{i}";
+            slotElement.userData = i;
+            slotElement.AddToClassList("inventory-slot");
+            slotElement.RegisterCallback<PointerDownEvent>(OnSlotPointerDown);
+            slotElement.RegisterCallback<PointerUpEvent>(OnSlotPointerUp);
+            slotElement.RegisterCallback<PointerEnterEvent>(OnSlotPointerEnter);
+            slotElement.RegisterCallback<PointerLeaveEvent>(OnSlotPointerLeave);
+
+            InventoryItem currentItem = slots[i];
+            if(currentItem.IsEmpty() == false)
+            {
+                //아이콘 표시 처리
+                VisualElement iconElement = new VisualElement();
+                iconElement.AddToClassList("slot-icon");
+                iconElement.pickingMode = PickingMode.Ignore;// 아이콘을 클릭해도 마우스 가로채기 금지
+                if(currentItem.icon != null)
+                {
+                    iconElement.style.backgroundImage = new StyleBackground(currentItem.icon);
+                }
+                slotElement.Add(iconElement);
+
+                //수량 표시 처리
+                Label currentLabel = new Label("" + currentItem.amount);
+                currentLabel.AddToClassList("slot-label");
+                currentLabel.pickingMode = PickingMode.Ignore;//숫자를 클릭해도 마우스 가로채기 금지
+                slotElement.Add(currentLabel);
+            }
+            slotContainer.Add(slotElement);
+        }
+    }
+
+    //마우스 포인터가 특정 슬롯에 들어간 이벤트
+    void OnSlotPointerEnter(PointerEnterEvent e)
+    {
+        VisualElement slot = (VisualElement)e.currentTarget;
+        if (slot != null && slot.userData != null)
+        {
+            dragEndIndex = (int)slot.userData;
+        }
+    }
+
+    void OnSlotPointerLeave(PointerLeaveEvent e)
+    {
+        VisualElement slot = (VisualElement)e.currentTarget;
+        if (slot != null && slot.userData != null)
+        {
+           int index = (int)slot.userData;
+            if (dragEndIndex == index)
+            {
+                dragEndIndex = -1;
+            }
+        }
+    }
+
+    void OnSlotPointerUp(PointerUpEvent e)
+    {
+        if (isDragging == false)
+        {
+            return;
+        }
+
+        isDragging = false;
+        if(dragGhostIcon != null)
+        {
+            dragGhostIcon.style.display = DisplayStyle.None;
+        }
+        //아이템 이동, 교체, 함침, 조합
+        //슬롯에 아이템이 없을 때
+        if(dragEndIndex >= 0 && dragEndIndex < totalSlotCount && dragEndIndex != dragStartIndex)
+        {
+            HandleItemDrop(dragStartIndex, dragEndIndex);
+        }
+
+        dragStartIndex = -1;
+    }
+
+    //인벤토리 클릭 이벤트
+    void OnSlotPointerDown(PointerDownEvent e)
+    {
+        VisualElement clickedSlot = (VisualElement)e.currentTarget;
+
+        if (clickedSlot == null || clickedSlot.userData == null)
+        {
+            return;
+        }
+
+        int slotIndex = (int)clickedSlot.userData;
+        if (e.button == 0) //왼쪽 버튼이 눌렸을 때
+        {
+            //아이템 이름과 설명 표시 기능
+            ShowItemInfo(slotIndex);
+            //드래그 시작, 고스트 아이콘 등장
+            if (slots[slotIndex].IsEmpty() == false)
+            {
+                isDragging = true;
+                dragStartIndex = slotIndex;
+                dragGhostIcon.style.backgroundImage = new StyleBackground(slots[slotIndex].icon);
+                dragGhostIcon.style.display = DisplayStyle.Flex;
+                dragGhostIcon.style.left = e.position.x - 60;
+                dragGhostIcon.style.top = e.position.y - 60;
+            }
+        }
+        else if (e.button == 1) //오른쪽 버튼이 눌렸을 때
+        {
+            //아이템 사용 기능
+            UseItem(slotIndex);
+            BuildInventorySlots();
+        }
+    }
+
+    void ShowItemInfo(int index)
+    {
+        InventoryItem clickeditem = slots[index];
+        if (clickeditem.IsEmpty() == true)
+        {
+            itemInfoLable.text = $"{index + 1}번 슬롯은 비어있습니다.";
+        }
+        else
+        {
+            itemInfoLable.text = $"[{clickeditem.name}] {clickeditem.description}";
+
+        }
+    }
+
+    void UseItem(int index)
+    {
+        InventoryItem item = slots[index];
+        if (item.IsEmpty() == true)
+        {
+            itemInfoLable.text = $"{(index + 1)}번 슬롯에는 사용할 아이템이 없습니다.";
+            return;
+        }
+        if (item.maxStack <= 1)
+        {
+            itemInfoLable.text = $"{item.name}은/는 사용할 수 없습니다.";
+            return;
+        }
+
+        string usedItem = item.name;
+        item.amount -= 1;
+        if(item.amount <= 0)
+        {
+            item.Clear(); //아이템 소멸
+            itemInfoLable.text = $"{usedItem}을/를 모두 소모하였습니다.";
+        }
+        else
+        {
+            itemInfoLable.text = $"{usedItem}사용! 남은 수량 {item.amount}개.";
+        }
+    }
+}
+
+[Serializable]
+public class InventoryItem
+{
+    public string name; //물약
+    public string description; //체력을 50 회복시킨다.
+    public Sprite icon; // 물약 모양
+    public int amount; //물약 갯수 현재 5개
+    public int maxStack; //최대 겹치기 최대 갯수 20개
+
+    public InventoryItem()
+    {
+        Clear();
+    }
+
+    public InventoryItem(string a, string b, Sprite c, int d, int e)
+    {
+        name = a;
+        description = b;
+        icon = c;
+        amount = d; 
+        maxStack = e;
+    }
+
+    public void Clear()
+    {
+        name = "";
+        description = "";
+        icon = null;
+        amount = 0;
+        maxStack = 0;
+    }
+
+    public InventoryItem Clone()
+    {
+        return new InventoryItem(name, description, icon, amount, maxStack);
+    }
+
+    public bool IsEmpty() //지금 클릭된 좌표의 데이터가 빈칸인지 아닌지 판별
+    {
+        if (name == null || name == "" || amount == 0)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
+    public bool IsSameItem(InventoryItem other)
+    {
+        if (other == null)
+        {
+            return false;
+        }
+        if (this.IsEmpty() == true || other.IsEmpty() == true)
+        {
+            return false;
+        }
+        if (this.name ==  other.name)
+        {
+            return true;
+        }
+        else
+        {
+            return false; //다른 경우의 예외가 발생할 때 변경할 것
+        }
+    }
+}
+
+using System;
+using System.Threading;
+using System.Diagnostics;
+
+namespace day15
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            /*Console.WriteLine("시작");
+            Thread.Sleep(2000);
+            Console.WriteLine("2초 후");
+            Thread.Sleep(1000);
+            Console.WriteLine("1초 후");
+            Stopwatch timer = new Stopwatch();
+            timer.Start();
+            while (true)
+            {
+                Console.WriteLine(timer.ElapsedMilliseconds);
+                Thread.Sleep(1000);
+            }*/
+
+            Stopwatch timer = new Stopwatch();
+            timer = Stopwatch.StartNew();
+            long lastAttack = 0;
+            while (true)
+            {
+                if(timer.ElapsedMilliseconds - lastAttack >= 2000)
+                {
+                    Console.WriteLine("몬스터 공격");
+                    lastAttack = timer.ElapsedMilliseconds;
+                }
+                Thread.Sleep(1000); //어처피 Thread.Sleep를 넣든 안넣든 2초에 한번씩 출력이 되지만, if문이 너무 많이 실행되서 과부하가 오는것을 방지하기 위해서 넣음
+            }
+        }
+    }
+}
+
+using System;
+using System.Threading;
+using System.Diagnostics;
+
+namespace day15_2
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            //플레이어
+            int playerhp = 100;
+            int playeratt = 10;
+            int playerpos = 0;
+            int level = 1;
+            int expPlayer = 0;
+            int maxExp = 100;
+
+            //몬스터
+            int monsterhp = 50;
+            int monsteratt = 7;
+            int monsterpos = 9;
+            int expMonster = 30;
+
+            //스테이지
+            int stage = 1;
+            int count = 0;
+
+            //맵
+            int map = 10;
+
+            //자동공격 타이머
+            Stopwatch timer = new Stopwatch();
+            timer = Stopwatch.StartNew();
+            
+            //몬스터 자동 움직임 공격 초기 값
+            long lastmonstermovement = 0;
+            long lastmonsteratt = 0;
+
+            //자동 움직임 딜레이
+            int monstermovedelay = 1000;
+            int monsterattdelay = 2000;
+
+            bool running = true;
+            while(running)
+            {
+                long clock = timer.ElapsedMilliseconds;
+
+                //플레이어 움직임 구현
+                if (Console.KeyAvailable) //키가 입력되면 true 아니면 flase
+                {
+                    ConsoleKey key = Console.ReadKey(true).Key;
+                    if(key == ConsoleKey.RightArrow)
+                    {
+                        if(playerpos < map - 1)
+                        {
+                            playerpos++;
+                        }
+                    }
+                    if(key == ConsoleKey.LeftArrow)
+                    {
+                        if(playerpos > 0)
+                        {
+                            playerpos--;
+                        }
+                    }
+                    if(key == ConsoleKey.Spacebar)
+                    {
+                        int distance = Math.Abs(playerpos - monsterpos);
+                        if(distance <= 1)
+                        {
+                            monsterhp -= playeratt;
+                            Console.WriteLine("몬스터를 공격했습니다.");
+                            Console.WriteLine($"공격력 : {playeratt}");
+                        }
+                    }
+                    if(key == ConsoleKey.Escape)
+                    {
+                        Console.WriteLine("게임을 종료하겠습니다");
+                        running = false;
+                    }
+                }
+
+                if(monsterhp <= 0)
+                {
+                    
+                    stage++;
+                    count++;
+
+                    monsterhp = 50 + (stage - 1) * 10;
+                    monsteratt = 7 + (stage - 1);
+                    monsterattdelay = Math.Max(500, 2000 - (stage - 1) * 20);
+                    expMonster = 30 + (stage - 1) * 7;
+                    lastmonstermovement = clock;
+                    lastmonsteratt = clock;
+                    monsterpos = 9;
+                    playerpos = 0;
+
+                    expPlayer += expMonster;
+                    if(expPlayer >= maxExp)
+                    {
+                        expPlayer -= maxExp;
+                        level++;
+                        maxExp += (level - 1) * 50;
+                        playeratt += 5;
+                        playerhp = 100;
+                    }
+                }
+
+                //몬스터 움직임 구현
+                if(clock - lastmonstermovement >= monstermovedelay)
+                {
+                    if (monsterpos > playerpos)
+                    {
+                        monsterpos--;
+                    }
+                    else if(monsterpos < playerpos)
+                    {
+                        monsterpos++;
+                    }
+                    lastmonstermovement = clock;
+                }
+                if(clock - lastmonsteratt >= monsterattdelay)
+                {
+                    int distance = Math.Abs(playerpos - monsterpos);
+                    if(distance <= 1)
+                    {
+                        playerhp -= monsteratt;
+                        Console.WriteLine("몬스터에게 공격받았습니다.");
+                        Console.WriteLine($"공격력 : {monsteratt}");
+                    }
+                    lastmonsteratt = clock;
+                }
+
+                if(playerhp <= 0)
+                {
+                    Console.WriteLine($"게임을 종료합니다.");
+                    running = false;
+                }
+
+                Console.Clear();
+                Console.WriteLine("실시간 몬스터 잡기 게임");
+                Console.WriteLine();
+                Console.WriteLine($"스테이지 : {stage}, 잡은 몬스터수 : {count}");
+                Console.WriteLine($"플레이어의 잔여hp : {Math.Max(playerhp, 0)}");
+                Console.WriteLine($"몬스터의 잔여hp : {Math.Max(monsterhp, 0)}");
+                Console.WriteLine($"플레이어 레벨 : {level}, 경험치 : {expPlayer} / {maxExp}");
+
+                for (int i = 0; i < map; i++) //지도 그리기
+                {
+                    if(i == playerpos && i == monsterpos) //전투 표시
+                    {
+                        Console.Write(" X ");
+                    }
+                    else if(i == playerpos) //플레이어
+                    {
+                        Console.Write(" P ");
+                    }
+                    else if (i == monsterpos) //몬스터
+                    {
+                        Console.Write(" M ");
+                    }
+                    else //빈 공간
+                    {
+                        Console.Write(" # ");
+                    }
+                }
+
+                Console.WriteLine();
+                Console.WriteLine();
+                Console.WriteLine("<-, -> : 이동");
+                Console.WriteLine("Space : 공격");
+                Console.WriteLine("ESC : 종료");
+                Thread.Sleep(50);
+            }
+            Console.Clear();
+            Console.WriteLine($"최종 스테이지 : {stage}, 사냥한 몬스터 수 : {count}");
+        }
+    }
+}
+
+using System;
+using System.Threading;
+
+namespace day15_3
+{
+    class hero
+    {
+        public void jump()
+        {
+            for (int i = 0; i <= 5; i++)
+            {
+                Console.WriteLine($"점프 횟수 : {i + 1}");
+                Thread.Sleep(1000);
+            }
+        }
+
+    }
+
+    internal class Program
+    {
+        static void move()
+        {
+            for (int i = 0; i <= 5; i++)
+            {
+                Console.WriteLine($"이동 횟수 : {i + 1}");
+                Thread.Sleep(1000 );
+            }
+        }
+
+        static void distance()
+        {
+            for (int i = 0; i <= 5; i++)
+            {
+                Console.WriteLine($"이동 거리 : {i + 1}");
+                Thread.Sleep(500);
+            }
+        }
+
+        static void Player()
+        {
+            for (int i = 0; i <= 5; i++)
+            {
+                Console.WriteLine($"플레이어의 공격");
+                Thread.Sleep(500);
+            }
+        }
+
+        static void Monster()
+        {
+            for (int i = 0; i <= 5; i++)
+            {
+                Console.WriteLine($"몬스터의 공격");
+                Thread.Sleep(1000);
+            }
+        }
+
+        static void work()
+        {
+            Thread.Sleep(3000);
+            Console.WriteLine("쓰레드 작업 완료");
+        }
+
+        static void work2()
+        {
+            Thread.Sleep(1000);
+            Console.WriteLine("쓰레드2 작업 완료");
+        }
+        
+        static void Main(string[] args)
+        {
+            /*move();
+            distance();*/
+
+            /*Thread t1 = new Thread(move);
+            Thread t2 = new Thread(distance); //Thread 선언
+            t1.Start();
+            t2.Start();*/
+
+            /*for (int i = 0; i <= 5; i++)
+            {
+                Console.WriteLine($"시간 경과 : {i}");
+                Thread.Sleep(1000);
+            }
+            Console.WriteLine("Thread 종료");*/
+
+            /*Thread p1 = new Thread(Player);
+            Thread p2 = new Thread(Monster);
+            p1.Start();
+            p2.Start();*/
+
+            /*hero h1 = new hero();
+            Thread hh1 = new Thread(h1.jump);
+            hh1.Start();*/
+            
+            Thread w1 = new Thread(work);
+            Thread w2 = new Thread(work2);
+            w1.Start();
+            w2.Start();
+            w1.Join(); //조인의 위치도 중요함
+            Console.WriteLine("메인 메서드 종료");
+        }
+    }
+}
+
+using System;
+using System.Threading;
+
+namespace day16
+{
+    internal class Program
+    {
+        static int playerHp = 100;
+        static object hpHp = new object();
+        static Thread t2;
+
+        static void Main(string[] args)
+        {
+            Thread t1 = new Thread(Pmove);
+            t2 = new Thread(Mmove);
+            Thread t3 = new Thread(Mmove);
+            t1.Start();
+            t2.Start();
+            t1.Join();
+            //t2.Join();
+            Console.WriteLine("전투 시작");
+        }
+
+        static void Pmove()
+        {
+            for(int i = 0; i <= 2; i++)
+            {
+                Console.WriteLine($"주인공 이동 : {i}");
+                /*playerHp -= 5;
+                Console.WriteLine(playerHp);*/
+                Thread.Sleep(1000);
+            }
+            Console.WriteLine("몬스터 쳐다보기");
+            t2.Join();
+            Console.WriteLine("몬스터 확인");
+        }
+
+        static void Mmove()
+        {
+            for (int i = 0; i <= 5; i++)
+            {
+                Console.WriteLine($"슬라임 이동 : {i}");
+                /*playerHp -= 5;
+                lock (hpHp)
+                {
+                    playerHp -= 5;
+                    Console.WriteLine($"몬스터 공격 : {playerHp}");
+                }
+                Console.WriteLine(playerHp);*/
+                Thread.Sleep(1000);
+            }
+        }
+    }
+}
+
+namespace day16_2
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            //람다
+            //기본형태 : () => 실행할 코드;  () => {실행할 코드;} =>ㄹ 람다 연산자
+
+            Action a = Hello;
+            a();
+
+            Action a1 = () => { Console.WriteLine("안녕하세요"); }; //(): 매개변수가 없음을 표현, =>: 람다식임을 표현, {): 실행하고자 하는 코드부분을 작성
+            a1();
+
+            Action<int> a2 = (damage) => { Console.WriteLine($"공격력 : {damage}"); };
+            a2(20);
+
+            att(100);
+
+            Func<int, int, int> add = (a, b) => { return a + b; }; //리턴타입이 있는 람다식, Func<매개변수, 매개변수, 리턴타입>
+            int sum = add(1, 4);
+            Console.WriteLine(sum);
+
+            //Action<>: 반환값 매개변수 없음
+            //Action<int>: 반환값 없음, 매개변수 int 1개
+            //Func<int, int>: 반환값 int 1개, 매개변수 int 1개
+            ////Func<int, int, int>: 반환값 int 1개, 매개변수 int 2개, 마지막 타입이 반환값의 타입.
+        }
+
+        static void Hello()
+        {
+            Console.WriteLine("Say Hello");
+        }
+
+        static void att(int damage)
+        {
+            //Console.WriteLine($"함수 공격력 : {damage}");
+            Action<int> a3 = (dam) => { Console.WriteLine($"함수 공격력 : {dam}"); };
+            a3(damage);
+        }
+    }
+}
+
+namespace day17
+{
+    internal class Program
+    {
+        static void move1()
+        {
+            for (int i = 0; i <= 3; i++)
+            {
+                Console.WriteLine($"이동1 : {i}");
+                Thread.Sleep(1000);
+            }
+        }
+
+        static void move2()
+        {
+            for (int i = 0; i <= 3; i++)
+            {
+                Console.WriteLine($"이동2 : {i}");
+                Thread.Sleep(1000);
+            }
+        }
+
+        static void Hello()
+        {
+            Console.WriteLine("안녕하세요!");
+        }
+
+        static int sum()
+        {
+            return 100;
+        }
+
+        static double score(int kor, int math, int eng)
+        {
+            return (kor + math +  eng) / 3;
+        }
+
+        static void runrun(string msg, int count, int delay)
+        {
+            for (int i = 1; i <= count; i++)
+            {
+                Console.WriteLine($"{msg}  {i}");
+                Thread.Sleep(delay);
+            }
+        }
+
+        static void Main(string[] args)
+        {
+            /*move1();
+            move2();*/
+
+            /*Thread m1 = new Thread(move1); //쓰레드 선언
+            Thread m2 = new Thread(move2);
+            m1.Start(); //쓰레드 실행
+            m2.Start();
+            m1.Join(); //해당 쓰레드가 종료될때까지 기다리는 기능
+            m2.Join();
+            Console.WriteLine("end move");*/
+
+            //리턴 타입이 없는 람다식
+            /*Hello();
+            Action hello = () => { Console.WriteLine("람다식 안녕!"); }; //람다
+            hello();
+            Action<int> bye = (i) => { Console.WriteLine($"안녕의 횟수 : {i}"); }; //람다식 유형
+            Action<int> bye2 = (int i) => { Console.WriteLine($"안녕의 횟수 : {i}"); };
+            Action<int, int> bye3 = (i, j) => { Console.WriteLine($"안녕의 횟수 : {i}"); };
+            Action<int, string> bye4 = (i, k) => { Console.WriteLine($"안녕의 횟수 : {i}"); };
+            bye(3);
+            bye2(4);
+            bye3(5, 6);
+            bye4(7, "홍길동");*/
+
+            //리턴 타입이 있는 람다식
+            /*int s = sum();
+            Func<int> num = () => { return 50; };
+            Func<string> num1 = () => { return "50"; };
+            Func<int, int> num2 = (number) => { return number * 2; };
+            int s1 = num();
+            string s2 = num1();
+            Console.WriteLine(s1);
+
+            double avg = score(90, 60, 80);
+            Console.WriteLine(avg);
+
+            Func<int, int, int, double> average = (a, b, c) => { return (a + b + c) / 3; };
+            double avrg = average(90, 60, 80);
+            Console.WriteLine(avrg);
+
+            Func<int, int, bool> up = (exp, maxexp) => { return exp >= maxexp; };
+            if (up(120, 100))
+            {
+                Console.WriteLine("레벨업 가능");
+            }
+            else
+            {
+                Console.WriteLine("레벨업 불가능");
+            }
+
+            Func<int, int, int, int> heal = (int hp, int cure, int maxhp) => { hp += cure; if (hp >= maxhp) { hp = maxhp; } return hp; };*/
+
+            Thread player = new Thread(() => runrun("몬스터 공격", 5, 1000));
+            Thread monster = new Thread(() => runrun("몬스터 이동", 3, 1000));
+
+            player.Start();
+            monster.Start();
+            player.Join();
+            monster.Join();
+
+            Console.WriteLine("작업 종료");
+        }
+    }
+}
+
+
+using System.Collections;
+
+namespace day17_2
+{
+    internal class Program
+    {
+        static void move1()
+        {
+            Console.WriteLine("이건 쓰레드 이동");
+            Thread.Sleep(3000);
+            Console.WriteLine("쓰레드 이동 끝");
+        }
+
+        static IEnumerator num()
+        {
+            yield return 10; //첫번째 MoveNext()를 실행했을 때.
+            yield return 20; //두번째 MoveNext()를 실행했을 때.
+            yield return 30; //세번째 MoveNext()를 실행했을 때.
+        }
+
+        static IEnumerator move2()
+        {
+            Console.WriteLine("=============움직임2 시작=============");
+            yield return null;
+            Console.WriteLine("=============움직임2 추가 움직임=============");
+            yield return null;
+            Console.WriteLine("=============움직임2 종료=============");
+        }
+
+        static IEnumerator move3()
+        {
+            for (int i = 1; i <= 3; i++)
+            {
+                Console.WriteLine($"이동 이동 이동 : {i}");
+                yield return null;
+            }
+            Console.WriteLine($"이동 종료");
+        }
+
+        static IEnumerator carmove()
+        {
+            for(int i = 1; i <= 5; i++)
+            {
+                Console.WriteLine($"자동차로 씽씽 * {i}");
+                yield return null;
+            }
+            Console.WriteLine("자동차 이동 종료");
+        }
+
+        static IEnumerator horsemove()
+        {
+            for (int i = 1; i <= 5; i++)
+            {
+                Console.WriteLine($"말로 다그닥 * {i}");
+                yield return null;
+            }
+            Console.WriteLine("말 이동 종료");
+        }
+
+        static void Main(string[] args)
+        {
+            //쓰레드 슬립이 영향을 미치는 범위
+            /*Console.WriteLine("시작");
+            // move();//쓰레드 슬립 -- 여기 메인에서 실행 되었기 때문에 메인쓰레드가 멈춤
+            Thread m1 = new Thread(move1);
+            m1.Start();
+            for (int i = 1; i <= 5; i++)
+            {
+                Console.WriteLine("메인 쓰레드 이동" + i);
+                Thread.Sleep(500);
+            }
+            m1.Join();
+            Console.WriteLine(" 끝~~");*/
+
+            /*IEnumerator number = num();
+            number.MoveNext();
+            Console.WriteLine(number.Current);
+            number.MoveNext();
+            Console.WriteLine(number.Current);
+            number.MoveNext();
+            Console.WriteLine(number.Current);*/
+
+            //yield 리턴 기능 확인
+            /*Console.WriteLine("메인 시작");
+            IEnumerator m1 = move2();
+            Console.WriteLine("에뮬 생성 완료");
+            m1.MoveNext();
+            Console.WriteLine("여기는 메인 1");
+            m1.MoveNext();
+            Console.WriteLine("여기는 메인 2");
+            m1.MoveNext();
+            Console.WriteLine("여기는 메인 3");*/
+
+            //코루틴 형태 구현
+            /*IEnumerator m3 = move3();
+            while (m3.MoveNext())
+            {
+                Console.WriteLine("플레이어 2 이동이동");
+                Thread.Sleep(1000);
+            }
+            Console.WriteLine("움직임 종료");*/
+
+            IEnumerator cm = carmove();
+            IEnumerator hm = horsemove();
+
+            bool crun = true;
+            bool hrun = true;
+
+            while (crun || hrun)
+            {
+                if(crun)
+                {
+                    crun = cm.MoveNext();
+                }
+                if(hrun)
+                {
+                    hrun = hm.MoveNext();
+                }
+                if(hrun || crun)
+                {
+                    Thread.Sleep(1000);
+                }
+            }
+        }
+    }
+}
+
+using UnityEngine;
+using System.Collections;
+
+public class studycoroutin : MonoBehaviour
+{
+    void move()
+    {
+        Debug.Log("2 번째 이동");
+        Debug.Log("3 번째 이동");
+    }
+
+    IEnumerator move2()
+    {
+        Debug.Log("B 번째 이동");
+        yield return new WaitForSeconds(2f);
+        Debug.Log("C 번째 이동");
+    }
+
+    IEnumerator move3()
+    {
+        Debug.Log("움직임 시작");
+        yield return new WaitForSeconds(1);
+        Debug.Log("움직임 끝");
+    }
+
+    void Start()
+    {
+        move3(); //-> 이렇게 함수처럼 실행하면 오류표시가 안나지만 실행도 안됨.
+        StartCoroutine(move3()); //-->이런식으로 실행해야함
+        /*Debug.Log("1 번째 이동");
+        //move();-- 일반 메서드 실행
+        StartCoroutine(move2());
+        Debug.Log("4 번째 이동");
+        Debug.Log("5 번째 이동");*/
+        // Debug.Log("차 사야지~");
+        //StartCoroutine(buycar());
+        //Debug.Log("차 가격 입금");
+        //IEnumerator 이름()
+        //{ 실행할 코드; yield return new WaitForSeconds(대기 시간 초); (있다면) 실행할 코드;}
+        //StartCoroutine(메서드 이름());--> 실행
+    }
+
+    /*IEnumerator buycar()
+    {
+        Debug.Log("매장에 들어감");
+        yield return new WaitForSeconds(1f);
+        Debug.Log("상담 받음");
+        yield return new WaitForSeconds(1f);
+        Debug.Log("구매 확정");
+    }*/
+
+    void Update()
+    {
+
+    }
+}
+
+using System.Threading;
+using UnityEngine;
+
+public class StudyThread : MonoBehaviour
+{
+    void PlayerMove()
+    {
+        Debug.Log("움직임 준비");
+        Thread.Sleep(5000);
+        Debug.Log("플레이어 움직임 시작");
+    }
+
+    void Start()
+    {
+        Debug.Log("게임 시작");
+        PlayerMove();
+        Debug.Log("게임 종료");
+    }
+
+    void Update()
+    {
+        transform.Rotate(0, 90f * Time.deltaTime, 0);
+    }
+}
+using System.Collections;
+using System.Threading;
+using UnityEngine;
+
+public class CoroutineRotate : MonoBehaviour
+{
+    IEnumerator Playermove()
+    {
+        Debug.Log("움직임 준비");
+        yield return new WaitForSeconds(5);
+        Debug.Log("플레이어 움직임 시작");
+    }
+
+    float timer = 0;
+    bool okSleep = false;
+
+    void worker()
+    {
+        Debug.Log("워커 쓰레드 시작");
+        Thread.Sleep(5000);
+        Debug.Log("워커 쓰레드 종료");
+    }
+
+    void Start()
+    {
+        Debug.Log("게임 시작");
+        /*StartCoroutine(Playermove());
+        Debug.Log("움직이는것 확인 완료");*/
+    }
+
+    void Update()
+    {
+        transform.Rotate(0, 90f * Time.deltaTime, 0);
+        timer += Time.deltaTime;
+        if(timer >= 3f && okSleep == false)
+        {
+            okSleep = true;
+            Thread w1 = new Thread(worker);
+            w1.IsBackground = true; //백그라운드 쓰레드로 설정해라 라는 코드
+            Debug.Log("메인 쓰레드 대기");
+            Thread.Sleep(5000);
+            Debug.Log("메인 쓰레드 대기 종료");
+        }
+
+        /*transform.Rotate(0, 90f * Time.deltaTime, 0);*/
+    }
+}
+
+using UnityEngine;
+using System.Threading;
+using System.Collections;
+
+public class WrongThread : MonoBehaviour
+{
+    float moveX = 0f;
+    volatile bool okok = false;
+
+    void Worker()
+    {
+        Debug.Log("워커 쓰레드 실행");
+        Thread.Sleep(3000);
+        transform.position = new Vector3(3f, 0, 0);
+        Debug.Log("워커 쓰레드 종료");
+    }
+
+    void Worker2()
+    {
+        Debug.Log("별도 쓰레드 계산 시작");
+        Thread.Sleep(3000);
+        moveX = 7f;
+        okok = true;
+        Debug.Log("계산 끝~");
+    }
+
+    IEnumerator Worker3()
+    {
+        Debug.Log("플레이어 이동 준비 시작");
+        yield return new WaitForSeconds(3f);
+        transform.position = new Vector3(3f, 0, 0);
+        Debug.Log("플레이어 이동 완료");
+    }
+
+    void Start()
+    {
+        /*Thread w1 = new Thread(Worker2);
+        w1.IsBackground = true;
+        w1.Start();*/
+
+        Debug.Log("게임 시작");
+        StartCoroutine(Worker3());
+    }
+
+    void Update()
+    {
+        transform.Rotate(0, 90f * Time.deltaTime, 0);
+        /*if (okok == true)
+        {
+            transform.position = new Vector3(moveX, 0, 0);
+            okok = false;
+            Debug.Log("메인 쓰레드에서 이동 성공");
+        }*/
+    }
+}
+
+using UnityEngine;
+using System.Collections;
+
+public class ReturnType : MonoBehaviour
+{
+    public float speed = 2f;
+    int monsterHp = 50;
+    int damage = 10;
+    public float speed2 = 90f;
+
+    IEnumerator Move()
+    {
+        while (true)
+        {
+            transform.position += Vector3.right * speed * Time.deltaTime;
+            yield return null;
+            //yield return new WaitForSeconds(1f);
+        }
+        transform.position = new Vector3(10f, transform.position.y, transform.position.z);
+        Debug.Log("리턴 널을 활용한 이동 구현 방식");
+    }    
+
+    IEnumerator Att()
+    {
+        while(monsterHp > 0)
+        {
+            monsterHp -= damage;
+            Debug.Log($"공격 시작");
+            Debug.Log($"몬스터 체력 : {monsterHp}");
+
+            if(monsterHp <= 0)
+            {
+                Debug.Log($"사냥 성공");
+                yield break;
+            }
+            yield return new WaitForSeconds(2f);
+        }
+    }
+
+    IEnumerator time1()
+    {
+        yield return new WaitForSeconds(3f);
+        Debug.Log("게임 안에 시간 3초 경과");
+    }
+
+    IEnumerator time2()
+    {
+        yield return new WaitForSecondsRealtime(3f);
+        Debug.Log("현실 세계 시간 3초 경과");
+        Time.timeScale = 1.0f;
+        Debug.Log("게임 시간 초기화");
+    }
+
+    void OnDestroy()
+    {
+        Time.timeScale = 1.0f;    
+    }
+
+    IEnumerator Att2(int attPower, float delay, int count)
+    {
+        /*while (monsterHp > 0)
+        {
+            yield return new WaitForSeconds(2f);
+            monsterHp -= damage;
+            Debug.Log($"몬스터 체력 : {monsterHp}");
+        }*/
+
+        for (int i = 0; i < count; i++)
+        {
+            monsterHp -= attPower;
+            Debug.Log($"{i} ");
+            Debug.Log($"{monsterHp}, 공격횟수 : {count}");
+
+            if(i < count)
+            {
+                yield return new WaitForSeconds(delay);
+            }
+        }
+        Debug.Log($"모든 공격 완료!");
+    }
+
+    IEnumerator UpStage()
+    {
+        Debug.Log("몬스터 사냥 중");
+        yield return new WaitUntil(() => monsterHp <= 0);
+        Debug.Log("사냥 완료");
+        Debug.Log("다음 단계로 이동");
+    }
+
+    void Start()
+    {
+        //StartCoroutine(Move());
+        //StartCoroutine(Att());
+        //Time.timeScale = 1f;
+        /*Time.timeScale = 0;
+        StartCoroutine(time1());
+        StartCoroutine(time2());*/
+        Debug.Log("시작!");
+        StartCoroutine(Att2(15, 2f, 5));
+        StartCoroutine(UpStage());
+    }
+
+    void Update()
+    {
+        transform.Rotate(0, speed2 * Time.deltaTime, 0);
+        if(Input.GetKeyDown(KeyCode.Alpha1))
+        {
+            Time.timeScale = 1f;
+            Debug.Log("정상 속도");
+        }
+        if(Input.GetKeyDown(KeyCode.Alpha2))
+        {
+            Time.timeScale = 0.5f;
+            Debug.Log("0.5배 속도");
+        }
+        if(Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            Time.timeScale = 2f;
+            Debug.Log("2배 속도");
+        }
+        if(Input.GetKeyDown(KeyCode.Alpha4))
+        {
+            Time.timeScale = 0f;
+            Debug.Log("시간 정지");
+        }
+    }
+}
+
+//yield return null; => 프레임 기준으로 다음 프레임까지 대기(정지).
+//yield return new WaitForSeconds(3f); => 게임시간 3초간 대기(정지).
+//yield return new WaitForSecondsRealtime(3f); => 현실시간(실제시간)으로 3초간 대기(정지).
+//yield return new WaitUntil(조건); => 조건이 참일 때까지 대기(정지).
+//yield return new WaitWhile(조건); => 조건이 참인 동안 대기(정지).
+//yield break; => 코루틴 종료.
+//Time.timeScale = 1f; => 정상 속동
+//Time.timeScale = 2f; => 2배 속도
