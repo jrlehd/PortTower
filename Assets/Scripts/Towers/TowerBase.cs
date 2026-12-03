@@ -5,13 +5,32 @@ using UnityEngine;
 public class TowerBase : MonoBehaviour
 {
     public int towerId;
+    public int towerLevel = 1;
+    public int maxTowerLevel = 3;
+    public int upgradeGoldCost = 15;
     public float attackRange = 5f;
     public float attackInterval = 1f;
     public int attackDamage = 5;
+    public float buildDuration = 0.65f;
     public bool isOverclocked = false;
     public EnemyController currentTarget;
     float attackTimer;
     float overclockTimer;
+    float buildTimer;
+    bool isConstructing;
+    bool skipConstruction;
+    SpriteRenderer towerRenderer;
+    GameObject buildBarRoot;
+    Transform buildBarFill;
+
+    void Start()
+    {
+        towerRenderer = GetComponent<SpriteRenderer>();
+        if (skipConstruction == false && buildDuration > 0f)
+        {
+            BeginConstruction();
+        }
+    }
 
     void Update()
     {
@@ -19,9 +38,102 @@ public class TowerBase : MonoBehaviour
         {
             return;
         }
+        if (isConstructing == true)
+        {
+            UpdateConstruction();
+            return;
+        }
         UpdateTimer();
         FindNearestTarget();
         CheckAttack();
+    }
+
+    //건설 게이지 생략 (이어하기 복원용)
+    public void SkipConstruction()
+    {
+        skipConstruction = true;
+        if (isConstructing == true)
+        {
+            FinishConstruction();
+        }
+    }
+
+    //건설 시작 및 진행 게이지 생성
+    void BeginConstruction()
+    {
+        isConstructing = true;
+        buildTimer = 0f;
+
+        if (towerRenderer != null)
+        {
+            Color c = towerRenderer.color;
+            c.a = 0.55f;
+            towerRenderer.color = c;
+        }
+
+        Texture2D tex = new Texture2D(2, 2);
+        tex.SetPixel(0, 0, Color.white);
+        tex.SetPixel(1, 0, Color.white);
+        tex.SetPixel(0, 1, Color.white);
+        tex.SetPixel(1, 1, Color.white);
+        tex.Apply();
+        Sprite barSprite = Sprite.Create(tex, new Rect(0, 0, 2, 2), new Vector2(0.5f, 0.5f), 2f);
+
+        buildBarRoot = new GameObject("BuildProgressBar");
+        buildBarRoot.transform.SetParent(transform);
+        buildBarRoot.transform.localPosition = new Vector3(0f, 0.72f, 0f);
+
+        GameObject bgObj = new GameObject("Bg");
+        bgObj.transform.SetParent(buildBarRoot.transform);
+        bgObj.transform.localPosition = Vector3.zero;
+        bgObj.transform.localScale = new Vector3(1.1f, 0.16f, 1f);
+        SpriteRenderer bgSr = bgObj.AddComponent<SpriteRenderer>();
+        bgSr.sprite = barSprite;
+        bgSr.color = new Color(0.1f, 0.1f, 0.15f, 0.9f);
+        bgSr.sortingOrder = 19;
+
+        GameObject fillObj = new GameObject("Fill");
+        fillObj.transform.SetParent(buildBarRoot.transform);
+        fillObj.transform.localPosition = new Vector3(-0.5f, 0f, 0f);
+        fillObj.transform.localScale = new Vector3(0f, 0.11f, 1f);
+        SpriteRenderer fillSr = fillObj.AddComponent<SpriteRenderer>();
+        fillSr.sprite = barSprite;
+        fillSr.color = new Color(1f, 0.82f, 0.25f, 1f);
+        fillSr.sortingOrder = 20;
+        buildBarFill = fillObj.transform;
+    }
+
+    //건설 게이지 갱신
+    void UpdateConstruction()
+    {
+        buildTimer += Time.deltaTime;
+        float ratio = Mathf.Clamp01(buildTimer / buildDuration);
+        if (buildBarFill != null)
+        {
+            buildBarFill.localScale = new Vector3(ratio, 0.11f, 1f);
+            buildBarFill.localPosition = new Vector3(-0.5f + ratio * 0.5f, 0f, 0f);
+        }
+
+        if (buildTimer >= buildDuration)
+        {
+            FinishConstruction();
+        }
+    }
+
+    //건설 완료 처리
+    void FinishConstruction()
+    {
+        isConstructing = false;
+        if (towerRenderer != null)
+        {
+            Color c = towerRenderer.color;
+            c.a = 1f;
+            towerRenderer.color = c;
+        }
+        if (buildBarRoot != null)
+        {
+            Destroy(buildBarRoot);
+        }
     }
 
     //오버클럭 활성화
@@ -29,6 +141,44 @@ public class TowerBase : MonoBehaviour
     {
         isOverclocked = true;
         overclockTimer = duration;
+    }
+
+    //인게임 타워 레벨업
+    public bool UpgradeInGame()
+    {
+        if (towerLevel >= maxTowerLevel || MainManager.instance == null)
+        {
+            return false;
+        }
+
+        if (MainManager.instance.UseGold(upgradeGoldCost) == true)
+        {
+            ApplyLevelUpStats();
+            Debug.Log($"타워 강화 완료! (Lv.{towerLevel})");
+            return true;
+        }
+        return false;
+    }
+
+    //저장된 타워 레벨 복원
+    public void ApplySavedLevel(int targetLevel)
+    {
+        while (towerLevel < targetLevel && towerLevel < maxTowerLevel)
+        {
+            ApplyLevelUpStats();
+        }
+    }
+
+    //레벨업 스탯 증가
+    void ApplyLevelUpStats()
+    {
+        towerLevel++;
+        if (attackDamage > 0)
+        {
+            attackDamage += 2;
+        }
+        attackRange += 0.5f;
+        attackInterval = Mathf.Max(0.1f, attackInterval * 0.85f);
     }
 
     //공격 및 오버클럭 타이머 갱신
@@ -47,10 +197,6 @@ public class TowerBase : MonoBehaviour
         if (isOverclocked == true)
         {
             speedMultiplier = 2f;
-        }
-        if (MainManager.instance != null)
-        {
-            speedMultiplier += MainManager.instance.towerSpeedBonus;
         }
         attackTimer += Time.deltaTime * speedMultiplier;
     }
@@ -82,7 +228,6 @@ public class TowerBase : MonoBehaviour
         if (MainManager.instance != null)
         {
             finalDamage += MainManager.instance.towerDamageBonus;
-            finalDamage += MainManager.instance.GetTowerLevelDamageBonus(towerId);
         }
         return finalDamage;
     }
@@ -127,11 +272,13 @@ public class TowerBase : MonoBehaviour
     //공격 실행
     public virtual void Attack()
     {
-        if (currentTarget != null)
+        if (currentTarget == null)
         {
-            Debug.DrawLine(transform.position, currentTarget.transform.position, Color.red, 0.2f);
-            currentTarget.TakeDamage(GetFinalDamage());
+            return;
         }
+
+        Debug.DrawLine(transform.position, currentTarget.transform.position, Color.red, 0.2f);
+        currentTarget.TakeDamage(GetFinalDamage());
     }
 
     //사거리 시각화

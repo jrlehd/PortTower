@@ -1,12 +1,16 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 //웨이브 매니저
 public class WaveManager : MonoBehaviour
 {
     public GameObject enemyPrefab;
+    public GameObject bossPrefab;
     public WaypointPath path;
     public GameObject portalObject;
+    public Transform portalSpawnPoint;
+    public TowerBuilder towerBuilder;
     public List<GameObject> mapPrefabs = new List<GameObject>();
     public float spawnInterval = 1.5f;
     public float waveDelay = 3f;
@@ -25,6 +29,13 @@ public class WaveManager : MonoBehaviour
         if (portalObject != null)
         {
             portalObject.SetActive(false);
+        }
+
+        if (MainManager.instance != null && MainManager.instance.isResumingWave == true)
+        {
+            MainManager.instance.isResumingWave = false;
+            StartWave(MainManager.instance.currentWave);
+            return;
         }
 
         if (MainManager.instance == null || MainManager.instance.isGameActive == true)
@@ -78,6 +89,11 @@ public class WaveManager : MonoBehaviour
             Destroy(currentMapInstance);
         }
 
+        if (towerBuilder != null)
+        {
+            towerBuilder.ClearAllTowers();
+        }
+
         int stageNum = 1;
         if (MainManager.instance != null)
         {
@@ -92,6 +108,19 @@ public class WaveManager : MonoBehaviour
             if (foundPath != null)
             {
                 path = foundPath;
+            }
+
+            if (towerBuilder != null)
+            {
+                Transform buildableChild = currentMapInstance.transform.Find("Grid/BuildableTilemap");
+                if (buildableChild == null)
+                {
+                    buildableChild = currentMapInstance.transform.Find("BuildableTilemap");
+                }
+                if (buildableChild != null)
+                {
+                    towerBuilder.buildable = buildableChild.GetComponent<Tilemap>();
+                }
             }
         }
     }
@@ -146,7 +175,17 @@ public class WaveManager : MonoBehaviour
             return;
         }
 
-        GameObject newEnemy = Instantiate(enemyPrefab, path.waypoints[0].position, Quaternion.identity);
+        GameObject prefabToSpawn = enemyPrefab;
+        if (bossPrefab != null && MainManager.instance != null)
+        {
+            if (MainManager.instance.currentStage >= MainManager.instance.maxStages && MainManager.instance.currentWave == maxWavesPerStage && spawnedCount == currentWaveTargetCount - 1)
+            {
+                prefabToSpawn = bossPrefab;
+                Debug.Log("보스 몬스터 등장!");
+            }
+        }
+
+        GameObject newEnemy = Instantiate(prefabToSpawn, path.waypoints[0].position, Quaternion.identity);
         EnemyController enemyCtrl = newEnemy.GetComponent<EnemyController>();
         if (enemyCtrl != null)
         {
@@ -237,12 +276,21 @@ public class WaveManager : MonoBehaviour
     //스테이지 클리어 처리
     void ClearStage()
     {
-        MainManager.instance.isStageCleared = true;
-        Debug.Log($"스테이지 {MainManager.instance.currentStage} 클리어! 시작 지점에 붉은 포탈이 열렸습니다.");
-
-        if (portalObject != null && path != null && path.waypoints.Count > 0)
+        if (MainManager.instance.currentStage >= MainManager.instance.maxStages)
         {
-            portalObject.transform.position = path.waypoints[0].position;
+            MainManager.instance.TriggerGameClear();
+            return;
+        }
+
+        MainManager.instance.isStageCleared = true;
+        Debug.Log($"스테이지 {MainManager.instance.currentStage} 클리어! 맵 안에 붉은 포탈이 열렸습니다.");
+
+        if (portalObject != null)
+        {
+            if (portalSpawnPoint != null)
+            {
+                portalObject.transform.position = portalSpawnPoint.position;
+            }
             portalObject.SetActive(true);
         }
     }

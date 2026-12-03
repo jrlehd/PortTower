@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 //주인공 전장 개입 스킬
 public class PlayerSkills : MonoBehaviour
 {
+    public TowerBuilder towerBuilder;
     public float skillRange = 3.5f;
     public float overclockDuration = 5f;
     public float knockbackDistance = 2.5f;
@@ -70,33 +71,11 @@ public class PlayerSkills : MonoBehaviour
     //타워 오버클럭 (Q)
     void UseOverclock()
     {
-        List<Collider2D> hits = new List<Collider2D>();
-        Physics2D.OverlapCircle(transform.position, skillRange, new ContactFilter2D().NoFilter(), hits);
-
         TowerBase nearestTower = null;
-        float minDistance = float.MaxValue;
 
-        for (int i = 0; i < hits.Count; i++)
+        if (towerBuilder != null)
         {
-            TowerBase tower = hits[i].GetComponent<TowerBase>();
-            if (tower == null)
-            {
-                TowerSlot slot = hits[i].GetComponent<TowerSlot>();
-                if (slot != null && slot.installedTower != null)
-                {
-                    tower = slot.installedTower.GetComponent<TowerBase>();
-                }
-            }
-
-            if (tower != null)
-            {
-                float dist = Vector2.Distance(transform.position, tower.transform.position);
-                if (dist < minDistance)
-                {
-                    minDistance = dist;
-                    nearestTower = tower;
-                }
-            }
+            nearestTower = towerBuilder.FindNearestTower(transform.position, skillRange);
         }
 
         if (nearestTower != null)
@@ -173,5 +152,37 @@ public class PlayerSkills : MonoBehaviour
         }
 
         Debug.Log($"스턴 다트 명중! 적 {stunnedCount}마리 {stunDuration}초 정지");
+    }
+
+    //최종 스킬 쿨타임 반환
+    public float GetFinalCooldown()
+    {
+        float finalCooldown = skillCooldown;
+        if (MainManager.instance != null)
+        {
+            finalCooldown = Mathf.Max(1.0f, skillCooldown - MainManager.instance.skillCooldownBonus);
+        }
+        return finalCooldown;
+    }
+
+    //스킬별 남은 쿨타임 반환 (0: Q, 1: Space, 2: E)
+    public float GetRemainingCooldown(int skillIndex)
+    {
+        float finalCooldown = GetFinalCooldown();
+        float elapsed = finalCooldown;
+        if (skillIndex == 0)
+        {
+            elapsed = qTimer;
+        }
+        else if (skillIndex == 1)
+        {
+            elapsed = wTimer;
+        }
+        else if (skillIndex == 2)
+        {
+            elapsed = eTimer;
+        }
+
+        return Mathf.Max(0f, finalCooldown - elapsed);
     }
 }

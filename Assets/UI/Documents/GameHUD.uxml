@@ -2,40 +2,49 @@
     <Style src="/Assets/UI/Styles/GameHUD.uss" />
     <ui:VisualElement name="RootContainer" class="root-container">
         <ui:VisualElement class="top-area">
-            <ui:VisualElement name="TopHudBar" class="top-hud-bar">
-                <ui:Label name="StageLabel" text="스테이지 1" class="hud-text" />
-                <ui:Label name="WaveLabel" text="웨이브 1 / 3" class="hud-text" />
-                <ui:Label name="EnemyLabel" text="남은 적: 0" class="hud-text" />
-                <ui:Label name="GoldLabel" text="골드: 0" class="hud-text hud-gold" />
-                <ui:Label name="MetaLabel" text="연구: 0P" class="hud-text hud-meta" />
-                <ui:Label name="HealthLabel" text="기지 체력: 10" class="hud-text hud-health" />
-                <ui:Button name="MenuButton" text="≡" class="menu-icon-btn" />
+            <ui:VisualElement name="TopHudRow" class="top-hud-row">
+                <ui:VisualElement name="TopLeftHud" class="top-left-hud">
+                    <ui:Label name="GoldLabel" text="골드: 0" class="hud-text hud-gold" />
+                    <ui:Label name="WaveLabel" text="웨이브 1 / 3" class="hud-text hud-wave" />
+                    <ui:Label name="HealthLabel" text="체력: 10" class="hud-text hud-health" />
+                </ui:VisualElement>
+                <ui:VisualElement name="TopRightHud" class="top-right-hud">
+                    <ui:VisualElement name="MinimapFrame" class="minimap-frame">
+                        <ui:VisualElement name="MinimapDisplay" class="minimap-display" />
+                    </ui:VisualElement>
+                    <ui:Button name="MenuButton" text="≡" class="menu-icon-btn" />
+                </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="WaveWaitBar" class="wave-wait-bar hidden">
                 <ui:Label name="WaveWaitLabel" text="다음 웨이브까지 3초" class="wave-wait-text" />
                 <ui:Button name="NextWaveNowButton" text="바로 시작 (+5G)" class="wave-skip-btn" />
             </ui:VisualElement>
+            <ui:Label name="WarningToast" text="골드가 부족합니다!" class="warning-toast hidden" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="PortalGuideBar" class="portal-guide-bar hidden">
+            <ui:Label name="PortalGuideLabel" text="➡" class="portal-guide-text" />
         </ui:VisualElement>
 
         <ui:VisualElement name="SkillBar" class="bottom-skill-bar">
             <ui:VisualElement class="skill-box">
-                <ui:Label name="SkillQLabel" text="[Q] 오버클럭" class="skill-text" />
+                <ui:Label name="SkillQLabel" text="[Q]&#10;칙령" class="skill-text" />
             </ui:VisualElement>
             <ui:VisualElement class="skill-box">
-                <ui:Label name="SkillSpaceLabel" text="[Space] 넉백" class="skill-text" />
+                <ui:Label name="SkillSpaceLabel" text="[Space]&#10;넉백" class="skill-text" />
             </ui:VisualElement>
             <ui:VisualElement class="skill-box">
-                <ui:Label name="SkillELabel" text="[E] 스턴 다트" class="skill-text" />
+                <ui:Label name="SkillELabel" text="[E]&#10;스턴" class="skill-text" />
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 
     <ui:VisualElement name="StartPanel" class="overlay-panel">
         <ui:VisualElement class="panel-card">
-            <ui:Label text="이세계 고인물 생존 액션-디펜스" class="title-text" />
-            <ui:Label text="극단적인 타워들과 함께 전장을 뒤엎으세요" class="subtitle-text" />
+            <ui:Label text="체스 디펜스 : 킹의 반격" class="title-text" />
+            <ui:Label text="킹과 체스 타워로 타락한 폰의 진격을 막아내세요" class="subtitle-text" />
             <ui:Button name="StartButton" text="게임 시작" class="action-button" />
-            <ui:Button name="OpenLabFromStartBtn" text="타워 연구소 (해금/강화)" class="lab-open-btn" />
+            <ui:Button name="OpenLabFromStartBtn" text="타워 해금 현황" class="lab-open-btn" />
         </ui:VisualElement>
     </ui:VisualElement>
 
@@ -44,35 +53,51 @@
             <ui:Label text="GAME OVER" class="gameover-title" />
             <ui:Label name="GameOverInfoLabel" text="도달 스테이지: 1" class="subtitle-text" />
             <ui:Button name="RestartButton" text="다시 시작" class="action-button" />
-            <ui:Button name="OpenLabFromOverBtn" text="타워 연구소 (해금/강화)" class="lab-open-btn" />
+            <ui:Button name="OverToTitleButton" text="메인 화면으로" class="lab-open-btn" />
+            <ui:Button name="OpenLabFromOverBtn" text="타워 해금 현황" class="lab-open-btn" />
         </ui:VisualElement>
     </ui:VisualElement>
 
-    <ui:VisualElement name="TowerBuildPanel" class="overlay-panel hidden">
-        <ui:VisualElement class="tower-menu-card">
-            <ui:Label name="BuildCostLabel" text="설치할 타워 선택 (비용: 10)" class="menu-title" />
-            <ui:VisualElement class="tower-grid">
-                <ui:Button name="TowerBtn0" text="관통형" class="tower-btn" />
-                <ui:Button name="TowerBtn1" text="기관총형" class="tower-btn" />
-                <ui:Button name="TowerBtn2" text="시간 왜곡" class="tower-btn" />
-                <ui:Button name="TowerBtn3" text="미끼 공장" class="tower-btn" />
-                <ui:Button name="TowerBtn4" text="근접 도넛형" class="tower-btn" />
-                <ui:Button name="TowerBtn5" text="처형자" class="tower-btn" />
-                <ui:Button name="TowerBtn6" text="리스크형" class="tower-btn" />
-                <ui:Button name="TowerBtn7" text="연쇄 번개" class="tower-btn" />
-            </ui:VisualElement>
-            <ui:Button name="CloseBuildButton" text="닫기" class="close-btn" />
+    <ui:VisualElement name="GameClearPanel" class="overlay-panel hidden">
+        <ui:VisualElement class="panel-card">
+            <ui:Label text="VICTORY!" class="victory-title" />
+            <ui:Label name="GameClearInfoLabel" text="모든 스테이지를 클리어했습니다!" class="subtitle-text" />
+            <ui:Button name="ClearRestartButton" text="메인 화면으로" class="action-button" />
         </ui:VisualElement>
     </ui:VisualElement>
 
-    <ui:VisualElement name="TowerManagePanel" class="overlay-panel hidden">
+    <ui:VisualElement name="UnlockPanel" class="overlay-panel hidden">
         <ui:VisualElement class="tower-menu-card">
-            <ui:Label text="타워 관리" class="menu-title" />
-            <ui:VisualElement class="manage-row">
-                <ui:Button name="RelocateButton" text="재배치 (10G)" class="tower-btn" />
-                <ui:Button name="DemolishButton" text="철거 (+5G)" class="refund-btn" />
+            <ui:Label text="새로운 타워 해금 완료!" class="victory-title" />
+            <ui:Label name="UnlockInfoLabel" text="1판 플레이 보상: [나이트 타워]가 해금되었습니다!" class="subtitle-text" />
+            <ui:Button name="CloseUnlockButton" text="확인" class="action-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+
+    <ui:VisualElement name="TowerBuildPanel" class="radial-overlay hidden">
+        <ui:VisualElement name="RadialBuildAnchor" class="radial-anchor">
+            <ui:VisualElement class="radial-ring-circle" />
+            <ui:Button name="TowerBtn0" text="룩\n10G" class="radial-node-btn radial-pos-tl" />
+            <ui:Button name="TowerBtn1" text="비숍\n10G" class="radial-node-btn radial-pos-tr" />
+            <ui:Button name="TowerBtn2" text="나이트\n10G" class="radial-node-btn radial-pos-bl" />
+            <ui:Button name="TowerBtn3" text="퀸\n10G" class="radial-node-btn radial-pos-br" />
+            <ui:Button name="CloseBuildButton" text="✕" class="radial-center-close" />
+            <ui:VisualElement name="BuildTooltipBox" class="radial-tooltip hidden">
+                <ui:Label name="BuildTooltipTitle" text="룩 타워 (10G)" class="tooltip-title" />
+                <ui:Label name="BuildTooltipDesc" text="직선 강타 타워입니다." class="tooltip-desc" />
+                <ui:Label name="BuildTooltipHint" text="한 번 더 클릭하여 설치" class="tooltip-hint" />
             </ui:VisualElement>
-            <ui:Button name="CloseManageButton" text="닫기" class="close-btn" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+
+    <ui:VisualElement name="TowerManagePanel" class="radial-overlay hidden">
+        <ui:VisualElement name="RadialManageAnchor" class="radial-anchor">
+            <ui:VisualElement class="radial-ring-circle" />
+            <ui:Button name="UpgradeTowerButton" text="강화\n15G" class="radial-node-btn radial-upgrade-btn radial-pos-top" />
+            <ui:Button name="RelocateButton" text="이동\n10G" class="radial-node-btn radial-pos-bl" />
+            <ui:Button name="DemolishButton" text="판매\n+5G" class="radial-node-btn radial-sell-btn radial-pos-br" />
+            <ui:Button name="CloseManageButton" text="✕" class="radial-center-close" />
+            <ui:Label name="TowerInfoLabel" text="Lv.1/3 | 공격력 5" class="radial-info-pill" />
         </ui:VisualElement>
     </ui:VisualElement>
 
@@ -81,34 +106,31 @@
             <ui:Label text="일시정지 메뉴" class="menu-title" />
             <ui:Button name="ResumeButton" text="계속하기" class="pause-btn" />
             <ui:Button name="PauseRestartButton" text="다시 시작" class="pause-btn" />
+            <ui:Button name="PauseToTitleButton" text="메인 화면으로" class="pause-btn" />
             <ui:Button name="QuitButton" text="게임 종료" class="quit-btn" />
         </ui:VisualElement>
     </ui:VisualElement>
 
     <ui:VisualElement name="AugmentPanel" class="overlay-panel hidden">
         <ui:VisualElement class="tower-menu-card">
-            <ui:Label text="스테이지 클리어! 증강 카드 1개를 선택하세요" class="menu-title" />
+            <ui:Label text="스테이지 1 클리어! 체스 증강 1개를 선택하세요" class="menu-title" />
             <ui:VisualElement class="augment-row">
-                <ui:Button name="AugmentCard0" text="증강 1" class="augment-card" />
-                <ui:Button name="AugmentCard1" text="증강 2" class="augment-card" />
-                <ui:Button name="AugmentCard2" text="증강 3" class="augment-card" />
+                <ui:Button name="AugmentCard0" text="캐슬링" class="augment-card" />
+                <ui:Button name="AugmentCard1" text="앙파상" class="augment-card" />
+                <ui:Button name="AugmentCard2" text="퀸스 갬빗" class="augment-card" />
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 
     <ui:VisualElement name="TowerLabPanel" class="overlay-panel hidden">
         <ui:VisualElement class="tower-menu-card">
-            <ui:Label text="타워 연구소 (해금 및 최대 3강)" class="menu-title" />
-            <ui:Label name="LabPointsLabel" text="보유 연구 포인트: 0P" class="subtitle-text" />
+            <ui:Label text="체스 타워 해금 현황" class="menu-title" />
+            <ui:Label name="LabPointsLabel" text="누적 플레이 횟수: 0판" class="subtitle-text" />
             <ui:VisualElement class="tower-grid">
-                <ui:Button name="LabBtn0" text="관통형" class="lab-btn" />
-                <ui:Button name="LabBtn1" text="기관총형" class="lab-btn" />
-                <ui:Button name="LabBtn2" text="시간 왜곡" class="lab-btn" />
-                <ui:Button name="LabBtn3" text="미끼 공장" class="lab-btn" />
-                <ui:Button name="LabBtn4" text="근접 도넛형" class="lab-btn" />
-                <ui:Button name="LabBtn5" text="처형자" class="lab-btn" />
-                <ui:Button name="LabBtn6" text="리스크형" class="lab-btn" />
-                <ui:Button name="LabBtn7" text="연쇄 번개" class="lab-btn" />
+                <ui:Button name="LabBtn0" text="룩 타워" class="lab-btn" />
+                <ui:Button name="LabBtn1" text="비숍 타워" class="lab-btn" />
+                <ui:Button name="LabBtn2" text="나이트 타워" class="lab-btn" />
+                <ui:Button name="LabBtn3" text="퀸 타워" class="lab-btn" />
             </ui:VisualElement>
             <ui:Button name="CloseLabButton" text="닫기" class="close-btn" />
         </ui:VisualElement>

@@ -3,51 +3,68 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
-//인게임 UI 컨트롤러
+//인게임 HUD, 미니맵, 일시정지 및 승패/해금 UI 총괄 컨트롤러
 public class GameUIController : MonoBehaviour
 {
     public WaveManager waveManager;
     public TowerBuilder towerBuilder;
+    public RenderTexture minimapTexture;
     PanelRenderer panelRenderer;
+    Camera mainCamera;
+    CameraController cameraController;
+    PlayerSkills playerSkills;
+    TowerMenuUI towerMenuUI = new TowerMenuUI();
+    AugmentAndLabUI augmentAndLabUI = new AugmentAndLabUI();
     VisualElement root;
     VisualElement startPanel;
     VisualElement gameOverPanel;
-    VisualElement towerBuildPanel;
-    VisualElement towerManagePanel;
+    VisualElement gameClearPanel;
+    VisualElement unlockPanel;
     VisualElement pauseMenuPanel;
     VisualElement augmentPanel;
     VisualElement towerLabPanel;
     VisualElement waveWaitBar;
+    VisualElement portalGuideBar;
+    VisualElement minimapDisplay;
+    VisualElement topLeftHud;
+    VisualElement minimapFrame;
+    VisualElement skillBar;
     Label stageLabel;
     Label waveLabel;
     Label enemyLabel;
     Label goldLabel;
-    Label metaLabel;
     Label healthLabel;
     Label gameOverInfoLabel;
-    Label buildCostLabel;
-    Label labPointsLabel;
+    Label gameClearInfoLabel;
     Label waveWaitLabel;
+    Label portalGuideLabel;
+    Label skillQLabel;
+    Label skillSpaceLabel;
+    Label skillELabel;
     Button startButton;
     Button restartButton;
-    Button closeBuildButton;
-    Button relocateButton;
-    Button demolishButton;
-    Button closeManageButton;
+    Button clearRestartButton;
+    Button closeUnlockButton;
     Button menuButton;
     Button resumeButton;
     Button pauseRestartButton;
+    Button pauseToTitleButton;
+    Button overToTitleButton;
     Button quitButton;
     Button openLabFromStartBtn;
     Button openLabFromOverBtn;
-    Button closeLabButton;
     Button nextWaveNowButton;
-    TowerSlot currentTargetSlot;
-    bool hasShownAugment;
-    List<string> towerNames = new List<string> { "관통형", "기관총형", "시간 왜곡", "미끼 공장", "근접 도넛형", "처형자", "리스크형", "연쇄 번개" };
+    bool hasShownGameClear;
 
     void Start()
     {
+        mainCamera = Camera.main;
+        if (mainCamera != null)
+        {
+            cameraController = mainCamera.GetComponent<CameraController>();
+        }
+        playerSkills = FindFirstObjectByType<PlayerSkills>();
+
         panelRenderer = GetComponent<PanelRenderer>();
         if (panelRenderer != null)
         {
@@ -58,49 +75,96 @@ public class GameUIController : MonoBehaviour
     void Update()
     {
         UpdateHudInfo();
-        CheckStageClear();
+        towerMenuUI.Update();
+        augmentAndLabUI.CheckStageClear();
+        CheckGameClear();
         CheckGameOver();
         CheckEscapeKey();
     }
 
     //UI 로드 콜백
-    void OnUIReload(PanelRenderer renderer, VisualElement root, int version)
+    void OnUIReload(PanelRenderer renderer, VisualElement rootElement, int version)
     {
-        this.root = root;
+        root = rootElement;
         startPanel = root.Q<VisualElement>("StartPanel");
         gameOverPanel = root.Q<VisualElement>("GameOverPanel");
-        towerBuildPanel = root.Q<VisualElement>("TowerBuildPanel");
-        towerManagePanel = root.Q<VisualElement>("TowerManagePanel");
+        gameClearPanel = root.Q<VisualElement>("GameClearPanel");
+        unlockPanel = root.Q<VisualElement>("UnlockPanel");
         pauseMenuPanel = root.Q<VisualElement>("PauseMenuPanel");
         augmentPanel = root.Q<VisualElement>("AugmentPanel");
         towerLabPanel = root.Q<VisualElement>("TowerLabPanel");
         waveWaitBar = root.Q<VisualElement>("WaveWaitBar");
+        portalGuideBar = root.Q<VisualElement>("PortalGuideBar");
+        minimapDisplay = root.Q<VisualElement>("MinimapDisplay");
+        topLeftHud = root.Q<VisualElement>("TopLeftHud");
+        minimapFrame = root.Q<VisualElement>("MinimapFrame");
+        skillBar = root.Q<VisualElement>("SkillBar");
+
+        VisualElement topArea = root.Q<VisualElement>(className: "top-area");
+        VisualElement rootContainer = root.Q<VisualElement>("RootContainer");
+        VisualElement topHudRow = root.Q<VisualElement>("TopHudRow");
+        VisualElement topRightHud = root.Q<VisualElement>("TopRightHud");
+        root.pickingMode = PickingMode.Ignore;
+        if (rootContainer != null)
+        {
+            rootContainer.pickingMode = PickingMode.Ignore;
+        }
+        if (topArea != null)
+        {
+            topArea.pickingMode = PickingMode.Ignore;
+        }
+        if (topHudRow != null)
+        {
+            topHudRow.pickingMode = PickingMode.Ignore;
+        }
+        if (topRightHud != null)
+        {
+            topRightHud.pickingMode = PickingMode.Ignore;
+        }
+        if (skillBar != null)
+        {
+            skillBar.pickingMode = PickingMode.Ignore;
+        }
+
         stageLabel = root.Q<Label>("StageLabel");
         waveLabel = root.Q<Label>("WaveLabel");
         enemyLabel = root.Q<Label>("EnemyLabel");
         goldLabel = root.Q<Label>("GoldLabel");
-        metaLabel = root.Q<Label>("MetaLabel");
         healthLabel = root.Q<Label>("HealthLabel");
         gameOverInfoLabel = root.Q<Label>("GameOverInfoLabel");
-        buildCostLabel = root.Q<Label>("BuildCostLabel");
-        labPointsLabel = root.Q<Label>("LabPointsLabel");
+        gameClearInfoLabel = root.Q<Label>("GameClearInfoLabel");
         waveWaitLabel = root.Q<Label>("WaveWaitLabel");
+        portalGuideLabel = root.Q<Label>("PortalGuideLabel");
+        skillQLabel = root.Q<Label>("SkillQLabel");
+        skillSpaceLabel = root.Q<Label>("SkillSpaceLabel");
+        skillELabel = root.Q<Label>("SkillELabel");
+        if (portalGuideBar != null)
+        {
+            portalGuideBar.pickingMode = PickingMode.Ignore;
+        }
+        if (portalGuideLabel != null)
+        {
+            portalGuideLabel.pickingMode = PickingMode.Ignore;
+        }
+
         startButton = root.Q<Button>("StartButton");
         restartButton = root.Q<Button>("RestartButton");
-        closeBuildButton = root.Q<Button>("CloseBuildButton");
-        relocateButton = root.Q<Button>("RelocateButton");
-        demolishButton = root.Q<Button>("DemolishButton");
-        closeManageButton = root.Q<Button>("CloseManageButton");
+        clearRestartButton = root.Q<Button>("ClearRestartButton");
+        closeUnlockButton = root.Q<Button>("CloseUnlockButton");
         menuButton = root.Q<Button>("MenuButton");
         resumeButton = root.Q<Button>("ResumeButton");
         pauseRestartButton = root.Q<Button>("PauseRestartButton");
+        pauseToTitleButton = root.Q<Button>("PauseToTitleButton");
+        overToTitleButton = root.Q<Button>("OverToTitleButton");
         quitButton = root.Q<Button>("QuitButton");
         openLabFromStartBtn = root.Q<Button>("OpenLabFromStartBtn");
         openLabFromOverBtn = root.Q<Button>("OpenLabFromOverBtn");
-        closeLabButton = root.Q<Button>("CloseLabButton");
         nextWaveNowButton = root.Q<Button>("NextWaveNowButton");
 
+        towerMenuUI.Init(root, towerBuilder, mainCamera);
+        augmentAndLabUI.Init(root, towerBuilder, towerMenuUI);
         RegisterButtonCallbacks();
+        SetupMinimap();
 
         if (MainManager.instance != null && MainManager.instance.isGameActive == true)
         {
@@ -118,120 +182,127 @@ public class GameUIController : MonoBehaviour
         {
             startButton.RegisterCallback<ClickEvent>(OnStartButtonClicked);
         }
-
         if (restartButton != null)
         {
             restartButton.RegisterCallback<ClickEvent>(OnRestartButtonClicked);
         }
-
-        for (int i = 0; i < 8; i++)
+        if (clearRestartButton != null)
         {
-            Button towerBtn = root.Q<Button>($"TowerBtn{i}");
-            if (towerBtn != null)
-            {
-                towerBtn.userData = i;
-                towerBtn.RegisterCallback<ClickEvent>(OnTowerBuildButtonClicked);
-            }
+            clearRestartButton.RegisterCallback<ClickEvent>(OnReturnToTitleNoSaveClicked);
         }
-
-        if (closeBuildButton != null)
+        if (closeUnlockButton != null)
         {
-            closeBuildButton.RegisterCallback<ClickEvent>(OnCloseMenuClicked);
+            closeUnlockButton.RegisterCallback<ClickEvent>(OnCloseUnlockClicked);
         }
-
-        if (relocateButton != null)
-        {
-            relocateButton.RegisterCallback<ClickEvent>(OnRelocateButtonClicked);
-        }
-
-        if (demolishButton != null)
-        {
-            demolishButton.RegisterCallback<ClickEvent>(OnDemolishButtonClicked);
-        }
-
-        if (closeManageButton != null)
-        {
-            closeManageButton.RegisterCallback<ClickEvent>(OnCloseMenuClicked);
-        }
-
-        if (towerBuildPanel != null)
-        {
-            towerBuildPanel.RegisterCallback<ClickEvent>(OnOverlayBackgroundClicked);
-        }
-
-        if (towerManagePanel != null)
-        {
-            towerManagePanel.RegisterCallback<ClickEvent>(OnOverlayBackgroundClicked);
-        }
-
         if (pauseMenuPanel != null)
         {
             pauseMenuPanel.RegisterCallback<ClickEvent>(OnPauseBackgroundClicked);
         }
-
         if (menuButton != null)
         {
             menuButton.RegisterCallback<ClickEvent>(OnMenuButtonClicked);
         }
-
         if (resumeButton != null)
         {
             resumeButton.RegisterCallback<ClickEvent>(OnResumeButtonClicked);
         }
-
         if (pauseRestartButton != null)
         {
             pauseRestartButton.RegisterCallback<ClickEvent>(OnRestartButtonClicked);
         }
-
+        if (pauseToTitleButton != null)
+        {
+            pauseToTitleButton.RegisterCallback<ClickEvent>(OnPauseToTitleClicked);
+        }
+        if (overToTitleButton != null)
+        {
+            overToTitleButton.RegisterCallback<ClickEvent>(OnReturnToTitleNoSaveClicked);
+        }
         if (quitButton != null)
         {
             quitButton.RegisterCallback<ClickEvent>(OnQuitButtonClicked);
         }
-
-        for (int i = 0; i < 3; i++)
-        {
-            Button cardBtn = root.Q<Button>($"AugmentCard{i}");
-            if (cardBtn != null)
-            {
-                cardBtn.RegisterCallback<ClickEvent>(OnAugmentCardClicked);
-            }
-        }
-
         if (openLabFromStartBtn != null)
         {
             openLabFromStartBtn.RegisterCallback<ClickEvent>(OnOpenLabClicked);
         }
-
         if (openLabFromOverBtn != null)
         {
             openLabFromOverBtn.RegisterCallback<ClickEvent>(OnOpenLabClicked);
         }
-
-        if (closeLabButton != null)
-        {
-            closeLabButton.RegisterCallback<ClickEvent>(OnCloseLabClicked);
-        }
-
-        if (towerLabPanel != null)
-        {
-            towerLabPanel.RegisterCallback<ClickEvent>(OnLabBackgroundClicked);
-        }
-
-        for (int i = 0; i < 8; i++)
-        {
-            Button labBtn = root.Q<Button>($"LabBtn{i}");
-            if (labBtn != null)
-            {
-                labBtn.userData = i;
-                labBtn.RegisterCallback<ClickEvent>(OnLabTowerButtonClicked);
-            }
-        }
-
         if (nextWaveNowButton != null)
         {
             nextWaveNowButton.RegisterCallback<ClickEvent>(OnNextWaveNowClicked);
         }
+    }
+
+    //타워 설치 메뉴 열기 (TowerBuilder 호출용)
+    public void OpenBuildMenu(Vector3Int cellPos)
+    {
+        towerMenuUI.OpenBuildMenu(cellPos);
+    }
+
+    //타워 관리 메뉴 열기 (TowerBuilder 호출용)
+    public void OpenManageMenu(Vector3Int cellPos, GameObject towerObj)
+    {
+        towerMenuUI.OpenManageMenu(cellPos, towerObj);
+    }
+
+    //타워 메뉴 열림 여부 확인
+    public bool IsTowerMenuOpen()
+    {
+        return towerMenuUI.IsTowerMenuOpen();
+    }
+
+    //마우스가 클릭 가능한 UI 위에 있는지 확인
+    public bool IsPointerOverUI()
+    {
+        if (root == null || root.panel == null || Mouse.current == null)
+        {
+            return false;
+        }
+
+        Vector2 screenPos = Mouse.current.position.ReadValue();
+        Vector2 topOriginPos = new Vector2(screenPos.x, Screen.height - screenPos.y);
+        Vector2 panelPos = RuntimePanelUtils.ScreenToPanel(root.panel, topOriginPos);
+
+        if (IsPanelPosOverElement(panelPos, topLeftHud) == true ||
+            IsPanelPosOverElement(panelPos, minimapFrame) == true ||
+            IsPanelPosOverElement(panelPos, menuButton) == true ||
+            IsPanelPosOverElement(panelPos, waveWaitBar) == true ||
+            IsPanelPosOverElement(panelPos, skillBar) == true)
+        {
+            return true;
+        }
+
+        if (IsPanelPosOverElement(panelPos, startPanel) == true ||
+            IsPanelPosOverElement(panelPos, gameOverPanel) == true ||
+            IsPanelPosOverElement(panelPos, gameClearPanel) == true ||
+            IsPanelPosOverElement(panelPos, unlockPanel) == true ||
+            IsPanelPosOverElement(panelPos, pauseMenuPanel) == true ||
+            IsPanelPosOverElement(panelPos, augmentPanel) == true ||
+            IsPanelPosOverElement(panelPos, towerLabPanel) == true)
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    //특정 UI 요소가 화면에 표시 중이고 포인터가 그 위에 있는지 확인
+    bool IsPanelPosOverElement(Vector2 panelPos, VisualElement element)
+    {
+        if (element == null || element.ClassListContains("hidden") == true)
+        {
+            return false;
+        }
+
+        if (element.resolvedStyle.display == DisplayStyle.None)
+        {
+            return false;
+        }
+
+        return element.worldBound.Contains(panelPos);
     }
 
     //ESC 키 입력 감지
@@ -242,9 +313,9 @@ public class GameUIController : MonoBehaviour
             return;
         }
 
-        if (IsTowerMenuOpen() == true)
+        if (towerMenuUI.IsTowerMenuOpen() == true)
         {
-            CloseAllMenus();
+            towerMenuUI.CloseAllMenus();
             return;
         }
 
@@ -252,21 +323,16 @@ public class GameUIController : MonoBehaviour
         {
             return;
         }
-
         if (gameOverPanel != null && gameOverPanel.ClassListContains("hidden") == false)
+        {
+            return;
+        }
+        if (gameClearPanel != null && gameClearPanel.ClassListContains("hidden") == false)
         {
             return;
         }
 
         TogglePauseMenu();
-    }
-
-    //타워 메뉴 열림 여부 확인
-    bool IsTowerMenuOpen()
-    {
-        bool buildOpen = towerBuildPanel != null && towerBuildPanel.ClassListContains("hidden") == false;
-        bool manageOpen = towerManagePanel != null && towerManagePanel.ClassListContains("hidden") == false;
-        return buildOpen || manageOpen;
     }
 
     //일시정지 메뉴 열기/닫기
@@ -302,7 +368,6 @@ public class GameUIController : MonoBehaviour
         {
             pauseMenuPanel.AddToClassList("hidden");
         }
-
         if (MainManager.instance != null)
         {
             MainManager.instance.isGamePaused = false;
@@ -311,103 +376,6 @@ public class GameUIController : MonoBehaviour
         {
             towerBuilder.isMenuOpen = false;
         }
-    }
-
-    //타워 설치 메뉴 열기
-    public void OpenBuildMenu(TowerSlot slot)
-    {
-        if (towerBuildPanel == null)
-        {
-            return;
-        }
-
-        currentTargetSlot = slot;
-        if (towerBuilder != null)
-        {
-            towerBuilder.isMenuOpen = true;
-            if (buildCostLabel != null)
-            {
-                buildCostLabel.text = $"설치할 타워 선택 (비용: {towerBuilder.GetFinalTowerCost()}G)";
-            }
-        }
-
-        RefreshBuildButtons();
-        towerBuildPanel.RemoveFromClassList("hidden");
-    }
-
-    //해금 상태에 따라 설치 버튼 갱신
-    void RefreshBuildButtons()
-    {
-        if (MainManager.instance == null || root == null)
-        {
-            return;
-        }
-
-        for (int i = 0; i < 8; i++)
-        {
-            Button towerBtn = root.Q<Button>($"TowerBtn{i}");
-            if (towerBtn != null)
-            {
-                if (MainManager.instance.IsTowerUnlocked(i) == true)
-                {
-                    towerBtn.SetEnabled(true);
-                    towerBtn.RemoveFromClassList("tower-btn-locked");
-                    int lv = MainManager.instance.towerLevels[i];
-                    towerBtn.text = $"{towerNames[i]} (Lv.{lv})";
-                }
-                else
-                {
-                    towerBtn.SetEnabled(false);
-                    towerBtn.AddToClassList("tower-btn-locked");
-                    towerBtn.text = $"{towerNames[i]}\n(미해금)";
-                }
-            }
-        }
-    }
-
-    //타워 관리 메뉴 열기
-    public void OpenManageMenu(TowerSlot slot)
-    {
-        if (towerManagePanel == null)
-        {
-            return;
-        }
-
-        currentTargetSlot = slot;
-        if (towerBuilder != null)
-        {
-            towerBuilder.isMenuOpen = true;
-            if (relocateButton != null)
-            {
-                relocateButton.text = $"재배치 ({towerBuilder.GetFinalTowerCost()}G)";
-            }
-            if (demolishButton != null)
-            {
-                demolishButton.text = $"철거 (+{towerBuilder.refundGold}G)";
-            }
-        }
-        towerManagePanel.RemoveFromClassList("hidden");
-    }
-
-    //모든 타워 메뉴 닫기
-    void CloseAllMenus()
-    {
-        if (towerBuildPanel != null)
-        {
-            towerBuildPanel.AddToClassList("hidden");
-        }
-
-        if (towerManagePanel != null)
-        {
-            towerManagePanel.AddToClassList("hidden");
-        }
-
-        if (towerBuilder != null)
-        {
-            towerBuilder.isMenuOpen = false;
-        }
-
-        currentTargetSlot = null;
     }
 
     //HUD 텍스트 갱신
@@ -420,35 +388,177 @@ public class GameUIController : MonoBehaviour
 
         if (stageLabel != null)
         {
-            stageLabel.text = $"스테이지 {MainManager.instance.currentStage}";
+            stageLabel.text = $"스테이지 {MainManager.instance.currentStage} / {MainManager.instance.maxStages}";
         }
-
         if (waveLabel != null && waveManager != null)
         {
             waveLabel.text = $"웨이브 {MainManager.instance.currentWave} / {waveManager.maxWavesPerStage}";
         }
-
         if (enemyLabel != null)
         {
             enemyLabel.text = $"남은 적: {Mathf.Max(0, MainManager.instance.remainingEnemies)}";
         }
-
         if (goldLabel != null)
         {
             goldLabel.text = $"골드: {MainManager.instance.currentGold}";
         }
-
-        if (metaLabel != null)
-        {
-            metaLabel.text = $"연구: {MainManager.instance.metaPoints}P";
-        }
-
         if (healthLabel != null)
         {
-            healthLabel.text = $"기지 체력: {MainManager.instance.baseHealth}";
+            healthLabel.text = $"체력: {MainManager.instance.baseHealth}";
         }
 
         UpdateWaveWaitUI();
+        UpdatePortalGuideUI();
+        UpdateSkillCooldownUI();
+    }
+
+    //스킬 쿨타임 UI 갱신
+    void UpdateSkillCooldownUI()
+    {
+        if (playerSkills == null)
+        {
+            playerSkills = FindFirstObjectByType<PlayerSkills>();
+        }
+        if (playerSkills == null)
+        {
+            return;
+        }
+
+        if (skillQLabel != null)
+        {
+            float qRem = playerSkills.GetRemainingCooldown(0);
+            if (qRem > 0.05f)
+            {
+                skillQLabel.text = $"[Q]\n{Mathf.CeilToInt(qRem)}s";
+            }
+            else
+            {
+                skillQLabel.text = "[Q]\n칙령";
+            }
+        }
+
+        if (skillSpaceLabel != null)
+        {
+            float wRem = playerSkills.GetRemainingCooldown(1);
+            if (wRem > 0.05f)
+            {
+                skillSpaceLabel.text = $"[Space]\n{Mathf.CeilToInt(wRem)}s";
+            }
+            else
+            {
+                skillSpaceLabel.text = "[Space]\n넉백";
+            }
+        }
+
+        if (skillELabel != null)
+        {
+            float eRem = playerSkills.GetRemainingCooldown(2);
+            if (eRem > 0.05f)
+            {
+                skillELabel.text = $"[E]\n{Mathf.CeilToInt(eRem)}s";
+            }
+            else
+            {
+                skillELabel.text = "[E]\n스턴";
+            }
+        }
+    }
+
+    //미니맵 카메라 및 RenderTexture 자동 연결
+    void SetupMinimap()
+    {
+        if (minimapDisplay == null)
+        {
+            return;
+        }
+
+        if (minimapTexture == null)
+        {
+            minimapTexture = new RenderTexture(256, 160, 16);
+            minimapTexture.name = "RuntimeMinimapRT";
+            minimapTexture.Create();
+        }
+
+        GameObject existingCamObj = GameObject.Find("MinimapCamera");
+        Camera minimapCam = null;
+        if (existingCamObj != null)
+        {
+            minimapCam = existingCamObj.GetComponent<Camera>();
+        }
+        else
+        {
+            GameObject camObj = new GameObject("MinimapCamera");
+            minimapCam = camObj.AddComponent<Camera>();
+            minimapCam.orthographic = true;
+            minimapCam.clearFlags = CameraClearFlags.SolidColor;
+            minimapCam.backgroundColor = new Color(0.08f, 0.1f, 0.15f, 1f);
+            minimapCam.depth = -5f;
+
+            SpriteRenderer[] renderers = FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None);
+            Bounds mapBounds = new Bounds(Vector3.zero, new Vector3(24f, 14f, 1f));
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                if (renderers[i].gameObject.name.Contains("Map_Base") == true)
+                {
+                    mapBounds = renderers[i].bounds;
+                    break;
+                }
+            }
+
+            camObj.transform.position = new Vector3(mapBounds.center.x, mapBounds.center.y, -10f);
+            minimapCam.orthographicSize = mapBounds.extents.y;
+        }
+
+        if (minimapCam != null)
+        {
+            minimapCam.targetTexture = minimapTexture;
+            minimapDisplay.style.backgroundImage = new StyleBackground(Background.FromRenderTexture(minimapTexture));
+        }
+    }
+
+    //포탈 방향 안내 UI 갱신
+    void UpdatePortalGuideUI()
+    {
+        if (portalGuideBar == null || waveManager == null)
+        {
+            return;
+        }
+
+        if (waveManager.portalObject == null || waveManager.portalObject.activeInHierarchy == false)
+        {
+            portalGuideBar.AddToClassList("hidden");
+            return;
+        }
+
+        if (mainCamera == null)
+        {
+            mainCamera = Camera.main;
+        }
+        if (cameraController == null && mainCamera != null)
+        {
+            cameraController = mainCamera.GetComponent<CameraController>();
+        }
+
+        if (mainCamera != null)
+        {
+            Vector3 vp = mainCamera.WorldToViewportPoint(waveManager.portalObject.transform.position);
+            if (vp.z > 0f && vp.x >= 0f && vp.x <= 1f && vp.y >= 0f && vp.y <= 1f)
+            {
+                portalGuideBar.AddToClassList("hidden");
+                return;
+            }
+        }
+
+        if (cameraController != null && cameraController.useBounds == true)
+        {
+            if (cameraController.transform.position.x >= cameraController.maxX - 0.05f)
+            {
+                portalGuideBar.AddToClassList("hidden");
+                return;
+            }
+        }
+
+        portalGuideBar.RemoveFromClassList("hidden");
     }
 
     //웨이브 대기 안내 UI 갱신
@@ -474,6 +584,28 @@ public class GameUIController : MonoBehaviour
         }
     }
 
+    //게임 클리어 화면 표시
+    void CheckGameClear()
+    {
+        if (MainManager.instance == null || gameClearPanel == null)
+        {
+            return;
+        }
+
+        if (MainManager.instance.isGameClear == true && hasShownGameClear == false)
+        {
+            hasShownGameClear = true;
+            towerMenuUI.CloseAllMenus();
+            ClosePauseMenu();
+            gameClearPanel.RemoveFromClassList("hidden");
+            if (gameClearInfoLabel != null)
+            {
+                gameClearInfoLabel.text = $"스테이지 {MainManager.instance.maxStages} 모두 클리어! (누적 플레이: {MainManager.instance.totalGamesPlayed}판)";
+            }
+            CheckKnightUnlockPopup();
+        }
+    }
+
     //게임 오버 화면 표시
     void CheckGameOver()
     {
@@ -486,14 +618,30 @@ public class GameUIController : MonoBehaviour
         {
             if (gameOverPanel.ClassListContains("hidden") == true)
             {
-                CloseAllMenus();
+                towerMenuUI.CloseAllMenus();
                 ClosePauseMenu();
                 gameOverPanel.RemoveFromClassList("hidden");
                 if (gameOverInfoLabel != null)
                 {
-                    gameOverInfoLabel.text = $"도달 스테이지: {MainManager.instance.currentStage} | 연구 포인트: {MainManager.instance.metaPoints}P";
+                    gameOverInfoLabel.text = $"도달 스테이지: {MainManager.instance.currentStage} | 누적 플레이: {MainManager.instance.totalGamesPlayed}판";
                 }
+                CheckKnightUnlockPopup();
             }
+        }
+    }
+
+    //1판 플레이 후 나이트 타워 해금 팝업 확인
+    void CheckKnightUnlockPopup()
+    {
+        if (MainManager.instance == null || unlockPanel == null)
+        {
+            return;
+        }
+
+        if (MainManager.instance.justUnlockedKnight == true)
+        {
+            MainManager.instance.justUnlockedKnight = false;
+            unlockPanel.RemoveFromClassList("hidden");
         }
     }
 
@@ -504,12 +652,10 @@ public class GameUIController : MonoBehaviour
         {
             startPanel.AddToClassList("hidden");
         }
-
         if (MainManager.instance != null)
         {
             MainManager.instance.StartGame();
         }
-
         if (waveManager != null)
         {
             waveManager.StartStage();
@@ -525,56 +671,30 @@ public class GameUIController : MonoBehaviour
         }
     }
 
-    //타워 설치 버튼 클릭
-    void OnTowerBuildButtonClicked(ClickEvent evt)
+    //일시정지 메뉴 -> 메인 화면으로 (진행 저장 O)
+    void OnPauseToTitleClicked(ClickEvent evt)
     {
-        Button clickedBtn = evt.currentTarget as Button;
-        if (clickedBtn != null && clickedBtn.userData != null)
+        if (MainManager.instance != null)
         {
-            int towerIndex = (int)clickedBtn.userData;
-            if (towerBuilder != null && currentTargetSlot != null)
-            {
-                towerBuilder.InstallTowerAtSlot(currentTargetSlot, towerIndex);
-            }
+            MainManager.instance.ReturnToTitle(true);
         }
-
-        CloseAllMenus();
     }
 
-    //타워 재배치 버튼 클릭
-    void OnRelocateButtonClicked(ClickEvent evt)
+    //클리어/게임오버 -> 메인 화면으로 (진행 저장 X)
+    void OnReturnToTitleNoSaveClicked(ClickEvent evt)
     {
-        if (towerBuilder != null && currentTargetSlot != null)
+        if (MainManager.instance != null)
         {
-            towerBuilder.StartRelocate(currentTargetSlot);
+            MainManager.instance.ReturnToTitle(false);
         }
-
-        CloseAllMenus();
     }
 
-    //타워 철거 버튼 클릭
-    void OnDemolishButtonClicked(ClickEvent evt)
+    //해금 알림 창 닫기 클릭
+    void OnCloseUnlockClicked(ClickEvent evt)
     {
-        if (towerBuilder != null && currentTargetSlot != null)
+        if (unlockPanel != null)
         {
-            towerBuilder.DemolishTower(currentTargetSlot);
-        }
-
-        CloseAllMenus();
-    }
-
-    //메뉴 닫기 버튼 클릭
-    void OnCloseMenuClicked(ClickEvent evt)
-    {
-        CloseAllMenus();
-    }
-
-    //타워 메뉴 바깥 배경 클릭 시 닫기
-    void OnOverlayBackgroundClicked(ClickEvent evt)
-    {
-        if (evt.target == evt.currentTarget)
-        {
-            CloseAllMenus();
+            unlockPanel.AddToClassList("hidden");
         }
     }
 
@@ -590,11 +710,10 @@ public class GameUIController : MonoBehaviour
     //우측 상단 햄버거 메뉴 버튼 클릭
     void OnMenuButtonClicked(ClickEvent evt)
     {
-        CloseAllMenus();
         TogglePauseMenu();
     }
 
-    //계속하기 버튼 클릭
+    //일시정지 계속하기 버튼 클릭
     void OnResumeButtonClicked(ClickEvent evt)
     {
         ClosePauseMenu();
@@ -603,148 +722,13 @@ public class GameUIController : MonoBehaviour
     //게임 종료 버튼 클릭
     void OnQuitButtonClicked(ClickEvent evt)
     {
-        Debug.Log("게임 종료가 호출되었습니다. (빌드된 PC/모바일 앱에서 종료됩니다.)");
         Application.Quit();
     }
 
-    //스테이지 클리어 시 증강 카드 표시
-    void CheckStageClear()
-    {
-        if (MainManager.instance == null || augmentPanel == null)
-        {
-            return;
-        }
-
-        if (MainManager.instance.isStageCleared == false)
-        {
-            hasShownAugment = false;
-            return;
-        }
-
-        if (MainManager.instance.isStageCleared == true && hasShownAugment == false)
-        {
-            hasShownAugment = true;
-            ShowAugmentCards();
-        }
-    }
-
-    //랜덤 3장 증강 카드 배치
-    void ShowAugmentCards()
-    {
-        CloseAllMenus();
-        List<int> pool = new List<int> { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
-
-        for (int i = 0; i < 3; i++)
-        {
-            int randIdx = Random.Range(0, pool.Count);
-            int augmentId = pool[randIdx];
-            pool.RemoveAt(randIdx);
-
-            Button cardBtn = root.Q<Button>($"AugmentCard{i}");
-            if (cardBtn != null)
-            {
-                cardBtn.userData = augmentId;
-                cardBtn.text = GetAugmentText(augmentId);
-            }
-        }
-
-        if (towerBuilder != null)
-        {
-            towerBuilder.isMenuOpen = true;
-        }
-        augmentPanel.RemoveFromClassList("hidden");
-    }
-
-    //증강 카드 텍스트 반환
-    string GetAugmentText(int augmentId)
-    {
-        if (augmentId == 0) return "주인공 무력 강화\n\n기본 공격력 +3";
-        if (augmentId == 1) return "기동력 강화\n\n이동속도 +1.5";
-        if (augmentId == 2) return "전장 기술자\n\n스킬 쿨타임 -0.8초";
-        if (augmentId == 3) return "타워 화력 증폭\n\n모든 타워 공격력 +2";
-        if (augmentId == 4) return "광학 조준경\n\n모든 타워 사거리 +1.0";
-        if (augmentId == 5) return "기지 긴급 수리\n\n기지 체력 +3 회복";
-        if (augmentId == 6) return "[고인물] 시스템 해킹\n\n타워 설치/재배치 비용 -3G";
-        if (augmentId == 7) return "[하이리스크] 유리대포\n\n타워 공격력 +5\n대신 기지 체력 -3";
-        if (augmentId == 8) return "[고인물] 원맨쇼\n\n주인공 공격력 +8, 공속 증가\n대신 타워 공격력 -1";
-        if (augmentId == 9) return "황금 자석\n\n처치당 골드 +3G 추가";
-        return "영구 오버클럭 회로\n\n모든 타워 공속 +20%";
-    }
-
-    //증강 카드 선택 클릭
-    void OnAugmentCardClicked(ClickEvent evt)
-    {
-        Button clickedBtn = evt.currentTarget as Button;
-        if (clickedBtn != null && clickedBtn.userData != null)
-        {
-            int augmentId = (int)clickedBtn.userData;
-            if (MainManager.instance != null)
-            {
-                MainManager.instance.ApplyAugment(augmentId);
-            }
-        }
-
-        if (augmentPanel != null)
-        {
-            augmentPanel.AddToClassList("hidden");
-        }
-
-        if (towerBuilder != null)
-        {
-            towerBuilder.isMenuOpen = false;
-        }
-    }
-
-    //타워 연구소 열기
+    //타워 해금 현황 창 열기
     void OnOpenLabClicked(ClickEvent evt)
     {
-        if (towerLabPanel == null)
-        {
-            return;
-        }
-
-        RefreshTowerLab();
-        towerLabPanel.RemoveFromClassList("hidden");
-    }
-
-    //타워 연구소 닫기
-    void OnCloseLabClicked(ClickEvent evt)
-    {
-        if (towerLabPanel != null)
-        {
-            towerLabPanel.AddToClassList("hidden");
-        }
-    }
-
-    //타워 연구소 바깥 배경 클릭 시 닫기
-    void OnLabBackgroundClicked(ClickEvent evt)
-    {
-        if (evt.target == evt.currentTarget && towerLabPanel != null)
-        {
-            towerLabPanel.AddToClassList("hidden");
-        }
-    }
-
-    //타워 연구소 버튼 클릭 (해금 또는 강화)
-    void OnLabTowerButtonClicked(ClickEvent evt)
-    {
-        Button clickedBtn = evt.currentTarget as Button;
-        if (clickedBtn == null || clickedBtn.userData == null || MainManager.instance == null)
-        {
-            return;
-        }
-
-        int towerIndex = (int)clickedBtn.userData;
-        if (MainManager.instance.IsTowerUnlocked(towerIndex) == false)
-        {
-            MainManager.instance.UnlockTower(towerIndex);
-        }
-        else
-        {
-            MainManager.instance.UpgradeTower(towerIndex);
-        }
-
-        RefreshTowerLab();
+        augmentAndLabUI.OpenLab();
     }
 
     //다음 웨이브 즉시 시작 버튼 클릭
@@ -753,50 +737,6 @@ public class GameUIController : MonoBehaviour
         if (waveManager != null)
         {
             waveManager.SkipWaveDelay();
-        }
-    }
-
-    //타워 연구소 UI 갱신
-    void RefreshTowerLab()
-    {
-        if (MainManager.instance == null || root == null)
-        {
-            return;
-        }
-
-        if (labPointsLabel != null)
-        {
-            labPointsLabel.text = $"보유 연구 포인트: {MainManager.instance.metaPoints}P";
-        }
-
-        for (int i = 0; i < 8; i++)
-        {
-            Button labBtn = root.Q<Button>($"LabBtn{i}");
-            if (labBtn != null)
-            {
-                labBtn.RemoveFromClassList("lab-btn-locked");
-                labBtn.RemoveFromClassList("lab-btn-max");
-
-                if (MainManager.instance.IsTowerUnlocked(i) == false)
-                {
-                    labBtn.AddToClassList("lab-btn-locked");
-                    labBtn.text = $"{towerNames[i]}\n[해금: {MainManager.instance.unlockCost}P]";
-                }
-                else
-                {
-                    int lv = MainManager.instance.towerLevels[i];
-                    if (lv >= MainManager.instance.maxTowerLevel)
-                    {
-                        labBtn.AddToClassList("lab-btn-max");
-                        labBtn.text = $"{towerNames[i]} (Lv.{lv})\n[최대 강화 완료]";
-                    }
-                    else
-                    {
-                        int nextCost = MainManager.instance.GetTowerUpgradeCost(i);
-                        labBtn.text = $"{towerNames[i]} (Lv.{lv}/{MainManager.instance.maxTowerLevel})\n[강화: {nextCost}P]";
-                    }
-                }
-            }
         }
     }
 }

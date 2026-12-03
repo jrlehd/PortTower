@@ -4,22 +4,37 @@
     justify-content: space-between;
 }
 
-.top-hud-bar {
+.top-hud-row {
     flex-direction: row;
-    justify-content: space-around;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 12px 16px;
+}
+
+.top-right-hud {
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.top-left-hud {
+    flex-direction: row;
     align-items: center;
-    background-color: rgba(15, 20, 30, 0.8);
-    padding: 12px 20px;
-    margin: 12px;
+    background-color: rgba(15, 20, 30, 0.85);
+    padding: 8px 18px;
     border-radius: 10px;
     border-width: 2px;
-    border-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 215, 130, 0.5);
 }
 
 .hud-text {
     color: rgb(255, 255, 255);
-    font-size: 20px;
+    font-size: 19px;
     -unity-font-style: bold;
+    margin-right: 18px;
+}
+
+.hud-wave {
+    color: rgb(220, 235, 255);
 }
 
 .hud-gold {
@@ -27,7 +42,8 @@
 }
 
 .hud-health {
-    color: rgb(255, 100, 100);
+    color: rgb(255, 110, 110);
+    margin-right: 0;
 }
 
 .hud-meta {
@@ -35,25 +51,30 @@
 }
 
 .bottom-skill-bar {
+    align-self: center;
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
 }
 
 .skill-box {
-    background-color: rgba(20, 25, 35, 0.85);
-    padding: 10px 18px;
+    width: 78px;
+    height: 54px;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(18, 24, 34, 0.88);
     margin: 0 8px;
-    border-radius: 8px;
+    border-radius: 10px;
     border-width: 2px;
-    border-color: rgba(100, 200, 255, 0.5);
+    border-color: rgba(110, 200, 255, 0.65);
 }
 
 .skill-text {
-    color: rgb(220, 240, 255);
-    font-size: 16px;
+    color: rgb(225, 242, 255);
+    font-size: 13px;
     -unity-font-style: bold;
+    -unity-text-align: middle-center;
 }
 
 .overlay-panel {
@@ -349,4 +370,242 @@
 
 .wave-skip-btn:hover {
     background-color: rgb(60, 180, 115);
+}
+
+.victory-title {
+    color: rgb(255, 220, 80);
+    font-size: 40px;
+    -unity-font-style: bold;
+    margin-bottom: 14px;
+}
+
+.upgrade-btn {
+    width: 155px;
+    height: 50px;
+    margin: 6px;
+    font-size: 15px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    background-color: rgb(45, 145, 85);
+    border-radius: 8px;
+    border-width: 0;
+}
+
+.upgrade-btn:hover {
+    background-color: rgb(60, 175, 105);
+}
+
+.portal-guide-bar {
+    position: absolute;
+    right: 24px;
+    top: 45%;
+    width: 68px;
+    height: 68px;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(48, 18, 28, 0.88);
+    border-radius: 34px;
+    border-width: 3px;
+    border-color: rgb(255, 95, 95);
+}
+
+.portal-guide-text {
+    color: rgb(255, 215, 130);
+    font-size: 36px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.minimap-frame {
+    width: 168px;
+    height: 105px;
+    margin-right: 10px;
+    padding: 3px;
+    background-color: rgba(15, 20, 30, 0.9);
+    border-width: 2px;
+    border-color: rgba(255, 215, 130, 0.7);
+    border-radius: 8px;
+    opacity: 0.45;
+}
+
+.minimap-frame:hover {
+    opacity: 1;
+}
+
+.minimap-display {
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+    background-color: rgb(20, 28, 40);
+}
+
+.radial-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.18);
+}
+
+.radial-anchor {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    justify-content: center;
+    align-items: center;
+}
+
+.radial-ring-circle {
+    position: absolute;
+    width: 166px;
+    height: 166px;
+    left: 27px;
+    top: 27px;
+    border-radius: 83px;
+    border-width: 3px;
+    border-color: rgba(210, 230, 255, 0.85);
+    background-color: rgba(18, 24, 36, 0.35);
+}
+
+.radial-node-btn {
+    position: absolute;
+    width: 78px;
+    height: 62px;
+    font-size: 13px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: rgb(255, 255, 255);
+    background-color: rgba(34, 46, 68, 0.95);
+    border-width: 2px;
+    border-color: rgb(135, 175, 235);
+    border-radius: 14px;
+}
+
+.radial-node-btn:hover {
+    background-color: rgb(52, 74, 110);
+    border-color: rgb(255, 215, 110);
+}
+
+.radial-btn-selected {
+    background-color: rgb(65, 95, 50);
+    border-width: 3px;
+    border-color: rgb(255, 220, 80);
+}
+
+.radial-upgrade-btn {
+    background-color: rgb(40, 125, 75);
+    border-color: rgb(110, 230, 150);
+}
+
+.radial-sell-btn {
+    background-color: rgb(145, 55, 55);
+    border-color: rgb(255, 145, 145);
+}
+
+.radial-pos-tl {
+    left: 6px;
+    top: 6px;
+}
+
+.radial-pos-tr {
+    right: 6px;
+    top: 6px;
+}
+
+.radial-pos-bl {
+    left: 6px;
+    bottom: 6px;
+}
+
+.radial-pos-br {
+    right: 6px;
+    bottom: 6px;
+}
+
+.radial-pos-top {
+    left: 71px;
+    top: 2px;
+}
+
+.radial-center-close {
+    width: 38px;
+    height: 38px;
+    border-radius: 19px;
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    background-color: rgba(80, 40, 45, 0.9);
+    border-width: 2px;
+    border-color: rgba(255, 170, 170, 0.75);
+}
+
+.radial-center-close:hover {
+    background-color: rgb(160, 60, 65);
+}
+
+.radial-tooltip {
+    position: absolute;
+    left: 228px;
+    top: 32px;
+    width: 215px;
+    padding: 12px 14px;
+    background-color: rgba(18, 22, 32, 0.96);
+    border-width: 2px;
+    border-color: rgb(255, 210, 95);
+    border-radius: 10px;
+}
+
+.radial-tooltip-left {
+    left: -225px;
+}
+
+.tooltip-title {
+    color: rgb(255, 220, 95);
+    font-size: 16px;
+    -unity-font-style: bold;
+    margin-bottom: 6px;
+}
+
+.tooltip-desc {
+    color: rgb(225, 235, 245);
+    font-size: 13px;
+    white-space: normal;
+    margin-bottom: 8px;
+}
+
+.tooltip-hint {
+    color: rgb(120, 235, 155);
+    font-size: 12px;
+    -unity-font-style: bold;
+}
+
+.tooltip-hint-error {
+    color: rgb(255, 110, 110);
+}
+
+.warning-toast {
+    align-self: center;
+    margin-top: 8px;
+    padding: 8px 20px;
+    font-size: 17px;
+    -unity-font-style: bold;
+    color: rgb(255, 230, 230);
+    background-color: rgba(150, 30, 35, 0.94);
+    border-width: 2px;
+    border-color: rgb(255, 120, 120);
+    border-radius: 10px;
+}
+
+.radial-info-pill {
+    position: absolute;
+    top: -34px;
+    padding: 5px 12px;
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: rgb(255, 235, 175);
+    background-color: rgba(18, 22, 32, 0.92);
+    border-width: 1px;
+    border-color: rgba(255, 210, 110, 0.65);
+    border-radius: 8px;
 }

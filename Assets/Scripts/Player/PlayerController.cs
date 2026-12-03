@@ -7,6 +7,9 @@ public class PlayerController : MonoBehaviour
 {
     public static Transform playerTransform;
     public InputActionAsset iaa;
+    public SpriteRenderer mapRenderer;
+    public TowerBuilder towerBuilder;
+    public float playerMargin = 0.5f;
     public float moveSpeed = 5f;
     public float attackRange = 2f;
     public int attackDamage = 5;
@@ -37,6 +40,37 @@ public class PlayerController : MonoBehaviour
             playerMap = iaa.FindActionMap("Player");
             moveAction = playerMap.FindAction("Move");
             attackAction = playerMap.FindAction("Attack");
+        }
+        if (towerBuilder == null)
+        {
+            towerBuilder = FindFirstObjectByType<TowerBuilder>();
+        }
+        UpdateMapBounds();
+    }
+
+    //맵 크기에 맞춰 플레이어 이동 경계 자동 설정
+    public void UpdateMapBounds()
+    {
+        if (mapRenderer == null)
+        {
+            SpriteRenderer[] renderers = FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None);
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                if (renderers[i].gameObject.name.Contains("Map_Base") == true)
+                {
+                    mapRenderer = renderers[i];
+                    break;
+                }
+            }
+        }
+
+        if (mapRenderer != null)
+        {
+            Bounds b = mapRenderer.bounds;
+            minX = b.min.x + playerMargin;
+            maxX = b.max.x - playerMargin;
+            minY = b.min.y + playerMargin;
+            maxY = b.max.y - playerMargin;
         }
     }
 
@@ -169,6 +203,10 @@ public class PlayerController : MonoBehaviour
         attackTimer += Time.deltaTime;
         if (attackTimer >= finalCooldown && attackAction != null && attackAction.WasPressedThisFrame() == true)
         {
+            if (towerBuilder != null && (towerBuilder.isMenuOpen == true || towerBuilder.IsPointerOnBuildableTile() == true))
+            {
+                return;
+            }
             attackTimer = 0f;
             PerformAttack();
         }

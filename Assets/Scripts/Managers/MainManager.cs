@@ -9,7 +9,11 @@ public class MainManager : MonoBehaviour
     public bool isGameActive;
     public bool isGamePaused;
     public bool isStageCleared;
+    public bool isWaitingAugment;
+    public bool isGameClear;
+    public string pendingNextSceneName;
     public int currentStage;
+    public int maxStages = 2;
     public int currentWave;
     public int currentGold;
     public int remainingEnemies;
@@ -22,13 +26,19 @@ public class MainManager : MonoBehaviour
     public int towerCostDiscount;
     public float playerCooldownBonus;
     public int bonusGoldPerKill;
-    public float towerSpeedBonus;
-    public int metaPoints;
-    public int unlockCost = 20;
-    public int upgradeCost = 15;
-    public int maxTowerLevel = 3;
+    public int totalGamesPlayed;
+    public bool justUnlockedKnight;
+    public bool hasSavedRun;
+    public bool isResumingWave;
+    public string savedSceneName;
+    public int savedStage;
+    public int savedWave;
+    public int savedGold;
+    public int savedBaseHealth;
+    public List<Vector3Int> savedTowerCells = new List<Vector3Int>();
+    public List<int> savedTowerIds = new List<int>();
+    public List<int> savedTowerLevels = new List<int>();
     public List<bool> unlockedTowers = new List<bool>();
-    public List<int> towerLevels = new List<int>();
 
     void Awake()
     {
@@ -45,7 +55,7 @@ public class MainManager : MonoBehaviour
         }
     }
 
-    //메타 성장 데이터 초기화
+    //메타 해금 데이터 초기화 (0: 룩, 1: 비숍, 2: 나이트, 3: 퀸)
     void InitMeta()
     {
         if (unlockedTowers.Count > 0)
@@ -53,11 +63,10 @@ public class MainManager : MonoBehaviour
             return;
         }
 
-        for (int i = 0; i < 8; i++)
-        {
-            unlockedTowers.Add(i < 2);
-            towerLevels.Add(0);
-        }
+        unlockedTowers.Add(true);
+        unlockedTowers.Add(true);
+        unlockedTowers.Add(false);
+        unlockedTowers.Add(false);
     }
 
     //게임 초기화
@@ -66,6 +75,9 @@ public class MainManager : MonoBehaviour
         isGameActive = false;
         isGamePaused = false;
         isStageCleared = false;
+        isWaitingAugment = false;
+        isGameClear = false;
+        pendingNextSceneName = "";
         currentStage = 1;
         currentWave = 1;
         currentGold = 0;
@@ -79,69 +91,30 @@ public class MainManager : MonoBehaviour
         towerCostDiscount = 0;
         playerCooldownBonus = 0f;
         bonusGoldPerKill = 0;
-        towerSpeedBonus = 0f;
     }
 
-    //증강 카드 효과 적용
+    //체스 증강 카드 3종 적용 (0: 캐슬링, 1: 앙파상, 2: 퀸스 갬빗)
     public void ApplyAugment(int augmentId)
     {
         if (augmentId == 0)
         {
-            playerDamageBonus += 3;
-            Debug.Log($"증강 적용: 주인공 공격력 +3 (누적 +{playerDamageBonus})");
+            towerDamageBonus += 3;
+            towerRangeBonus += 1.0f;
+            skillCooldownBonus += 1.0f;
+            Debug.Log("증강 적용: [캐슬링] 타워 공격력 +3, 사거리 +1.0, 스킬 쿨타임 -1.0초");
         }
         else if (augmentId == 1)
         {
-            playerSpeedBonus += 1.5f;
-            Debug.Log($"증강 적용: 주인공 이동속도 +1.5 (누적 +{playerSpeedBonus})");
+            playerSpeedBonus += 2.0f;
+            playerDamageBonus += 5;
+            playerCooldownBonus += 0.25f;
+            Debug.Log("증강 적용: [앙파상] 킹 이동속도 +2.0, 공격력 +5, 공속 증가");
         }
         else if (augmentId == 2)
         {
-            skillCooldownBonus += 0.8f;
-            Debug.Log($"증강 적용: Fixer 스킬 쿨타임 -0.8초 (누적 -{skillCooldownBonus}초)");
-        }
-        else if (augmentId == 3)
-        {
-            towerDamageBonus += 2;
-            Debug.Log($"증강 적용: 모든 타워 공격력 +2 (누적 +{towerDamageBonus})");
-        }
-        else if (augmentId == 4)
-        {
-            towerRangeBonus += 1.0f;
-            Debug.Log($"증강 적용: 모든 타워 사거리 +1.0 (누적 +{towerRangeBonus})");
-        }
-        else if (augmentId == 5)
-        {
-            baseHealth += 3;
-            Debug.Log($"증강 적용: 기지 체력 +3 회복 (현재 {baseHealth})");
-        }
-        else if (augmentId == 6)
-        {
             towerCostDiscount += 3;
-            Debug.Log($"증강 적용: [고인물] 시스템 해킹 - 타워 설치/재배치 비용 -3G");
-        }
-        else if (augmentId == 7)
-        {
-            towerDamageBonus += 5;
-            baseHealth = Mathf.Max(1, baseHealth - 3);
-            Debug.Log($"증강 적용: [하이리스크] 유리대포 - 타워 딜 +5, 기지 체력 -3 (현재 {baseHealth})");
-        }
-        else if (augmentId == 8)
-        {
-            playerDamageBonus += 8;
-            playerCooldownBonus += 0.25f;
-            towerDamageBonus -= 1;
-            Debug.Log("증강 적용: [고인물] 원맨쇼 빌드 - 주인공 대폭 강화, 타워 딜 -1");
-        }
-        else if (augmentId == 9)
-        {
             bonusGoldPerKill += 3;
-            Debug.Log($"증강 적용: 황금 자석 - 처치 시 추가 골드 +{bonusGoldPerKill}G");
-        }
-        else if (augmentId == 10)
-        {
-            towerSpeedBonus += 0.2f;
-            Debug.Log($"증강 적용: 영구 오버클럭 회로 - 타워 공격 속도 +20%");
+            Debug.Log("증강 적용: [퀸스 갬빗] 타워 비용 -3G, 처치당 골드 +3G");
         }
     }
 
@@ -149,6 +122,94 @@ public class MainManager : MonoBehaviour
     public void StartGame()
     {
         isGameActive = true;
+    }
+
+    //타이틀에서 새 게임 시작
+    public void StartNewGame()
+    {
+        InitGame();
+        isGameActive = true;
+        hasSavedRun = false;
+        isResumingWave = false;
+        savedSceneName = "";
+        savedTowerCells.Clear();
+        savedTowerIds.Clear();
+        savedTowerLevels.Clear();
+        SceneManager.LoadScene("Stage1_Grass");
+    }
+
+    //타이틀에서 이어하기
+    public void ContinueGame()
+    {
+        if (hasSavedRun == true && savedSceneName != null && savedSceneName != "")
+        {
+            currentStage = savedStage;
+            currentWave = savedWave;
+            currentGold = savedGold;
+            baseHealth = savedBaseHealth;
+            isStageCleared = false;
+            isWaitingAugment = false;
+            isGamePaused = false;
+            isGameActive = true;
+            isResumingWave = true;
+            SceneManager.LoadScene(savedSceneName);
+        }
+    }
+
+    //메인 화면(타이틀)으로 돌아가기
+    public void ReturnToTitle(bool saveProgress)
+    {
+        if (saveProgress == true)
+        {
+            hasSavedRun = true;
+            savedSceneName = SceneManager.GetActiveScene().name;
+            savedStage = currentStage;
+            savedWave = currentWave;
+            savedGold = currentGold;
+            savedBaseHealth = baseHealth;
+            SaveCurrentTowers();
+        }
+        else
+        {
+            hasSavedRun = false;
+            isResumingWave = false;
+            savedSceneName = "";
+            savedTowerCells.Clear();
+            savedTowerIds.Clear();
+            savedTowerLevels.Clear();
+        }
+
+        isGameActive = false;
+        isGamePaused = false;
+        SceneManager.LoadScene("TitleScene");
+    }
+
+    //현재 씬에 설치된 타워 목록 저장
+    void SaveCurrentTowers()
+    {
+        savedTowerCells.Clear();
+        savedTowerIds.Clear();
+        savedTowerLevels.Clear();
+
+        TowerBuilder tb = FindFirstObjectByType<TowerBuilder>();
+        if (tb == null)
+        {
+            return;
+        }
+
+        for (int i = 0; i < tb.towerCells.Count; i++)
+        {
+            if (i < tb.placedTowers.Count && tb.placedTowers[i] != null)
+            {
+                TowerBase tower = tb.placedTowers[i].GetComponent<TowerBase>();
+                if (tower != null)
+                {
+                    savedTowerCells.Add(tb.towerCells[i]);
+                    savedTowerIds.Add(tower.towerId);
+                    savedTowerLevels.Add(tower.towerLevel);
+                }
+            }
+        }
     }
 
     //게임 정지 여부 확인
@@ -166,7 +227,7 @@ public class MainManager : MonoBehaviour
     {
         InitGame();
         isGameActive = true;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        SceneManager.LoadScene("Stage1_Grass");
     }
 
     //기지 피격 처리
@@ -184,7 +245,33 @@ public class MainManager : MonoBehaviour
         {
             baseHealth = 0;
             isGameActive = false;
+            hasSavedRun = false;
+            savedSceneName = "";
+            CompleteOneRun();
             Debug.Log("게임 오버! 기지가 파괴되었습니다.");
+        }
+    }
+
+    //게임 클리어 처리 (최종 스테이지 완주)
+    public void TriggerGameClear()
+    {
+        isGameActive = false;
+        isGameClear = true;
+        hasSavedRun = false;
+        savedSceneName = "";
+        CompleteOneRun();
+        Debug.Log("축하합니다! 모든 스테이지를 클리어했습니다!");
+    }
+
+    //1판 종료 처리 및 나이트 타워 해금 체크
+    void CompleteOneRun()
+    {
+        totalGamesPlayed++;
+        if (totalGamesPlayed >= 1 && unlockedTowers[2] == false)
+        {
+            unlockedTowers[2] = true;
+            justUnlockedKnight = true;
+            Debug.Log("나이트 타워 해금 완료!");
         }
     }
 
@@ -215,12 +302,6 @@ public class MainManager : MonoBehaviour
         return false;
     }
 
-    //연구 포인트 획득
-    public void AddMetaPoints(int amount)
-    {
-        metaPoints += amount;
-    }
-
     //타워 해금 여부 확인
     public bool IsTowerUnlocked(int index)
     {
@@ -229,62 +310,5 @@ public class MainManager : MonoBehaviour
             return unlockedTowers[index];
         }
         return false;
-    }
-
-    //타워 해금
-    public bool UnlockTower(int index)
-    {
-        if (index < 0 || index >= unlockedTowers.Count)
-        {
-            return false;
-        }
-
-        if (unlockedTowers[index] == false && metaPoints >= unlockCost)
-        {
-            metaPoints -= unlockCost;
-            unlockedTowers[index] = true;
-            Debug.Log($"타워 [{index}] 해금 완료! 남은 포인트: {metaPoints}");
-            return true;
-        }
-        return false;
-    }
-
-    //타워 강화 비용 계산
-    public int GetTowerUpgradeCost(int index)
-    {
-        if (index >= 0 && index < towerLevels.Count)
-        {
-            return upgradeCost * (towerLevels[index] + 1);
-        }
-        return upgradeCost;
-    }
-
-    //타워 영구 강화 (최대 3강)
-    public bool UpgradeTower(int index)
-    {
-        if (index < 0 || index >= towerLevels.Count)
-        {
-            return false;
-        }
-
-        int cost = GetTowerUpgradeCost(index);
-        if (unlockedTowers[index] == true && towerLevels[index] < maxTowerLevel && metaPoints >= cost)
-        {
-            metaPoints -= cost;
-            towerLevels[index]++;
-            Debug.Log($"타워 [{index}] 강화 완료! (Lv.{towerLevels[index]}) 남은 포인트: {metaPoints}");
-            return true;
-        }
-        return false;
-    }
-
-    //타워 강화 레벨 추가 데미지 반환
-    public int GetTowerLevelDamageBonus(int towerId)
-    {
-        if (towerId >= 0 && towerId < towerLevels.Count)
-        {
-            return towerLevels[towerId] * 2;
-        }
-        return 0;
     }
 }

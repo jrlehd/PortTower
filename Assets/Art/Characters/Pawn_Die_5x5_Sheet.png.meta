@@ -1,0 +1,780 @@
+fileFormatVersion: 2
+guid: cfce19381b0f756459dc886e80d3f03c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8990422425588014572
+    second: Pawn_Die_5x5_Sheet_0
+  - first:
+      213: 5474712759754618083
+    second: Pawn_Die_5x5_Sheet_1
+  - first:
+      213: 1626979175262182671
+    second: Pawn_Die_5x5_Sheet_2
+  - first:
+      213: 844816068407562438
+    second: Pawn_Die_5x5_Sheet_3
+  - first:
+      213: 5382440957597793545
+    second: Pawn_Die_5x5_Sheet_4
+  - first:
+      213: -7095068824416444251
+    second: Pawn_Die_5x5_Sheet_5
+  - first:
+      213: -269393427870279791
+    second: Pawn_Die_5x5_Sheet_6
+  - first:
+      213: -1543312449591279051
+    second: Pawn_Die_5x5_Sheet_7
+  - first:
+      213: -5537844015416350945
+    second: Pawn_Die_5x5_Sheet_8
+  - first:
+      213: -1409908117510316783
+    second: Pawn_Die_5x5_Sheet_9
+  - first:
+      213: 783820104364674715
+    second: Pawn_Die_5x5_Sheet_10
+  - first:
+      213: -1481844842693520142
+    second: Pawn_Die_5x5_Sheet_11
+  - first:
+      213: 2507663526020957426
+    second: Pawn_Die_5x5_Sheet_12
+  - first:
+      213: 5192954930118637509
+    second: Pawn_Die_5x5_Sheet_13
+  - first:
+      213: 5859822921604377637
+    second: Pawn_Die_5x5_Sheet_14
+  - first:
+      213: -7987899479980325599
+    second: Pawn_Die_5x5_Sheet_15
+  - first:
+      213: 4619387866540389365
+    second: Pawn_Die_5x5_Sheet_16
+  - first:
+      213: -7271138878726116390
+    second: Pawn_Die_5x5_Sheet_17
+  - first:
+      213: 2633467871981788560
+    second: Pawn_Die_5x5_Sheet_18
+  - first:
+      213: -846979388238787636
+    second: Pawn_Die_5x5_Sheet_19
+  - first:
+      213: -1083078742286206515
+    second: Pawn_Die_5x5_Sheet_20
+  - first:
+      213: -799495454813755518
+    second: Pawn_Die_5x5_Sheet_21
+  - first:
+      213: -3565590043612953146
+    second: Pawn_Die_5x5_Sheet_22
+  - first:
+      213: -6274335387559196918
+    second: Pawn_Die_5x5_Sheet_23
+  - first:
+      213: -1288022639523883556
+    second: Pawn_Die_5x5_Sheet_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pawn_Die_5x5_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 838
+        width: 72
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ced11e1109564cc70800000000000000
+      internalID: 8990422425588014572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Die_5x5_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 838
+        width: 72
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e4f87caf361afb40800000000000000
+      internalID: 5474712759754618083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Die_5x5_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 838
+        width: 74
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0dd57690f0349610800000000000000
+      internalID: 1626979175262182671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Die_5x5_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 838
+        width: 88
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c099f9fcb369bb00800000000000000
+      internalID: 844816068407562438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Die_5x5_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 838
+        width: 84
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90d3126988542ba40800000000000000
+      internalID: 5382440957597793545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Die_5x5_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 633
+        width: 79
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a0a5b7de70498d90800000000000000
+      internalID: -7095068824416444251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Die_5x5_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 633
+        width: 69
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19797faca1ce24cf0800000000000000
+      internalID: -269393427870279791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Die_5x5_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 632
+        width: 80
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5328ca0018d059ae0800000000000000
+      internalID: -1543312449591279051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Die_5x5_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 633
+        width: 95
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f17e59f6530a523b0800000000000000
+      internalID: -5537844015416350945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Die_5x5_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 633
+        width: 89
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11d9bd189000f6ce0800000000000000
+      internalID: -1409908117510316783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Die_5x5_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 428
+        width: 84
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9e47786b30b0ea00800000000000000
+      internalID: 783820104364674715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Die_5x5_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 428
+        width: 83
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f4120b77fd6f6be0800000000000000
+      internalID: -1481844842693520142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Die_5x5_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 428
+        width: 83
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f4cea4d0b20dc220800000000000000
+      internalID: 2507663526020957426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Die_5x5_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 428
+        width: 84
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c7b558def4111840800000000000000
+      internalID: 5192954930118637509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Die_5x5_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 428
+        width: 87
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52cabe886e5425150800000000000000
+      internalID: 5859822921604377637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Die_5x5_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 224
+        width: 89
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 125ce32aeb7452190800000000000000
+      internalID: -7987899479980325599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Die_5x5_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 224
+        width: 100
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f3b3e04acc5b1040800000000000000
+      internalID: 4619387866540389365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Die_5x5_Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 223
+        width: 112
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adb6ff4c6b9b71b90800000000000000
+      internalID: -7271138878726116390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Die_5x5_Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 220
+        width: 133
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09dd0eca315fb8420800000000000000
+      internalID: 2633467871981788560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Die_5x5_Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 219
+        width: 154
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccb03ffdbbcee34f0800000000000000
+      internalID: -846979388238787636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Die_5x5_Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 14
+        width: 153
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc9f04e4f9128f0f0800000000000000
+      internalID: -1083078742286206515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Die_5x5_Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 14
+        width: 153
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2876948ae1f97e4f0800000000000000
+      internalID: -799495454813755518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Die_5x5_Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 14
+        width: 153
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c5c7c32fba748ec0800000000000000
+      internalID: -3565590043612953146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Die_5x5_Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 14
+        width: 153
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a070fd635351de8a0800000000000000
+      internalID: -6274335387559196918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Die_5x5_Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 14
+        width: 153
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd5948ccb36002ee0800000000000000
+      internalID: -1288022639523883556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Pawn_Die_5x5_Sheet_0: 8990422425588014572
+      Pawn_Die_5x5_Sheet_1: 5474712759754618083
+      Pawn_Die_5x5_Sheet_10: 783820104364674715
+      Pawn_Die_5x5_Sheet_11: -1481844842693520142
+      Pawn_Die_5x5_Sheet_12: 2507663526020957426
+      Pawn_Die_5x5_Sheet_13: 5192954930118637509
+      Pawn_Die_5x5_Sheet_14: 5859822921604377637
+      Pawn_Die_5x5_Sheet_15: -7987899479980325599
+      Pawn_Die_5x5_Sheet_16: 4619387866540389365
+      Pawn_Die_5x5_Sheet_17: -7271138878726116390
+      Pawn_Die_5x5_Sheet_18: 2633467871981788560
+      Pawn_Die_5x5_Sheet_19: -846979388238787636
+      Pawn_Die_5x5_Sheet_2: 1626979175262182671
+      Pawn_Die_5x5_Sheet_20: -1083078742286206515
+      Pawn_Die_5x5_Sheet_21: -799495454813755518
+      Pawn_Die_5x5_Sheet_22: -3565590043612953146
+      Pawn_Die_5x5_Sheet_23: -6274335387559196918
+      Pawn_Die_5x5_Sheet_24: -1288022639523883556
+      Pawn_Die_5x5_Sheet_3: 844816068407562438
+      Pawn_Die_5x5_Sheet_4: 5382440957597793545
+      Pawn_Die_5x5_Sheet_5: -7095068824416444251
+      Pawn_Die_5x5_Sheet_6: -269393427870279791
+      Pawn_Die_5x5_Sheet_7: -1543312449591279051
+      Pawn_Die_5x5_Sheet_8: -5537844015416350945
+      Pawn_Die_5x5_Sheet_9: -1409908117510316783
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

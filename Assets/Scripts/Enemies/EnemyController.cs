@@ -12,12 +12,20 @@ public class EnemyController : MonoBehaviour
     int currentWaypointIndex;
     float speedMultiplier = 1f;
     float speedTimer;
+    float hitFlashTimer;
     bool isDead;
     Rigidbody2D rb;
+    SpriteRenderer sr;
+    Color originalColor = Color.white;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        sr = GetComponent<SpriteRenderer>();
+        if (sr != null)
+        {
+            originalColor = sr.color;
+        }
     }
 
     void Start()
@@ -33,6 +41,7 @@ public class EnemyController : MonoBehaviour
             return;
         }
         UpdateSpeedModifier();
+        UpdateHitFlash();
     }
 
     void FixedUpdate()
@@ -118,9 +127,28 @@ public class EnemyController : MonoBehaviour
         }
 
         currentHealth -= damage;
+        if (sr != null)
+        {
+            sr.color = new Color(1f, 0.35f, 0.35f, 1f);
+            hitFlashTimer = 0.1f;
+        }
+
         if (currentHealth <= 0)
         {
             Die();
+        }
+    }
+
+    //피격 깜빡임 복구
+    void UpdateHitFlash()
+    {
+        if (hitFlashTimer > 0f)
+        {
+            hitFlashTimer -= Time.deltaTime;
+            if (hitFlashTimer <= 0f && sr != null)
+            {
+                sr.color = originalColor;
+            }
         }
     }
 
@@ -173,7 +201,6 @@ public class EnemyController : MonoBehaviour
         if (MainManager.instance != null)
         {
             MainManager.instance.remainingEnemies--;
-            MainManager.instance.AddMetaPoints(1);
         }
         Destroy(gameObject);
     }

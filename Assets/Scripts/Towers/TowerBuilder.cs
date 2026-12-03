@@ -1,162 +1,236 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Tilemaps;
 
-//타워 설치 및 재배치
+//타일맵 기반 타워 설치 및 재배치
 public class TowerBuilder : MonoBehaviour
 {
-    public GameObject testTowerPrefab;
+    public Tilemap buildable;
     public List<GameObject> towerPrefabs = new List<GameObject>();
     public GameUIController gameUI;
     public int towerCost = 10;
     public int refundGold = 5;
     public bool isMenuOpen;
-    int selectedTowerIndex;
-    TowerSlot selectedSlot;
+    public List<Vector3Int> towerCells = new List<Vector3Int>();
+    public List<GameObject> placedTowers = new List<GameObject>();
+    bool hasSelectedCell;
+    Vector3Int selectedCell;
+
+    void Start()
+    {
+        RestoreSavedTowers();
+    }
+
+    //이어하기 시 저장된 타워 복원
+    void RestoreSavedTowers()
+    {
+        if (MainManager.instance == null || buildable == null)
+        {
+            return;
+        }
+
+        if (MainManager.instance.savedTowerCells.Count == 0)
+        {
+            return;
+        }
+
+        for (int i = 0; i < MainManager.instance.savedTowerCells.Count; i++)
+        {
+            Vector3Int cellPos = MainManager.instance.savedTowerCells[i];
+            int towerIdx = MainManager.instance.savedTowerIds[i];
+            int towerLv = MainManager.instance.savedTowerLevels[i];
+
+            if (towerIdx >= 0 && towerIdx < towerPrefabs.Count && towerPrefabs[towerIdx] != null)
+            {
+                Vector3 centerPos = buildable.GetCellCenterWorld(cellPos);
+                GameObject newTower = Instantiate(towerPrefabs[towerIdx], centerPos, Quaternion.identity);
+                TowerBase towerBase = newTower.GetComponent<TowerBase>();
+                if (towerBase != null)
+                {
+                    towerBase.towerId = towerIdx;
+                    towerBase.ApplySavedLevel(towerLv);
+                    towerBase.SkipConstruction();
+                }
+
+                towerCells.Add(cellPos);
+                placedTowers.Add(newTower);
+            }
+        }
+
+        MainManager.instance.savedTowerCells.Clear();
+        MainManager.instance.savedTowerIds.Clear();
+        MainManager.instance.savedTowerLevels.Clear();
+    }
 
     void Update()
     {
+        if (gameUI != null && gameUI.IsTowerMenuOpen() == false)
+        {
+            isMenuOpen = false;
+        }
+
         if (isMenuOpen == true)
         {
             return;
         }
 
-        if (MainManager.instance != null && MainManager.instance.isGameActive == false)
+        if (MainManager.instance != null && MainManager.instance.IsGameStopped() == true)
         {
             return;
         }
 
-        CheckTowerSelectKey();
-        CheckSlotClick();
+        CheckTileClick();
     }
 
-    //숫자키로 타워 종류 선택
-    void CheckTowerSelectKey()
+    //마우스가 타워 설치 가능 타일 위에 있는지 확인
+    public bool IsPointerOnBuildableTile()
     {
-        if (Keyboard.current == null || towerPrefabs.Count == 0)
+        if (buildable == null || Camera.main == null || Mouse.current == null)
+        {
+            return false;
+        }
+
+        if (gameUI != null && gameUI.IsPointerOverUI() == true)
+        {
+            return false;
+        }
+
+        Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        mouseWorldPos.z = 0f;
+        Vector3Int cellPos = buildable.WorldToCell(mouseWorldPos);
+        return buildable.HasTile(cellPos);
+    }
+
+    //타일맵 클릭 감지
+    void CheckTileClick()
+    {
+        if (buildable == null || Camera.main == null)
         {
             return;
         }
 
-        for (int i = 0; i < towerPrefabs.Count && i < 8; i++)
-        {
-            Key numKey = (Key)((int)Key.Digit1 + i);
-            if (Keyboard.current[numKey].wasPressedThisFrame == true)
-            {
-                selectedTowerIndex = i;
-                Debug.Log($"타워 선택 [{i + 1}]: {towerPrefabs[i].name}");
-                break;
-            }
-        }
-    }
-
-    //슬롯 클릭 감지
-    void CheckSlotClick()
-    {
         if (Mouse.current == null || Mouse.current.leftButton.wasReleasedThisFrame == false)
         {
             return;
         }
 
-        if (Camera.main == null)
+        Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        mouseWorldPos.z = 0f;
+        Vector3Int cellPos = buildable.WorldToCell(mouseWorldPos);
+
+        if (buildable.HasTile(cellPos) == false)
         {
             return;
         }
 
-        Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-        Collider2D hit = Physics2D.OverlapPoint(new Vector2(mouseWorldPos.x, mouseWorldPos.y));
-
-        if (hit != null)
+        if (gameUI != null && gameUI.IsPointerOverUI() == true)
         {
-            TowerSlot clickedSlot = hit.GetComponent<TowerSlot>();
-            if (clickedSlot != null)
-            {
-                HandleSlotInteraction(clickedSlot);
-            }
+            return;
         }
+
+        HandleCellInteraction(cellPos);
     }
 
-    //슬롯 상호작용 처리
-    void HandleSlotInteraction(TowerSlot clickedSlot)
+    //클릭된 타일 칸 처리
+    void HandleCellInteraction(Vector3Int cellPos)
     {
-        if (selectedSlot == null)
+        int existingIndex = FindTowerIndexAtCell(cellPos);
+
+        if (hasSelectedCell == false)
         {
             if (gameUI != null)
             {
-                if (clickedSlot.IsEmpty() == true)
+                if (existingIndex == -1)
                 {
-                    gameUI.OpenBuildMenu(clickedSlot);
+                    gameUI.OpenBuildMenu(cellPos);
                 }
                 else
                 {
-                    gameUI.OpenManageMenu(clickedSlot);
+                    gameUI.OpenManageMenu(cellPos, placedTowers[existingIndex]);
                 }
-                return;
-            }
-
-            if (clickedSlot.IsEmpty() == true)
-            {
-                InstallTowerAtSlot(clickedSlot, selectedTowerIndex);
-            }
-            else
-            {
-                SelectSlot(clickedSlot);
             }
             return;
         }
 
-        if (selectedSlot == clickedSlot)
+        if (cellPos == selectedCell)
         {
-            DeselectSlot();
+            hasSelectedCell = false;
+            Debug.Log("재배치가 취소되었습니다.");
             return;
         }
 
-        if (clickedSlot.IsEmpty() == true)
+        if (existingIndex == -1)
         {
-            RelocateTower(selectedSlot, clickedSlot);
+            RelocateTower(selectedCell, cellPos);
         }
         else
         {
-            DeselectSlot();
-            SelectSlot(clickedSlot);
+            selectedCell = cellPos;
+            Debug.Log("다른 타워로 재배치 대상이 변경되었습니다.");
         }
     }
 
-    //지정 슬롯에 타워 설치
-    public void InstallTowerAtSlot(TowerSlot slot, int towerIndex)
+    //타일 좌표의 월드 중심 반환
+    public Vector3 GetCellWorldCenter(Vector3Int cellPos)
     {
-        if (MainManager.instance == null || slot == null || slot.IsEmpty() == false)
+        if (buildable == null)
         {
-            return;
+            return Vector3.zero;
+        }
+        return buildable.GetCellCenterWorld(cellPos);
+    }
+
+    //해당 타일 좌표에 설치된 타워 번호 찾기 (-1이면 빈 칸)
+    public int FindTowerIndexAtCell(Vector3Int cellPos)
+    {
+        for (int i = 0; i < towerCells.Count; i++)
+        {
+            if (towerCells[i] == cellPos)
+            {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    //지정 타일 칸에 타워 설치
+    public bool InstallTowerAtCell(Vector3Int cellPos, int towerIndex)
+    {
+        if (MainManager.instance == null || buildable == null)
+        {
+            return false;
         }
 
-        GameObject prefabToBuild = testTowerPrefab;
-        if (towerPrefabs.Count > 0 && towerIndex >= 0 && towerIndex < towerPrefabs.Count)
+        if (FindTowerIndexAtCell(cellPos) != -1)
         {
-            prefabToBuild = towerPrefabs[towerIndex];
+            return false;
         }
 
-        if (prefabToBuild == null)
+        if (towerIndex < 0 || towerIndex >= towerPrefabs.Count || towerPrefabs[towerIndex] == null)
         {
-            return;
+            return false;
         }
 
         int finalCost = GetFinalTowerCost();
         if (MainManager.instance.UseGold(finalCost) == true)
         {
-            GameObject newTower = Instantiate(prefabToBuild, slot.transform.position, Quaternion.identity, slot.transform);
+            Vector3 centerPos = buildable.GetCellCenterWorld(cellPos);
+            GameObject newTower = Instantiate(towerPrefabs[towerIndex], centerPos, Quaternion.identity);
             TowerBase towerBase = newTower.GetComponent<TowerBase>();
             if (towerBase != null)
             {
                 towerBase.towerId = towerIndex;
             }
-            slot.installedTower = newTower;
+
+            towerCells.Add(cellPos);
+            placedTowers.Add(newTower);
             Debug.Log($"타워 설치 완료! 남은 골드: {MainManager.instance.currentGold}");
+            return true;
         }
-        else
-        {
-            Debug.Log($"골드가 부족합니다! 필요 골드: {finalCost}, 현재 골드: {MainManager.instance.currentGold}");
-        }
+
+        Debug.Log($"골드가 부족합니다! 필요 골드: {finalCost}, 현재 골드: {MainManager.instance.currentGold}");
+        return false;
     }
 
     //할인 적용된 타워 비용 반환
@@ -171,36 +245,46 @@ public class TowerBuilder : MonoBehaviour
     }
 
     //재배치 모드 시작
-    public void StartRelocate(TowerSlot slot)
+    public void StartRelocate(Vector3Int cellPos)
     {
-        if (slot != null && slot.IsEmpty() == false)
+        if (FindTowerIndexAtCell(cellPos) != -1)
         {
-            SelectSlot(slot);
+            selectedCell = cellPos;
+            hasSelectedCell = true;
+            Debug.Log("재배치할 타워가 선택되었습니다. 이동할 빈 타워 거점을 클릭하세요.");
         }
     }
 
-    //타워 철거 및 재화 환급
-    public void DemolishTower(TowerSlot slot)
+    //타워 판매 및 재화 환급
+    public void DemolishTower(Vector3Int cellPos)
     {
-        if (slot == null || slot.IsEmpty() == true)
+        int idx = FindTowerIndexAtCell(cellPos);
+        if (idx == -1)
         {
             return;
         }
 
-        Destroy(slot.installedTower);
-        slot.installedTower = null;
+        Destroy(placedTowers[idx]);
+        towerCells.RemoveAt(idx);
+        placedTowers.RemoveAt(idx);
 
         if (MainManager.instance != null)
         {
             MainManager.instance.AddGold(refundGold);
-            Debug.Log($"타워 철거 완료! {refundGold} 골드 환급 (현재 골드: {MainManager.instance.currentGold})");
+            Debug.Log($"타워 판매 완료! {refundGold} 골드 환급 (현재 골드: {MainManager.instance.currentGold})");
         }
     }
 
     //타워 재배치
-    void RelocateTower(TowerSlot fromSlot, TowerSlot toSlot)
+    void RelocateTower(Vector3Int fromCell, Vector3Int toCell)
     {
-        if (MainManager.instance == null)
+        if (MainManager.instance == null || buildable == null)
+        {
+            return;
+        }
+
+        int idx = FindTowerIndexAtCell(fromCell);
+        if (idx == -1)
         {
             return;
         }
@@ -208,11 +292,9 @@ public class TowerBuilder : MonoBehaviour
         int finalCost = GetFinalTowerCost();
         if (MainManager.instance.UseGold(finalCost) == true)
         {
-            toSlot.installedTower = fromSlot.installedTower;
-            toSlot.installedTower.transform.SetParent(toSlot.transform);
-            toSlot.installedTower.transform.position = toSlot.transform.position;
-            fromSlot.installedTower = null;
-            DeselectSlot();
+            placedTowers[idx].transform.position = buildable.GetCellCenterWorld(toCell);
+            towerCells[idx] = toCell;
+            hasSelectedCell = false;
             Debug.Log($"타워 재배치 완료! 남은 골드: {MainManager.instance.currentGold}");
         }
         else
@@ -221,21 +303,41 @@ public class TowerBuilder : MonoBehaviour
         }
     }
 
-    //슬롯 선택
-    void SelectSlot(TowerSlot slot)
+    //가장 가까운 타워 찾기 (오버클럭 스킬용)
+    public TowerBase FindNearestTower(Vector2 originPos, float range)
     {
-        selectedSlot = slot;
-        selectedSlot.SetSelected(true);
-        Debug.Log("재배치할 타워가 선택되었습니다. 이동할 빈 슬롯을 클릭하세요.");
+        TowerBase nearest = null;
+        float minDistance = range;
+
+        for (int i = 0; i < placedTowers.Count; i++)
+        {
+            if (placedTowers[i] != null)
+            {
+                float dist = Vector2.Distance(originPos, placedTowers[i].transform.position);
+                if (dist <= minDistance)
+                {
+                    minDistance = dist;
+                    nearest = placedTowers[i].GetComponent<TowerBase>();
+                }
+            }
+        }
+
+        return nearest;
     }
 
-    //슬롯 선택 해제
-    void DeselectSlot()
+    //스테이지 전환 시 설치된 모든 타워 초기화
+    public void ClearAllTowers()
     {
-        if (selectedSlot != null)
+        for (int i = 0; i < placedTowers.Count; i++)
         {
-            selectedSlot.SetSelected(false);
-            selectedSlot = null;
+            if (placedTowers[i] != null)
+            {
+                Destroy(placedTowers[i]);
+            }
         }
+
+        towerCells.Clear();
+        placedTowers.Clear();
+        hasSelectedCell = false;
     }
 }
