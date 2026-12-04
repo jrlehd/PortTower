@@ -1,31 +1,31 @@
 fileFormatVersion: 2
-guid: 177f49704d051b84dbcce2aebfa57692
+guid: 42f35237df6d9d343a54f1fd42106384
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1031886289401001831
-    second: Pawn_Walk_Sheet_0
+      213: 2472338481583162434
+    second: Pawn_Freeze_Sheet_0
   - first:
-      213: 5310200745646477381
-    second: Pawn_Walk_Sheet_1
+      213: -6269652229973898582
+    second: Pawn_Freeze_Sheet_1
   - first:
-      213: 9111243873137193486
-    second: Pawn_Walk_Sheet_2
+      213: -6306983767337221868
+    second: Pawn_Freeze_Sheet_2
   - first:
-      213: 8649666414734916645
-    second: Pawn_Walk_Sheet_3
+      213: -438543100289151043
+    second: Pawn_Freeze_Sheet_3
   - first:
-      213: -5187282027191716756
-    second: Pawn_Walk_Sheet_4
+      213: 7669538622957238579
+    second: Pawn_Freeze_Sheet_4
   - first:
-      213: -5956342613847368018
-    second: Pawn_Walk_Sheet_5
+      213: -8194892205392194354
+    second: Pawn_Freeze_Sheet_5
   - first:
-      213: 3649502090776643090
-    second: Pawn_Walk_Sheet_6
+      213: -2026808407610642957
+    second: Pawn_Freeze_Sheet_6
   - first:
-      213: 7354585948947432750
-    second: Pawn_Walk_Sheet_7
+      213: -8343449473945081674
+    second: Pawn_Freeze_Sheet_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -72,7 +72,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 187
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -134,13 +134,35 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Pawn_Walk_Sheet_0
+      name: Pawn_Freeze_Sheet_0
       rect:
         serializedVersion: 2
-        x: 68
+        x: 92
+        y: 411
+        width: 166
+        height: 319
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2440b4fffb28f4220800000000000000
+      internalID: 2472338481583162434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Freeze_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 437
         y: 409
-        width: 203
-        height: 313
+        width: 174
+        height: 321
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -149,85 +171,19 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 99848af03e00ea1f0800000000000000
-      internalID: -1031886289401001831
+      spriteID: aaa8b2fc388bdf8a0800000000000000
+      internalID: -6269652229973898582
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pawn_Walk_Sheet_1
+      name: Pawn_Freeze_Sheet_2
       rect:
         serializedVersion: 2
-        x: 423
-        y: 407
-        width: 182
-        height: 315
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 540d54a817f91b940800000000000000
-      internalID: 5310200745646477381
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Pawn_Walk_Sheet_2
-      rect:
-        serializedVersion: 2
-        x: 768
-        y: 407
-        width: 181
-        height: 315
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e02fb487704a17e70800000000000000
-      internalID: 9111243873137193486
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Pawn_Walk_Sheet_3
-      rect:
-        serializedVersion: 2
-        x: 1099
-        y: 407
-        width: 212
-        height: 315
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 52cb6ebb6c9c90870800000000000000
-      internalID: 8649666414734916645
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Pawn_Walk_Sheet_4
-      rect:
-        serializedVersion: 2
-        x: 80
-        y: 46
-        width: 181
+        x: 775
+        y: 416
+        width: 166
         height: 314
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -237,20 +193,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c64387bca721308b0800000000000000
-      internalID: -5187282027191716756
+      spriteID: 411c5bfeda71978a0800000000000000
+      internalID: -6306983767337221868
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pawn_Walk_Sheet_5
+      name: Pawn_Freeze_Sheet_3
       rect:
         serializedVersion: 2
-        x: 424
-        y: 49
-        width: 184
-        height: 311
+        x: 1084
+        y: 398
+        width: 231
+        height: 332
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -259,20 +215,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: eae1b1563f1d65da0800000000000000
-      internalID: -5956342613847368018
+      spriteID: dbf0190bf5bf9e9f0800000000000000
+      internalID: -438543100289151043
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pawn_Walk_Sheet_6
+      name: Pawn_Freeze_Sheet_4
       rect:
         serializedVersion: 2
-        x: 754
-        y: 46
-        width: 211
-        height: 314
+        x: 91
+        y: 19
+        width: 166
+        height: 324
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -281,20 +237,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 21689cfc0d2a5a230800000000000000
-      internalID: 3649502090776643090
+      spriteID: 339318c1ebcaf6a60800000000000000
+      internalID: 7669538622957238579
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pawn_Walk_Sheet_7
+      name: Pawn_Freeze_Sheet_5
       rect:
         serializedVersion: 2
-        x: 1113
-        y: 46
-        width: 181
-        height: 314
+        x: 383
+        y: 5
+        width: 267
+        height: 356
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -303,8 +259,52 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e25471d44fcb01660800000000000000
-      internalID: 7354585948947432750
+      spriteID: ec41bf425f4e54e80800000000000000
+      internalID: -8194892205392194354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Freeze_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 725
+        y: 5
+        width: 272
+        height: 370
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fda794ed745fd3e0800000000000000
+      internalID: -2026808407610642957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Freeze_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 5
+        width: 273
+        height: 370
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b86510b8ec163c80800000000000000
+      internalID: -8343449473945081674
       vertices: []
       indices: 
       edges: []
@@ -323,14 +323,14 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Pawn_Walk_Sheet_0: -1031886289401001831
-      Pawn_Walk_Sheet_1: 5310200745646477381
-      Pawn_Walk_Sheet_2: 9111243873137193486
-      Pawn_Walk_Sheet_3: 8649666414734916645
-      Pawn_Walk_Sheet_4: -5187282027191716756
-      Pawn_Walk_Sheet_5: -5956342613847368018
-      Pawn_Walk_Sheet_6: 3649502090776643090
-      Pawn_Walk_Sheet_7: 7354585948947432750
+      Pawn_Freeze_Sheet_0: 2472338481583162434
+      Pawn_Freeze_Sheet_1: -6269652229973898582
+      Pawn_Freeze_Sheet_2: -6306983767337221868
+      Pawn_Freeze_Sheet_3: -438543100289151043
+      Pawn_Freeze_Sheet_4: 7669538622957238579
+      Pawn_Freeze_Sheet_5: -8194892205392194354
+      Pawn_Freeze_Sheet_6: -2026808407610642957
+      Pawn_Freeze_Sheet_7: -8343449473945081674
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,0 +1,936 @@
+fileFormatVersion: 2
+guid: 4959533efa5c580438888f19dd6328c3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6493989299413479406
+    second: BishopTower_Attack_5x5_Sheet_0
+  - first:
+      213: 6860538837636306285
+    second: BishopTower_Attack_5x5_Sheet_1
+  - first:
+      213: -4769153873362377307
+    second: BishopTower_Attack_5x5_Sheet_2
+  - first:
+      213: -92467770184822283
+    second: BishopTower_Attack_5x5_Sheet_3
+  - first:
+      213: 3997754445786156878
+    second: BishopTower_Attack_5x5_Sheet_4
+  - first:
+      213: -2945354211456735355
+    second: BishopTower_Attack_5x5_Sheet_5
+  - first:
+      213: 7334611634424348719
+    second: BishopTower_Attack_5x5_Sheet_6
+  - first:
+      213: -743469352780765251
+    second: BishopTower_Attack_5x5_Sheet_7
+  - first:
+      213: -3165572981380417609
+    second: BishopTower_Attack_5x5_Sheet_8
+  - first:
+      213: 8726001642715935694
+    second: BishopTower_Attack_5x5_Sheet_9
+  - first:
+      213: -1335807446851763006
+    second: BishopTower_Attack_5x5_Sheet_10
+  - first:
+      213: -7173758225207560832
+    second: BishopTower_Attack_5x5_Sheet_11
+  - first:
+      213: 7901450799308604529
+    second: BishopTower_Attack_5x5_Sheet_12
+  - first:
+      213: -6108801895415742981
+    second: BishopTower_Attack_5x5_Sheet_13
+  - first:
+      213: -2267617525529337623
+    second: BishopTower_Attack_5x5_Sheet_14
+  - first:
+      213: 2126840201039556433
+    second: BishopTower_Attack_5x5_Sheet_15
+  - first:
+      213: 8770689027242600309
+    second: BishopTower_Attack_5x5_Sheet_16
+  - first:
+      213: -8955211758522092929
+    second: BishopTower_Attack_5x5_Sheet_17
+  - first:
+      213: 1260999056257833751
+    second: BishopTower_Attack_5x5_Sheet_18
+  - first:
+      213: -4096246826331577503
+    second: BishopTower_Attack_5x5_Sheet_19
+  - first:
+      213: 5883944109824436415
+    second: BishopTower_Attack_5x5_Sheet_20
+  - first:
+      213: -5111368419549470032
+    second: BishopTower_Attack_5x5_Sheet_21
+  - first:
+      213: 3525026167627716005
+    second: BishopTower_Attack_5x5_Sheet_22
+  - first:
+      213: -926404911878446711
+    second: BishopTower_Attack_5x5_Sheet_23
+  - first:
+      213: -2008023687366570300
+    second: BishopTower_Attack_5x5_Sheet_24
+  - first:
+      213: 4533375058473502697
+    second: BishopTower_Attack_5x5_Sheet_25
+  - first:
+      213: -6334038194023039670
+    second: BishopTower_Attack_5x5_Sheet_26
+  - first:
+      213: -8910374697267542672
+    second: BishopTower_Attack_5x5_Sheet_27
+  - first:
+      213: 5968808917969631153
+    second: BishopTower_Attack_5x5_Sheet_28
+  - first:
+      213: -6000873586332665387
+    second: BishopTower_Attack_5x5_Sheet_29
+  - first:
+      213: -6780469775778972132
+    second: BishopTower_Attack_5x5_Sheet_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 827
+        width: 123
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21095498327b0e5a0800000000000000
+      internalID: -6493989299413479406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 828
+        width: 125
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d65551169b7853f50800000000000000
+      internalID: 6860538837636306285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 827
+        width: 132
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a5ae0bf1df80ddb0800000000000000
+      internalID: -4769153873362377307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 827
+        width: 139
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f116fc8d0d77bef0800000000000000
+      internalID: -92467770184822283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 827
+        width: 145
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4f8258cc70ea7730800000000000000
+      internalID: 3997754445786156878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 624
+        width: 146
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 587ab6823ffff17d0800000000000000
+      internalID: -2945354211456735355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 624
+        width: 154
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f208f4bcb66c9c560800000000000000
+      internalID: 7334611634424348719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 624
+        width: 153
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db7ec1e009aaea5f0800000000000000
+      internalID: -743469352780765251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 624
+        width: 135
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b7fe363520a114d0800000000000000
+      internalID: -3165572981380417609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 624
+        width: 148
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec3fe8ff24cf81970800000000000000
+      internalID: 8726001642715935694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 420
+        width: 149
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c4441a5432467de0800000000000000
+      internalID: -1335807446851763006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 420
+        width: 159
+        height: 197
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08577f107e0b17c90800000000000000
+      internalID: -7173758225207560832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 420
+        width: 158
+        height: 196
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 174040763a797ad60800000000000000
+      internalID: 7901450799308604529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 420
+        width: 158
+        height: 196
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfdf28cba0d293ba0800000000000000
+      internalID: -6108801895415742981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 420
+        width: 134
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e0af58ffddc780e0800000000000000
+      internalID: -2267617525529337623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 216
+        width: 156
+        height: 191
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15fabf4f4ed048d10800000000000000
+      internalID: 2126840201039556433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 216
+        width: 132
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5772630833fb7b970800000000000000
+      internalID: 8770689027242600309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 331
+        width: 19
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f72b3e43a52b8b380800000000000000
+      internalID: -8955211758522092929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 216
+        width: 144
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71bd95ae5f7ff7110800000000000000
+      internalID: 1260999056257833751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 216
+        width: 143
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1636f2cd6353727c0800000000000000
+      internalID: -4096246826331577503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 216
+        width: 136
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb866505ef7f7a150800000000000000
+      internalID: 5883944109824436415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 329
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b2aa9ce085c019b0800000000000000
+      internalID: -5111368419549470032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 13
+        width: 136
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a518618f986be030800000000000000
+      internalID: 3525026167627716005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 124
+        width: 19
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 981ee4514afb423f0800000000000000
+      internalID: -926404911878446711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 13
+        width: 123
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ce02f568111224e0800000000000000
+      internalID: -2008023687366570300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_25
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 130
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e7cde9c898c9ee30800000000000000
+      internalID: 4533375058473502697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_26
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 13
+        width: 123
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4dff7b52d9f818a0800000000000000
+      internalID: -6334038194023039670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_27
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 13
+        width: 123
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0754db90c6df75480800000000000000
+      internalID: -8910374697267542672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_28
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 13
+        width: 122
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b773c7361875d250800000000000000
+      internalID: 5968808917969631153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_29
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 111
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d9fd98644d98bca0800000000000000
+      internalID: -6000873586332665387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Attack_5x5_Sheet_30
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 93
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1efb64d9aee6e1a0800000000000000
+      internalID: -6780469775778972132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BishopTower_Attack_5x5_Sheet_0: -6493989299413479406
+      BishopTower_Attack_5x5_Sheet_1: 6860538837636306285
+      BishopTower_Attack_5x5_Sheet_10: -1335807446851763006
+      BishopTower_Attack_5x5_Sheet_11: -7173758225207560832
+      BishopTower_Attack_5x5_Sheet_12: 7901450799308604529
+      BishopTower_Attack_5x5_Sheet_13: -6108801895415742981
+      BishopTower_Attack_5x5_Sheet_14: -2267617525529337623
+      BishopTower_Attack_5x5_Sheet_15: 2126840201039556433
+      BishopTower_Attack_5x5_Sheet_16: 8770689027242600309
+      BishopTower_Attack_5x5_Sheet_17: -8955211758522092929
+      BishopTower_Attack_5x5_Sheet_18: 1260999056257833751
+      BishopTower_Attack_5x5_Sheet_19: -4096246826331577503
+      BishopTower_Attack_5x5_Sheet_2: -4769153873362377307
+      BishopTower_Attack_5x5_Sheet_20: 5883944109824436415
+      BishopTower_Attack_5x5_Sheet_21: -5111368419549470032
+      BishopTower_Attack_5x5_Sheet_22: 3525026167627716005
+      BishopTower_Attack_5x5_Sheet_23: -926404911878446711
+      BishopTower_Attack_5x5_Sheet_24: -2008023687366570300
+      BishopTower_Attack_5x5_Sheet_25: 4533375058473502697
+      BishopTower_Attack_5x5_Sheet_26: -6334038194023039670
+      BishopTower_Attack_5x5_Sheet_27: -8910374697267542672
+      BishopTower_Attack_5x5_Sheet_28: 5968808917969631153
+      BishopTower_Attack_5x5_Sheet_29: -6000873586332665387
+      BishopTower_Attack_5x5_Sheet_3: -92467770184822283
+      BishopTower_Attack_5x5_Sheet_30: -6780469775778972132
+      BishopTower_Attack_5x5_Sheet_4: 3997754445786156878
+      BishopTower_Attack_5x5_Sheet_5: -2945354211456735355
+      BishopTower_Attack_5x5_Sheet_6: 7334611634424348719
+      BishopTower_Attack_5x5_Sheet_7: -743469352780765251
+      BishopTower_Attack_5x5_Sheet_8: -3165572981380417609
+      BishopTower_Attack_5x5_Sheet_9: 8726001642715935694
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

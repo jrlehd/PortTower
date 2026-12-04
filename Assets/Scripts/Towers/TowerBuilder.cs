@@ -11,6 +11,7 @@ public class TowerBuilder : MonoBehaviour
     public GameUIController gameUI;
     public int towerCost = 10;
     public int refundGold = 5;
+    public Vector3 towerSpawnOffset = new Vector3(0f, 0.8f, 0f);
     public bool isMenuOpen;
     public List<Vector3Int> towerCells = new List<Vector3Int>();
     public List<GameObject> placedTowers = new List<GameObject>();
@@ -43,8 +44,8 @@ public class TowerBuilder : MonoBehaviour
 
             if (towerIdx >= 0 && towerIdx < towerPrefabs.Count && towerPrefabs[towerIdx] != null)
             {
-                Vector3 centerPos = buildable.GetCellCenterWorld(cellPos);
-                GameObject newTower = Instantiate(towerPrefabs[towerIdx], centerPos, Quaternion.identity);
+                Vector3 tileCenter = GetCellWorldCenter(cellPos);
+                GameObject newTower = Instantiate(towerPrefabs[towerIdx], tileCenter + towerSpawnOffset, Quaternion.identity);
                 TowerBase towerBase = newTower.GetComponent<TowerBase>();
                 if (towerBase != null)
                 {
@@ -215,12 +216,13 @@ public class TowerBuilder : MonoBehaviour
         int finalCost = GetFinalTowerCost();
         if (MainManager.instance.UseGold(finalCost) == true)
         {
-            Vector3 centerPos = buildable.GetCellCenterWorld(cellPos);
-            GameObject newTower = Instantiate(towerPrefabs[towerIndex], centerPos, Quaternion.identity);
+            Vector3 tileCenter = GetCellWorldCenter(cellPos);
+            GameObject newTower = Instantiate(towerPrefabs[towerIndex], tileCenter + towerSpawnOffset, Quaternion.identity);
             TowerBase towerBase = newTower.GetComponent<TowerBase>();
             if (towerBase != null)
             {
                 towerBase.towerId = towerIndex;
+                towerBase.SetBuildBarWorldPos(tileCenter + new Vector3(0f, towerBase.buildBarOffsetY, 0f));
             }
 
             towerCells.Add(cellPos);
@@ -292,7 +294,8 @@ public class TowerBuilder : MonoBehaviour
         int finalCost = GetFinalTowerCost();
         if (MainManager.instance.UseGold(finalCost) == true)
         {
-            placedTowers[idx].transform.position = buildable.GetCellCenterWorld(toCell);
+            Vector3 tileCenter = GetCellWorldCenter(toCell);
+            placedTowers[idx].transform.position = tileCenter + towerSpawnOffset;
             towerCells[idx] = toCell;
             hasSelectedCell = false;
             Debug.Log($"타워 재배치 완료! 남은 골드: {MainManager.instance.currentGold}");

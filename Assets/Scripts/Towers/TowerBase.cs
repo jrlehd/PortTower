@@ -11,7 +11,8 @@ public class TowerBase : MonoBehaviour
     public float attackRange = 5f;
     public float attackInterval = 1f;
     public int attackDamage = 5;
-    public float buildDuration = 0.65f;
+    public float buildDuration = 1.0f;
+    public float buildBarOffsetY = -0.55f;
     public bool isOverclocked = false;
     public EnemyController currentTarget;
     float attackTimer;
@@ -23,7 +24,7 @@ public class TowerBase : MonoBehaviour
     GameObject buildBarRoot;
     Transform buildBarFill;
 
-    void Start()
+    void Awake()
     {
         towerRenderer = GetComponent<SpriteRenderer>();
         if (skipConstruction == false && buildDuration > 0f)
@@ -46,6 +47,12 @@ public class TowerBase : MonoBehaviour
         UpdateTimer();
         FindNearestTarget();
         CheckAttack();
+        OnTowerUpdate();
+    }
+
+    //자식 타워별 추가 업데이트 훅
+    protected virtual void OnTowerUpdate()
+    {
     }
 
     //건설 게이지 생략 (이어하기 복원용)
@@ -81,7 +88,7 @@ public class TowerBase : MonoBehaviour
 
         buildBarRoot = new GameObject("BuildProgressBar");
         buildBarRoot.transform.SetParent(transform);
-        buildBarRoot.transform.localPosition = new Vector3(0f, 0.72f, 0f);
+        buildBarRoot.transform.localPosition = new Vector3(0f, buildBarOffsetY, 0f);
 
         GameObject bgObj = new GameObject("Bg");
         bgObj.transform.SetParent(buildBarRoot.transform);
@@ -133,6 +140,15 @@ public class TowerBase : MonoBehaviour
         if (buildBarRoot != null)
         {
             Destroy(buildBarRoot);
+        }
+    }
+
+    //건설 게이지 바를 타일 기준 월드 위치에 고정
+    public void SetBuildBarWorldPos(Vector3 worldPos)
+    {
+        if (buildBarRoot != null)
+        {
+            buildBarRoot.transform.position = worldPos;
         }
     }
 

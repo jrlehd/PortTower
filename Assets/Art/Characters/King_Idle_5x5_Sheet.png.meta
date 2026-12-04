@@ -1,0 +1,780 @@
+fileFormatVersion: 2
+guid: c9c4091fc354e6a43815a0fb45449598
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8362193425519169182
+    second: King_Idle_5x5_Sheet_0
+  - first:
+      213: -4128869575571896050
+    second: King_Idle_5x5_Sheet_1
+  - first:
+      213: -4845986110420621529
+    second: King_Idle_5x5_Sheet_2
+  - first:
+      213: 1614766688003119418
+    second: King_Idle_5x5_Sheet_3
+  - first:
+      213: 3555505376860269843
+    second: King_Idle_5x5_Sheet_4
+  - first:
+      213: -7628760213828827463
+    second: King_Idle_5x5_Sheet_5
+  - first:
+      213: 1230776298478660309
+    second: King_Idle_5x5_Sheet_6
+  - first:
+      213: -7339075188654897105
+    second: King_Idle_5x5_Sheet_7
+  - first:
+      213: -7795716898184049201
+    second: King_Idle_5x5_Sheet_8
+  - first:
+      213: -2407050023029853625
+    second: King_Idle_5x5_Sheet_9
+  - first:
+      213: 8607978155176759268
+    second: King_Idle_5x5_Sheet_10
+  - first:
+      213: -3098661867919989907
+    second: King_Idle_5x5_Sheet_11
+  - first:
+      213: 5965654083039592724
+    second: King_Idle_5x5_Sheet_12
+  - first:
+      213: -3735372223082235391
+    second: King_Idle_5x5_Sheet_13
+  - first:
+      213: -3606293504235597896
+    second: King_Idle_5x5_Sheet_14
+  - first:
+      213: -7045184764321863081
+    second: King_Idle_5x5_Sheet_15
+  - first:
+      213: -3069536452230271696
+    second: King_Idle_5x5_Sheet_16
+  - first:
+      213: -8533199355999676803
+    second: King_Idle_5x5_Sheet_17
+  - first:
+      213: 1402957698797286410
+    second: King_Idle_5x5_Sheet_18
+  - first:
+      213: 8821850962841563403
+    second: King_Idle_5x5_Sheet_19
+  - first:
+      213: 5008059354428304143
+    second: King_Idle_5x5_Sheet_20
+  - first:
+      213: -1166292851884545634
+    second: King_Idle_5x5_Sheet_21
+  - first:
+      213: 3398074233617738637
+    second: King_Idle_5x5_Sheet_22
+  - first:
+      213: -2082045291068778283
+    second: King_Idle_5x5_Sheet_23
+  - first:
+      213: -5706214660196862487
+    second: King_Idle_5x5_Sheet_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: King_Idle_5x5_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 839
+        width: 139
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9e4d2f9d9a7c0470800000000000000
+      internalID: 8362193425519169182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Idle_5x5_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 839
+        width: 139
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e098e182ffe43b6c0800000000000000
+      internalID: -4128869575571896050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Idle_5x5_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 839
+        width: 139
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 727e6e5ce499fbcb0800000000000000
+      internalID: -4845986110420621529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Idle_5x5_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 839
+        width: 145
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a395f815fbdc86610800000000000000
+      internalID: 1614766688003119418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Idle_5x5_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 838
+        width: 139
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31d6fb86d41b75130800000000000000
+      internalID: 3555505376860269843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Idle_5x5_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 635
+        width: 138
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b689122103312690800000000000000
+      internalID: -7628760213828827463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Idle_5x5_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 635
+        width: 139
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5da6ac4c588941110800000000000000
+      internalID: 1230776298478660309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Idle_5x5_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 635
+        width: 138
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f288750000e562a90800000000000000
+      internalID: -7339075188654897105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Idle_5x5_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 635
+        width: 139
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcdca3ad8cc00d390800000000000000
+      internalID: -7795716898184049201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Idle_5x5_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 635
+        width: 139
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 742b5b4d1c0789ed0800000000000000
+      internalID: -2407050023029853625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Idle_5x5_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 431
+        width: 138
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ef02ad668ea57770800000000000000
+      internalID: 8607978155176759268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Idle_5x5_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 431
+        width: 139
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d63a493d2775ff4d0800000000000000
+      internalID: -3098661867919989907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Idle_5x5_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 431
+        width: 139
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4110f68f7c24ac250800000000000000
+      internalID: 5965654083039592724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Idle_5x5_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 431
+        width: 139
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10a725301ca492cc0800000000000000
+      internalID: -3735372223082235391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Idle_5x5_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 431
+        width: 138
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bf0d343a2fd3fdc0800000000000000
+      internalID: -3606293504235597896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Idle_5x5_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 227
+        width: 138
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75ae999a8c97a3e90800000000000000
+      internalID: -7045184764321863081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Idle_5x5_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 227
+        width: 138
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03da3bb1cd0d665d0800000000000000
+      internalID: -3069536452230271696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Idle_5x5_Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 227
+        width: 144
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d761c04856cf39980800000000000000
+      internalID: -8533199355999676803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Idle_5x5_Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 227
+        width: 138
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0436b7089e487310800000000000000
+      internalID: 1402957698797286410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Idle_5x5_Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 853
+        y: 227
+        width: 144
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b01fb95e5b28d6a70800000000000000
+      internalID: 8821850962841563403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Idle_5x5_Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 24
+        width: 138
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0b65c2f273308540800000000000000
+      internalID: 5008059354428304143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Idle_5x5_Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 24
+        width: 139
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e99285b94de70dfe0800000000000000
+      internalID: -1166292851884545634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Idle_5x5_Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 24
+        width: 145
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8b613ff282682f20800000000000000
+      internalID: 3398074233617738637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Idle_5x5_Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 24
+        width: 139
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d81293c6d61b13e0800000000000000
+      internalID: -2082045291068778283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Idle_5x5_Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 853
+        y: 24
+        width: 144
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e5f6d6dff37fc0b0800000000000000
+      internalID: -5706214660196862487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      King_Idle_5x5_Sheet_0: 8362193425519169182
+      King_Idle_5x5_Sheet_1: -4128869575571896050
+      King_Idle_5x5_Sheet_10: 8607978155176759268
+      King_Idle_5x5_Sheet_11: -3098661867919989907
+      King_Idle_5x5_Sheet_12: 5965654083039592724
+      King_Idle_5x5_Sheet_13: -3735372223082235391
+      King_Idle_5x5_Sheet_14: -3606293504235597896
+      King_Idle_5x5_Sheet_15: -7045184764321863081
+      King_Idle_5x5_Sheet_16: -3069536452230271696
+      King_Idle_5x5_Sheet_17: -8533199355999676803
+      King_Idle_5x5_Sheet_18: 1402957698797286410
+      King_Idle_5x5_Sheet_19: 8821850962841563403
+      King_Idle_5x5_Sheet_2: -4845986110420621529
+      King_Idle_5x5_Sheet_20: 5008059354428304143
+      King_Idle_5x5_Sheet_21: -1166292851884545634
+      King_Idle_5x5_Sheet_22: 3398074233617738637
+      King_Idle_5x5_Sheet_23: -2082045291068778283
+      King_Idle_5x5_Sheet_24: -5706214660196862487
+      King_Idle_5x5_Sheet_3: 1614766688003119418
+      King_Idle_5x5_Sheet_4: 3555505376860269843
+      King_Idle_5x5_Sheet_5: -7628760213828827463
+      King_Idle_5x5_Sheet_6: 1230776298478660309
+      King_Idle_5x5_Sheet_7: -7339075188654897105
+      King_Idle_5x5_Sheet_8: -7795716898184049201
+      King_Idle_5x5_Sheet_9: -2407050023029853625
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

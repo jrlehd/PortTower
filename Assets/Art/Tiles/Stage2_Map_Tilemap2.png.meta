@@ -1,31 +1,19 @@
 fileFormatVersion: 2
-guid: dfcbfad7c712fa649873c937e383a48d
+guid: e3e2758bd3784364682a373659353721
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4864886025432510790
-    second: Pawn_Die_Sheet_0
+      213: 8630895232631206699
+    second: Stage2_Map_Tilemap2_0
   - first:
-      213: 7376445714446295196
-    second: Pawn_Die_Sheet_1
+      213: 5370116919756868263
+    second: Stage2_Map_Tilemap2_1
   - first:
-      213: -3760349680831064722
-    second: Pawn_Die_Sheet_2
+      213: 6870435696577346208
+    second: Stage2_Map_Tilemap2_2
   - first:
-      213: -1890720465789276013
-    second: Pawn_Die_Sheet_3
-  - first:
-      213: 8643091793587603906
-    second: Pawn_Die_Sheet_4
-  - first:
-      213: 7550210461916667388
-    second: Pawn_Die_Sheet_5
-  - first:
-      213: 1117270551455646086
-    second: Pawn_Die_Sheet_6
-  - first:
-      213: -866435986183984574
-    second: Pawn_Die_Sheet_7
+      213: 1731750122774480029
+    second: Stage2_Map_Tilemap2_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -134,13 +122,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Pawn_Die_Sheet_0
+      name: Stage2_Map_Tilemap2_0
       rect:
         serializedVersion: 2
-        x: 87
-        y: 430
-        width: 178
-        height: 263
+        x: 88
+        y: 677
+        width: 830
+        height: 552
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -149,20 +137,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 641baaa901c838340800000000000000
-      internalID: 4864886025432510790
+      spriteID: b2378925c7917c770800000000000000
+      internalID: 8630895232631206699
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pawn_Die_Sheet_1
+      name: Stage2_Map_Tilemap2_1
       rect:
         serializedVersion: 2
-        x: 410
-        y: 431
-        width: 226
-        height: 247
+        x: 1057
+        y: 667
+        width: 708
+        height: 579
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -171,20 +159,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c9026829b466e5660800000000000000
-      internalID: 7376445714446295196
+      spriteID: 7aa4c6ce2ec768a40800000000000000
+      internalID: 5370116919756868263
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pawn_Die_Sheet_2
+      name: Stage2_Map_Tilemap2_2
       rect:
         serializedVersion: 2
-        x: 736
-        y: 431
-        width: 254
-        height: 213
+        x: 107
+        y: 35
+        width: 719
+        height: 590
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -193,20 +181,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e659fc273ed80dbc0800000000000000
-      internalID: -3760349680831064722
+      spriteID: 0aaf7aa6dd0b85f50800000000000000
+      internalID: 6870435696577346208
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pawn_Die_Sheet_3
+      name: Stage2_Map_Tilemap2_3
       rect:
         serializedVersion: 2
-        x: 1073
-        y: 433
-        width: 255
-        height: 143
+        x: 1011
+        y: 53
+        width: 867
+        height: 527
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -215,96 +203,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 390b11bf0cfc2c5e0800000000000000
-      internalID: -1890720465789276013
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Pawn_Die_Sheet_4
-      rect:
-        serializedVersion: 2
-        x: 46
-        y: 105
-        width: 256
-        height: 145
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2c902e5713e62f770800000000000000
-      internalID: 8643091793587603906
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Pawn_Die_Sheet_5
-      rect:
-        serializedVersion: 2
-        x: 388
-        y: 105
-        width: 257
-        height: 145
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: cfd1bf1996cb7c860800000000000000
-      internalID: 7550210461916667388
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Pawn_Die_Sheet_6
-      rect:
-        serializedVersion: 2
-        x: 731
-        y: 106
-        width: 257
-        height: 144
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 681c481a5a7518f00800000000000000
-      internalID: 1117270551455646086
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Pawn_Die_Sheet_7
-      rect:
-        serializedVersion: 2
-        x: 1075
-        y: 106
-        width: 254
-        height: 143
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 24a63e6af0dc9f3f0800000000000000
-      internalID: -866435986183984574
+      spriteID: d9446bbbf89680810800000000000000
+      internalID: 1731750122774480029
       vertices: []
       indices: 
       edges: []
@@ -323,14 +223,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Pawn_Die_Sheet_0: 4864886025432510790
-      Pawn_Die_Sheet_1: 7376445714446295196
-      Pawn_Die_Sheet_2: -3760349680831064722
-      Pawn_Die_Sheet_3: -1890720465789276013
-      Pawn_Die_Sheet_4: 8643091793587603906
-      Pawn_Die_Sheet_5: 7550210461916667388
-      Pawn_Die_Sheet_6: 1117270551455646086
-      Pawn_Die_Sheet_7: -866435986183984574
+      Stage2_Map_Tilemap2_0: 8630895232631206699
+      Stage2_Map_Tilemap2_1: 5370116919756868263
+      Stage2_Map_Tilemap2_2: 6870435696577346208
+      Stage2_Map_Tilemap2_3: 1731750122774480029
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,9 +1,8 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
-//인게임 HUD, 미니맵, 일시정지 및 승패/해금 UI 총괄 컨트롤러
+//인게임 UI 총괄 및 일시정지/승패/해금 팝업 컨트롤러
 public class GameUIController : MonoBehaviour
 {
     public WaveManager waveManager;
@@ -13,6 +12,7 @@ public class GameUIController : MonoBehaviour
     Camera mainCamera;
     CameraController cameraController;
     PlayerSkills playerSkills;
+    GameHudUI gameHudUI = new GameHudUI();
     TowerMenuUI towerMenuUI = new TowerMenuUI();
     AugmentAndLabUI augmentAndLabUI = new AugmentAndLabUI();
     VisualElement root;
@@ -24,23 +24,11 @@ public class GameUIController : MonoBehaviour
     VisualElement augmentPanel;
     VisualElement towerLabPanel;
     VisualElement waveWaitBar;
-    VisualElement portalGuideBar;
-    VisualElement minimapDisplay;
     VisualElement topLeftHud;
     VisualElement minimapFrame;
     VisualElement skillBar;
-    Label stageLabel;
-    Label waveLabel;
-    Label enemyLabel;
-    Label goldLabel;
-    Label healthLabel;
     Label gameOverInfoLabel;
     Label gameClearInfoLabel;
-    Label waveWaitLabel;
-    Label portalGuideLabel;
-    Label skillQLabel;
-    Label skillSpaceLabel;
-    Label skillELabel;
     Button startButton;
     Button restartButton;
     Button clearRestartButton;
@@ -74,7 +62,7 @@ public class GameUIController : MonoBehaviour
 
     void Update()
     {
-        UpdateHudInfo();
+        gameHudUI.Update();
         towerMenuUI.Update();
         augmentAndLabUI.CheckStageClear();
         CheckGameClear();
@@ -94,16 +82,50 @@ public class GameUIController : MonoBehaviour
         augmentPanel = root.Q<VisualElement>("AugmentPanel");
         towerLabPanel = root.Q<VisualElement>("TowerLabPanel");
         waveWaitBar = root.Q<VisualElement>("WaveWaitBar");
-        portalGuideBar = root.Q<VisualElement>("PortalGuideBar");
-        minimapDisplay = root.Q<VisualElement>("MinimapDisplay");
         topLeftHud = root.Q<VisualElement>("TopLeftHud");
         minimapFrame = root.Q<VisualElement>("MinimapFrame");
         skillBar = root.Q<VisualElement>("SkillBar");
 
+        SetNonBlockingContainers();
+
+        gameOverInfoLabel = root.Q<Label>("GameOverInfoLabel");
+        gameClearInfoLabel = root.Q<Label>("GameClearInfoLabel");
+        startButton = root.Q<Button>("StartButton");
+        restartButton = root.Q<Button>("RestartButton");
+        clearRestartButton = root.Q<Button>("ClearRestartButton");
+        closeUnlockButton = root.Q<Button>("CloseUnlockButton");
+        menuButton = root.Q<Button>("MenuButton");
+        resumeButton = root.Q<Button>("ResumeButton");
+        pauseRestartButton = root.Q<Button>("PauseRestartButton");
+        pauseToTitleButton = root.Q<Button>("PauseToTitleButton");
+        overToTitleButton = root.Q<Button>("OverToTitleButton");
+        quitButton = root.Q<Button>("QuitButton");
+        openLabFromStartBtn = root.Q<Button>("OpenLabFromStartBtn");
+        openLabFromOverBtn = root.Q<Button>("OpenLabFromOverBtn");
+        nextWaveNowButton = root.Q<Button>("NextWaveNowButton");
+
+        gameHudUI.Init(root, waveManager, mainCamera, cameraController, playerSkills, minimapTexture);
+        towerMenuUI.Init(root, towerBuilder, mainCamera);
+        augmentAndLabUI.Init(root, towerBuilder, towerMenuUI);
+        RegisterButtonCallbacks();
+
+        if (MainManager.instance != null && MainManager.instance.isGameActive == true)
+        {
+            if (startPanel != null)
+            {
+                startPanel.AddToClassList("hidden");
+            }
+        }
+    }
+
+    //빈 레이아웃 컨테이너가 맵 클릭을 막지 않도록 PickingMode.Ignore 설정
+    void SetNonBlockingContainers()
+    {
         VisualElement topArea = root.Q<VisualElement>(className: "top-area");
         VisualElement rootContainer = root.Q<VisualElement>("RootContainer");
         VisualElement topHudRow = root.Q<VisualElement>("TopHudRow");
         VisualElement topRightHud = root.Q<VisualElement>("TopRightHud");
+
         root.pickingMode = PickingMode.Ignore;
         if (rootContainer != null)
         {
@@ -124,54 +146,6 @@ public class GameUIController : MonoBehaviour
         if (skillBar != null)
         {
             skillBar.pickingMode = PickingMode.Ignore;
-        }
-
-        stageLabel = root.Q<Label>("StageLabel");
-        waveLabel = root.Q<Label>("WaveLabel");
-        enemyLabel = root.Q<Label>("EnemyLabel");
-        goldLabel = root.Q<Label>("GoldLabel");
-        healthLabel = root.Q<Label>("HealthLabel");
-        gameOverInfoLabel = root.Q<Label>("GameOverInfoLabel");
-        gameClearInfoLabel = root.Q<Label>("GameClearInfoLabel");
-        waveWaitLabel = root.Q<Label>("WaveWaitLabel");
-        portalGuideLabel = root.Q<Label>("PortalGuideLabel");
-        skillQLabel = root.Q<Label>("SkillQLabel");
-        skillSpaceLabel = root.Q<Label>("SkillSpaceLabel");
-        skillELabel = root.Q<Label>("SkillELabel");
-        if (portalGuideBar != null)
-        {
-            portalGuideBar.pickingMode = PickingMode.Ignore;
-        }
-        if (portalGuideLabel != null)
-        {
-            portalGuideLabel.pickingMode = PickingMode.Ignore;
-        }
-
-        startButton = root.Q<Button>("StartButton");
-        restartButton = root.Q<Button>("RestartButton");
-        clearRestartButton = root.Q<Button>("ClearRestartButton");
-        closeUnlockButton = root.Q<Button>("CloseUnlockButton");
-        menuButton = root.Q<Button>("MenuButton");
-        resumeButton = root.Q<Button>("ResumeButton");
-        pauseRestartButton = root.Q<Button>("PauseRestartButton");
-        pauseToTitleButton = root.Q<Button>("PauseToTitleButton");
-        overToTitleButton = root.Q<Button>("OverToTitleButton");
-        quitButton = root.Q<Button>("QuitButton");
-        openLabFromStartBtn = root.Q<Button>("OpenLabFromStartBtn");
-        openLabFromOverBtn = root.Q<Button>("OpenLabFromOverBtn");
-        nextWaveNowButton = root.Q<Button>("NextWaveNowButton");
-
-        towerMenuUI.Init(root, towerBuilder, mainCamera);
-        augmentAndLabUI.Init(root, towerBuilder, towerMenuUI);
-        RegisterButtonCallbacks();
-        SetupMinimap();
-
-        if (MainManager.instance != null && MainManager.instance.isGameActive == true)
-        {
-            if (startPanel != null)
-            {
-                startPanel.AddToClassList("hidden");
-            }
         }
     }
 
@@ -296,7 +270,6 @@ public class GameUIController : MonoBehaviour
         {
             return false;
         }
-
         if (element.resolvedStyle.display == DisplayStyle.None)
         {
             return false;
@@ -375,212 +348,6 @@ public class GameUIController : MonoBehaviour
         if (towerBuilder != null)
         {
             towerBuilder.isMenuOpen = false;
-        }
-    }
-
-    //HUD 텍스트 갱신
-    void UpdateHudInfo()
-    {
-        if (MainManager.instance == null || root == null)
-        {
-            return;
-        }
-
-        if (stageLabel != null)
-        {
-            stageLabel.text = $"스테이지 {MainManager.instance.currentStage} / {MainManager.instance.maxStages}";
-        }
-        if (waveLabel != null && waveManager != null)
-        {
-            waveLabel.text = $"웨이브 {MainManager.instance.currentWave} / {waveManager.maxWavesPerStage}";
-        }
-        if (enemyLabel != null)
-        {
-            enemyLabel.text = $"남은 적: {Mathf.Max(0, MainManager.instance.remainingEnemies)}";
-        }
-        if (goldLabel != null)
-        {
-            goldLabel.text = $"골드: {MainManager.instance.currentGold}";
-        }
-        if (healthLabel != null)
-        {
-            healthLabel.text = $"체력: {MainManager.instance.baseHealth}";
-        }
-
-        UpdateWaveWaitUI();
-        UpdatePortalGuideUI();
-        UpdateSkillCooldownUI();
-    }
-
-    //스킬 쿨타임 UI 갱신
-    void UpdateSkillCooldownUI()
-    {
-        if (playerSkills == null)
-        {
-            playerSkills = FindFirstObjectByType<PlayerSkills>();
-        }
-        if (playerSkills == null)
-        {
-            return;
-        }
-
-        if (skillQLabel != null)
-        {
-            float qRem = playerSkills.GetRemainingCooldown(0);
-            if (qRem > 0.05f)
-            {
-                skillQLabel.text = $"[Q]\n{Mathf.CeilToInt(qRem)}s";
-            }
-            else
-            {
-                skillQLabel.text = "[Q]\n칙령";
-            }
-        }
-
-        if (skillSpaceLabel != null)
-        {
-            float wRem = playerSkills.GetRemainingCooldown(1);
-            if (wRem > 0.05f)
-            {
-                skillSpaceLabel.text = $"[Space]\n{Mathf.CeilToInt(wRem)}s";
-            }
-            else
-            {
-                skillSpaceLabel.text = "[Space]\n넉백";
-            }
-        }
-
-        if (skillELabel != null)
-        {
-            float eRem = playerSkills.GetRemainingCooldown(2);
-            if (eRem > 0.05f)
-            {
-                skillELabel.text = $"[E]\n{Mathf.CeilToInt(eRem)}s";
-            }
-            else
-            {
-                skillELabel.text = "[E]\n스턴";
-            }
-        }
-    }
-
-    //미니맵 카메라 및 RenderTexture 자동 연결
-    void SetupMinimap()
-    {
-        if (minimapDisplay == null)
-        {
-            return;
-        }
-
-        if (minimapTexture == null)
-        {
-            minimapTexture = new RenderTexture(256, 160, 16);
-            minimapTexture.name = "RuntimeMinimapRT";
-            minimapTexture.Create();
-        }
-
-        GameObject existingCamObj = GameObject.Find("MinimapCamera");
-        Camera minimapCam = null;
-        if (existingCamObj != null)
-        {
-            minimapCam = existingCamObj.GetComponent<Camera>();
-        }
-        else
-        {
-            GameObject camObj = new GameObject("MinimapCamera");
-            minimapCam = camObj.AddComponent<Camera>();
-            minimapCam.orthographic = true;
-            minimapCam.clearFlags = CameraClearFlags.SolidColor;
-            minimapCam.backgroundColor = new Color(0.08f, 0.1f, 0.15f, 1f);
-            minimapCam.depth = -5f;
-
-            SpriteRenderer[] renderers = FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None);
-            Bounds mapBounds = new Bounds(Vector3.zero, new Vector3(24f, 14f, 1f));
-            for (int i = 0; i < renderers.Length; i++)
-            {
-                if (renderers[i].gameObject.name.Contains("Map_Base") == true)
-                {
-                    mapBounds = renderers[i].bounds;
-                    break;
-                }
-            }
-
-            camObj.transform.position = new Vector3(mapBounds.center.x, mapBounds.center.y, -10f);
-            minimapCam.orthographicSize = mapBounds.extents.y;
-        }
-
-        if (minimapCam != null)
-        {
-            minimapCam.targetTexture = minimapTexture;
-            minimapDisplay.style.backgroundImage = new StyleBackground(Background.FromRenderTexture(minimapTexture));
-        }
-    }
-
-    //포탈 방향 안내 UI 갱신
-    void UpdatePortalGuideUI()
-    {
-        if (portalGuideBar == null || waveManager == null)
-        {
-            return;
-        }
-
-        if (waveManager.portalObject == null || waveManager.portalObject.activeInHierarchy == false)
-        {
-            portalGuideBar.AddToClassList("hidden");
-            return;
-        }
-
-        if (mainCamera == null)
-        {
-            mainCamera = Camera.main;
-        }
-        if (cameraController == null && mainCamera != null)
-        {
-            cameraController = mainCamera.GetComponent<CameraController>();
-        }
-
-        if (mainCamera != null)
-        {
-            Vector3 vp = mainCamera.WorldToViewportPoint(waveManager.portalObject.transform.position);
-            if (vp.z > 0f && vp.x >= 0f && vp.x <= 1f && vp.y >= 0f && vp.y <= 1f)
-            {
-                portalGuideBar.AddToClassList("hidden");
-                return;
-            }
-        }
-
-        if (cameraController != null && cameraController.useBounds == true)
-        {
-            if (cameraController.transform.position.x >= cameraController.maxX - 0.05f)
-            {
-                portalGuideBar.AddToClassList("hidden");
-                return;
-            }
-        }
-
-        portalGuideBar.RemoveFromClassList("hidden");
-    }
-
-    //웨이브 대기 안내 UI 갱신
-    void UpdateWaveWaitUI()
-    {
-        if (waveWaitBar == null || waveManager == null)
-        {
-            return;
-        }
-
-        if (waveManager.IsWaitingNextWave() == true)
-        {
-            waveWaitBar.RemoveFromClassList("hidden");
-            if (waveWaitLabel != null)
-            {
-                int sec = Mathf.CeilToInt(waveManager.GetRemainingWaveDelay());
-                waveWaitLabel.text = $"다음 웨이브까지 {sec}초";
-            }
-        }
-        else
-        {
-            waveWaitBar.AddToClassList("hidden");
         }
     }
 

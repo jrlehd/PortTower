@@ -16,6 +16,7 @@ public class MainManager : MonoBehaviour
     public int maxStages = 2;
     public int currentWave;
     public int currentGold;
+    public int startingGold = 20;
     public int remainingEnemies;
     public int baseHealth = 10;
     public int playerDamageBonus;
@@ -80,7 +81,7 @@ public class MainManager : MonoBehaviour
         pendingNextSceneName = "";
         currentStage = 1;
         currentWave = 1;
-        currentGold = 0;
+        currentGold = startingGold;
         remainingEnemies = 0;
         baseHealth = 10;
         playerDamageBonus = 0;

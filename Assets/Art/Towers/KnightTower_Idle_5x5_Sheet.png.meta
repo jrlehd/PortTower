@@ -1,0 +1,780 @@
+fileFormatVersion: 2
+guid: adb5f88e794bf9c4c8cf45aac6300be6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 306050016968424048
+    second: KnightTower_Idle_5x5_Sheet_0
+  - first:
+      213: 714193838760095511
+    second: KnightTower_Idle_5x5_Sheet_1
+  - first:
+      213: 7558665230519653438
+    second: KnightTower_Idle_5x5_Sheet_2
+  - first:
+      213: -819536157261905438
+    second: KnightTower_Idle_5x5_Sheet_3
+  - first:
+      213: 2823408593227638881
+    second: KnightTower_Idle_5x5_Sheet_4
+  - first:
+      213: 2712479470026577215
+    second: KnightTower_Idle_5x5_Sheet_5
+  - first:
+      213: 2364263863211664353
+    second: KnightTower_Idle_5x5_Sheet_6
+  - first:
+      213: 8431912754753355822
+    second: KnightTower_Idle_5x5_Sheet_7
+  - first:
+      213: -2143349646899529604
+    second: KnightTower_Idle_5x5_Sheet_8
+  - first:
+      213: 1591509407207246534
+    second: KnightTower_Idle_5x5_Sheet_9
+  - first:
+      213: 587697508248289668
+    second: KnightTower_Idle_5x5_Sheet_10
+  - first:
+      213: -8758786680485690236
+    second: KnightTower_Idle_5x5_Sheet_11
+  - first:
+      213: -738917541939918911
+    second: KnightTower_Idle_5x5_Sheet_12
+  - first:
+      213: -3273564316511547425
+    second: KnightTower_Idle_5x5_Sheet_13
+  - first:
+      213: 2666355990988131686
+    second: KnightTower_Idle_5x5_Sheet_14
+  - first:
+      213: 2660987387972632437
+    second: KnightTower_Idle_5x5_Sheet_15
+  - first:
+      213: -4624272029484257878
+    second: KnightTower_Idle_5x5_Sheet_16
+  - first:
+      213: 753088490844071101
+    second: KnightTower_Idle_5x5_Sheet_17
+  - first:
+      213: 1525913569948845695
+    second: KnightTower_Idle_5x5_Sheet_18
+  - first:
+      213: -4615944686281973020
+    second: KnightTower_Idle_5x5_Sheet_19
+  - first:
+      213: -9171916111733158813
+    second: KnightTower_Idle_5x5_Sheet_20
+  - first:
+      213: 1839404643246906349
+    second: KnightTower_Idle_5x5_Sheet_21
+  - first:
+      213: 6723281284507597589
+    second: KnightTower_Idle_5x5_Sheet_22
+  - first:
+      213: -6731225557915577937
+    second: KnightTower_Idle_5x5_Sheet_23
+  - first:
+      213: -3251051247061197785
+    second: KnightTower_Idle_5x5_Sheet_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 827
+        width: 123
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07ab7e07ede4f3400800000000000000
+      internalID: 306050016968424048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 827
+        width: 123
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71f611c238359e900800000000000000
+      internalID: 714193838760095511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 827
+        width: 123
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e345839caf5c5e860800000000000000
+      internalID: 7558665230519653438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 827
+        width: 123
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e1c0d1053c60a4f0800000000000000
+      internalID: -819536157261905438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 827
+        width: 123
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1686e1f0823ce2720800000000000000
+      internalID: 2823408593227638881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 624
+        width: 123
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f355977e4b9a4a520800000000000000
+      internalID: 2712479470026577215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 624
+        width: 123
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e3260a057d8fc020800000000000000
+      internalID: 2364263863211664353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 624
+        width: 123
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e20c82ce9fb240570800000000000000
+      internalID: 8431912754753355822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 624
+        width: 123
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7838132ada4142e0800000000000000
+      internalID: -2143349646899529604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 624
+        width: 123
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cac749af5d261610800000000000000
+      internalID: 1591509407207246534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 420
+        width: 123
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 481858e15cbe72800800000000000000
+      internalID: 587697508248289668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 420
+        width: 123
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4844a3e8be9827680800000000000000
+      internalID: -8758786680485690236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 420
+        width: 123
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c7cd5a1966deb5f0800000000000000
+      internalID: -738917541939918911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 420
+        width: 124
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdf4fe42996f192d0800000000000000
+      internalID: -3273564316511547425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 420
+        width: 123
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66d059795acc00520800000000000000
+      internalID: 2666355990988131686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 216
+        width: 123
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57f37eb4ee9bde420800000000000000
+      internalID: 2660987387972632437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 216
+        width: 123
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aade0d1f61943dfb0800000000000000
+      internalID: -4624272029484257878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 216
+        width: 123
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db4223d0ef1837a00800000000000000
+      internalID: 753088490844071101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 216
+        width: 123
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f76cfb6ae422d2510800000000000000
+      internalID: 1525913569948845695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 216
+        width: 123
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e2af4f93ced0ffb0800000000000000
+      internalID: -4615944686281973020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 13
+        width: 123
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36c867a24eec6b080800000000000000
+      internalID: -9171916111733158813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 13
+        width: 123
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deb9fe607c0e68910800000000000000
+      internalID: 1839404643246906349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 13
+        width: 123
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51b7b10f4b4ed4d50800000000000000
+      internalID: 6723281284507597589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 13
+        width: 123
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa15965c402e592a0800000000000000
+      internalID: -6731225557915577937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 13
+        width: 123
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72c93589d12f1e2d0800000000000000
+      internalID: -3251051247061197785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      KnightTower_Idle_5x5_Sheet_0: 306050016968424048
+      KnightTower_Idle_5x5_Sheet_1: 714193838760095511
+      KnightTower_Idle_5x5_Sheet_10: 587697508248289668
+      KnightTower_Idle_5x5_Sheet_11: -8758786680485690236
+      KnightTower_Idle_5x5_Sheet_12: -738917541939918911
+      KnightTower_Idle_5x5_Sheet_13: -3273564316511547425
+      KnightTower_Idle_5x5_Sheet_14: 2666355990988131686
+      KnightTower_Idle_5x5_Sheet_15: 2660987387972632437
+      KnightTower_Idle_5x5_Sheet_16: -4624272029484257878
+      KnightTower_Idle_5x5_Sheet_17: 753088490844071101
+      KnightTower_Idle_5x5_Sheet_18: 1525913569948845695
+      KnightTower_Idle_5x5_Sheet_19: -4615944686281973020
+      KnightTower_Idle_5x5_Sheet_2: 7558665230519653438
+      KnightTower_Idle_5x5_Sheet_20: -9171916111733158813
+      KnightTower_Idle_5x5_Sheet_21: 1839404643246906349
+      KnightTower_Idle_5x5_Sheet_22: 6723281284507597589
+      KnightTower_Idle_5x5_Sheet_23: -6731225557915577937
+      KnightTower_Idle_5x5_Sheet_24: -3251051247061197785
+      KnightTower_Idle_5x5_Sheet_3: -819536157261905438
+      KnightTower_Idle_5x5_Sheet_4: 2823408593227638881
+      KnightTower_Idle_5x5_Sheet_5: 2712479470026577215
+      KnightTower_Idle_5x5_Sheet_6: 2364263863211664353
+      KnightTower_Idle_5x5_Sheet_7: 8431912754753355822
+      KnightTower_Idle_5x5_Sheet_8: -2143349646899529604
+      KnightTower_Idle_5x5_Sheet_9: 1591509407207246534
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -172,7 +172,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   path: {fileID: 0}
   goldPrefab: {fileID: 869468375653966494, guid: 4a24e473f9ba6e94b94d441edc948331, type: 3}
-  moveSpeed: 1.2
+  moveSpeed: 0.85
   maxHealth: 160
   currentHealth: 0
   rewardGold: 10

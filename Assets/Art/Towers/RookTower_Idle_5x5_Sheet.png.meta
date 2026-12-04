@@ -1,0 +1,780 @@
+fileFormatVersion: 2
+guid: cac606b609f0bcd4385d57f589d4b698
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3265664868063172253
+    second: RookTower_Idle_5x5_Sheet_0
+  - first:
+      213: 7139732517264232489
+    second: RookTower_Idle_5x5_Sheet_1
+  - first:
+      213: 6126616579035855027
+    second: RookTower_Idle_5x5_Sheet_2
+  - first:
+      213: -5336136337174139421
+    second: RookTower_Idle_5x5_Sheet_3
+  - first:
+      213: 6240647829435626373
+    second: RookTower_Idle_5x5_Sheet_4
+  - first:
+      213: -6807125290929927550
+    second: RookTower_Idle_5x5_Sheet_5
+  - first:
+      213: -3041349204683080878
+    second: RookTower_Idle_5x5_Sheet_6
+  - first:
+      213: -171702047279610444
+    second: RookTower_Idle_5x5_Sheet_7
+  - first:
+      213: 5141472582157825337
+    second: RookTower_Idle_5x5_Sheet_8
+  - first:
+      213: -5115669569049279702
+    second: RookTower_Idle_5x5_Sheet_9
+  - first:
+      213: 6047586200718880051
+    second: RookTower_Idle_5x5_Sheet_10
+  - first:
+      213: -3810511118105844865
+    second: RookTower_Idle_5x5_Sheet_11
+  - first:
+      213: -8950492350207386656
+    second: RookTower_Idle_5x5_Sheet_12
+  - first:
+      213: 3416929234714061042
+    second: RookTower_Idle_5x5_Sheet_13
+  - first:
+      213: 1511773429084383200
+    second: RookTower_Idle_5x5_Sheet_14
+  - first:
+      213: 1109562574792681907
+    second: RookTower_Idle_5x5_Sheet_15
+  - first:
+      213: -2764049585144787751
+    second: RookTower_Idle_5x5_Sheet_16
+  - first:
+      213: -6097441037373453164
+    second: RookTower_Idle_5x5_Sheet_17
+  - first:
+      213: -2462955207449639588
+    second: RookTower_Idle_5x5_Sheet_18
+  - first:
+      213: -1461183763279456209
+    second: RookTower_Idle_5x5_Sheet_19
+  - first:
+      213: -31258062776677880
+    second: RookTower_Idle_5x5_Sheet_20
+  - first:
+      213: -4001634634357575956
+    second: RookTower_Idle_5x5_Sheet_21
+  - first:
+      213: 2489074712974052355
+    second: RookTower_Idle_5x5_Sheet_22
+  - first:
+      213: -7344336518002609127
+    second: RookTower_Idle_5x5_Sheet_23
+  - first:
+      213: -3851953099603448887
+    second: RookTower_Idle_5x5_Sheet_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 80
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RookTower_Idle_5x5_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 827
+        width: 145
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d96d06035e8f15d20800000000000000
+      internalID: 3265664868063172253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RookTower_Idle_5x5_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 827
+        width: 144
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92017d285ec651360800000000000000
+      internalID: 7139732517264232489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RookTower_Idle_5x5_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 827
+        width: 144
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b87374815d160550800000000000000
+      internalID: 6126616579035855027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RookTower_Idle_5x5_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 827
+        width: 144
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ed6eadf54c32f5b0800000000000000
+      internalID: -5336136337174139421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RookTower_Idle_5x5_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 827
+        width: 145
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 583b2d1f22c3b9650800000000000000
+      internalID: 6240647829435626373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RookTower_Idle_5x5_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 624
+        width: 145
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28a4b841d9b3881a0800000000000000
+      internalID: -6807125290929927550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RookTower_Idle_5x5_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 624
+        width: 144
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25bb2f81305fac5d0800000000000000
+      internalID: -3041349204683080878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RookTower_Idle_5x5_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 624
+        width: 144
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b501b0d5edfd9df0800000000000000
+      internalID: -171702047279610444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RookTower_Idle_5x5_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 624
+        width: 144
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9357de1a21e2a5740800000000000000
+      internalID: 5141472582157825337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RookTower_Idle_5x5_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 624
+        width: 145
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a23ca8481ad7109b0800000000000000
+      internalID: -5115669569049279702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RookTower_Idle_5x5_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 420
+        width: 145
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33d276aab975de350800000000000000
+      internalID: 6047586200718880051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RookTower_Idle_5x5_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 420
+        width: 144
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f73ef98b3585e1bc0800000000000000
+      internalID: -3810511118105844865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RookTower_Idle_5x5_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 420
+        width: 145
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eb990511a679c380800000000000000
+      internalID: -8950492350207386656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RookTower_Idle_5x5_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 420
+        width: 145
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f867c9090f5b6f20800000000000000
+      internalID: 3416929234714061042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RookTower_Idle_5x5_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 420
+        width: 145
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e7e27d8ce5eaf410800000000000000
+      internalID: 1511773429084383200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RookTower_Idle_5x5_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 216
+        width: 145
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b9e5967845f56f00800000000000000
+      internalID: 1109562574792681907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RookTower_Idle_5x5_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 216
+        width: 145
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dc01effb8f14a9d0800000000000000
+      internalID: -2764049585144787751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RookTower_Idle_5x5_Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 216
+        width: 145
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49c4770aea9816ba0800000000000000
+      internalID: -6097441037373453164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RookTower_Idle_5x5_Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 216
+        width: 144
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c550442c943d1ddd0800000000000000
+      internalID: -2462955207449639588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RookTower_Idle_5x5_Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 216
+        width: 145
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f28d826eb15d8bbe0800000000000000
+      internalID: -1461183763279456209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RookTower_Idle_5x5_Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 13
+        width: 145
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80a44df15f2f09ff0800000000000000
+      internalID: -31258062776677880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RookTower_Idle_5x5_Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 13
+        width: 145
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cee673a60865778c0800000000000000
+      internalID: -4001634634357575956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RookTower_Idle_5x5_Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 13
+        width: 145
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30cc9368348fa8220800000000000000
+      internalID: 2489074712974052355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RookTower_Idle_5x5_Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 13
+        width: 144
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 914768d49dca31a90800000000000000
+      internalID: -7344336518002609127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RookTower_Idle_5x5_Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 13
+        width: 146
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cbebae701d1b8ac0800000000000000
+      internalID: -3851953099603448887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RookTower_Idle_5x5_Sheet_0: 3265664868063172253
+      RookTower_Idle_5x5_Sheet_1: 7139732517264232489
+      RookTower_Idle_5x5_Sheet_10: 6047586200718880051
+      RookTower_Idle_5x5_Sheet_11: -3810511118105844865
+      RookTower_Idle_5x5_Sheet_12: -8950492350207386656
+      RookTower_Idle_5x5_Sheet_13: 3416929234714061042
+      RookTower_Idle_5x5_Sheet_14: 1511773429084383200
+      RookTower_Idle_5x5_Sheet_15: 1109562574792681907
+      RookTower_Idle_5x5_Sheet_16: -2764049585144787751
+      RookTower_Idle_5x5_Sheet_17: -6097441037373453164
+      RookTower_Idle_5x5_Sheet_18: -2462955207449639588
+      RookTower_Idle_5x5_Sheet_19: -1461183763279456209
+      RookTower_Idle_5x5_Sheet_2: 6126616579035855027
+      RookTower_Idle_5x5_Sheet_20: -31258062776677880
+      RookTower_Idle_5x5_Sheet_21: -4001634634357575956
+      RookTower_Idle_5x5_Sheet_22: 2489074712974052355
+      RookTower_Idle_5x5_Sheet_23: -7344336518002609127
+      RookTower_Idle_5x5_Sheet_24: -3851953099603448887
+      RookTower_Idle_5x5_Sheet_3: -5336136337174139421
+      RookTower_Idle_5x5_Sheet_4: 6240647829435626373
+      RookTower_Idle_5x5_Sheet_5: -6807125290929927550
+      RookTower_Idle_5x5_Sheet_6: -3041349204683080878
+      RookTower_Idle_5x5_Sheet_7: -171702047279610444
+      RookTower_Idle_5x5_Sheet_8: 5141472582157825337
+      RookTower_Idle_5x5_Sheet_9: -5115669569049279702
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,784 @@
+fileFormatVersion: 2
+guid: 8b842d19a948c4743b841472c88eef2d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1270896262837843078
+    second: King_Attack_5x5_Sheet_0
+  - first:
+      213: -5155347718952573774
+    second: King_Attack_5x5_Sheet_1
+  - first:
+      213: -9133633492623498673
+    second: King_Attack_5x5_Sheet_2
+  - first:
+      213: 1138270729365843185
+    second: King_Attack_5x5_Sheet_3
+  - first:
+      213: 8005044902397228739
+    second: King_Attack_5x5_Sheet_4
+  - first:
+      213: 4725079832177323011
+    second: King_Attack_5x5_Sheet_5
+  - first:
+      213: -4591910669498971572
+    second: King_Attack_5x5_Sheet_6
+  - first:
+      213: 4965436657086548650
+    second: King_Attack_5x5_Sheet_7
+  - first:
+      213: -208855112861918050
+    second: King_Attack_5x5_Sheet_8
+  - first:
+      213: -1377279415364767582
+    second: King_Attack_5x5_Sheet_9
+  - first:
+      213: 6949497792200938195
+    second: King_Attack_5x5_Sheet_10
+  - first:
+      213: -8383800315104870351
+    second: King_Attack_5x5_Sheet_11
+  - first:
+      213: 978349501950868156
+    second: King_Attack_5x5_Sheet_12
+  - first:
+      213: -868377631060189148
+    second: King_Attack_5x5_Sheet_13
+  - first:
+      213: -5141724984264984071
+    second: King_Attack_5x5_Sheet_14
+  - first:
+      213: -7616165952735838703
+    second: King_Attack_5x5_Sheet_15
+  - first:
+      213: 1417179976778272976
+    second: King_Attack_5x5_Sheet_16
+  - first:
+      213: -7512739773508948938
+    second: King_Attack_5x5_Sheet_17
+  - first:
+      213: -7824276689774680673
+    second: King_Attack_5x5_Sheet_18
+  - first:
+      213: -6838458800595411716
+    second: King_Attack_5x5_Sheet_19
+  - first:
+      213: -1589277069897245237
+    second: King_Attack_5x5_Sheet_20
+  - first:
+      213: -556722618756149187
+    second: King_Attack_5x5_Sheet_21
+  - first:
+      213: -4576018623898536236
+    second: King_Attack_5x5_Sheet_22
+  - first:
+      213: -2543341365215728603
+    second: King_Attack_5x5_Sheet_23
+  - first:
+      213: -3134931211933769187
+    second: King_Attack_5x5_Sheet_24
+  - first:
+      213: 4860040429618390323
+    second: King_Attack_5x5_Sheet_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: King_Attack_5x5_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 839
+        width: 139
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7bcd2b159edc5ee0800000000000000
+      internalID: -1270896262837843078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Attack_5x5_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 838
+        width: 137
+        height: 157
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b4263650968478b0800000000000000
+      internalID: -5155347718952573774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Attack_5x5_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 838
+        width: 141
+        height: 157
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f42e0930bb0de3180800000000000000
+      internalID: -9133633492623498673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Attack_5x5_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 634
+        y: 838
+        width: 145
+        height: 157
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fc63129233fbcf00800000000000000
+      internalID: 1138270729365843185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Attack_5x5_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 838
+        width: 141
+        height: 159
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c6307a1de1a71f60800000000000000
+      internalID: 8005044902397228739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Attack_5x5_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 633
+        width: 132
+        height: 158
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30caa44a21bd29140800000000000000
+      internalID: 4725079832177323011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Attack_5x5_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 634
+        width: 135
+        height: 157
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4a003833914640c0800000000000000
+      internalID: -4591910669498971572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Attack_5x5_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 634
+        width: 187
+        height: 180
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaac854e456c8e440800000000000000
+      internalID: 4965436657086548650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Attack_5x5_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 634
+        width: 180
+        height: 180
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9c5754a16ff91df0800000000000000
+      internalID: -208855112861918050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Attack_5x5_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 835
+        y: 634
+        width: 182
+        height: 178
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a0b9ba3babe2ece0800000000000000
+      internalID: -1377279415364767582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Attack_5x5_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 433
+        width: 198
+        height: 178
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d29f770c63917060800000000000000
+      internalID: 6949497792200938195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Attack_5x5_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 431
+        width: 199
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cba36f140bbc39d00800000000000000
+      internalID: 978349501950868156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Attack_5x5_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 431
+        width: 200
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42023c93527e2f3f0800000000000000
+      internalID: -868377631060189148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Attack_5x5_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 431
+        width: 198
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f9722c6e5ce4a8b0800000000000000
+      internalID: -5141724984264984071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Attack_5x5_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 431
+        width: 184
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11e71cc0b61fd4690800000000000000
+      internalID: -7616165952735838703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Attack_5x5_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 227
+        width: 153
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d05aaa2ea5daa310800000000000000
+      internalID: 1417179976778272976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Attack_5x5_Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 227
+        width: 132
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63cec0eeaf26db790800000000000000
+      internalID: -7512739773508948938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Attack_5x5_Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 227
+        width: 134
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f956c913ec59a6390800000000000000
+      internalID: -7824276689774680673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Attack_5x5_Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 227
+        width: 132
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfcdd5bd3f9e811a0800000000000000
+      internalID: -6838458800595411716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Attack_5x5_Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 227
+        width: 124
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcdd91fdce0c1f9e0800000000000000
+      internalID: -1589277069897245237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Attack_5x5_Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 24
+        width: 138
+        height: 155
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d305d965abf1648f0800000000000000
+      internalID: -556722618756149187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Attack_5x5_Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 24
+        width: 139
+        height: 155
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d6b4fc6e47be70c0800000000000000
+      internalID: -4576018623898536236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Attack_5x5_Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 24
+        width: 145
+        height: 155
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52c62c7e08c34bcd0800000000000000
+      internalID: -2543341365215728603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Attack_5x5_Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 24
+        width: 139
+        height: 155
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d12276d1cac7e74d0800000000000000
+      internalID: -3134931211933769187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Attack_5x5_Sheet_25
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 24
+        width: 145
+        height: 155
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 335e0796505527340800000000000000
+      internalID: 4860040429618390323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5a35947c4e2df1f48bd866a12bbc2d55
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      King_Attack_5x5_Sheet_0: -1270896262837843078
+      King_Attack_5x5_Sheet_1: -5155347718952573774
+      King_Attack_5x5_Sheet_10: 6949497792200938195
+      King_Attack_5x5_Sheet_11: -8383800315104870351
+      King_Attack_5x5_Sheet_12: 978349501950868156
+      King_Attack_5x5_Sheet_13: -868377631060189148
+      King_Attack_5x5_Sheet_14: -5141724984264984071
+      King_Attack_5x5_Sheet_15: -7616165952735838703
+      King_Attack_5x5_Sheet_16: 1417179976778272976
+      King_Attack_5x5_Sheet_17: -7512739773508948938
+      King_Attack_5x5_Sheet_18: -7824276689774680673
+      King_Attack_5x5_Sheet_19: -6838458800595411716
+      King_Attack_5x5_Sheet_2: -9133633492623498673
+      King_Attack_5x5_Sheet_20: -1589277069897245237
+      King_Attack_5x5_Sheet_21: -556722618756149187
+      King_Attack_5x5_Sheet_22: -4576018623898536236
+      King_Attack_5x5_Sheet_23: -2543341365215728603
+      King_Attack_5x5_Sheet_24: -3134931211933769187
+      King_Attack_5x5_Sheet_25: 4860040429618390323
+      King_Attack_5x5_Sheet_3: 1138270729365843185
+      King_Attack_5x5_Sheet_4: 8005044902397228739
+      King_Attack_5x5_Sheet_5: 4725079832177323011
+      King_Attack_5x5_Sheet_6: -4591910669498971572
+      King_Attack_5x5_Sheet_7: 4965436657086548650
+      King_Attack_5x5_Sheet_8: -208855112861918050
+      King_Attack_5x5_Sheet_9: -1377279415364767582
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

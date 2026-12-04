@@ -90,21 +90,10 @@ public class PlayerSkills : MonoBehaviour
         }
     }
 
-    //진형 압축 넉백 (W)
+    //진형 압축 넉백 (Space)
     void UseKnockback()
     {
         wTimer = 0f;
-        Vector2 pushDir = Vector2.right;
-
-        if (Mouse.current != null && Camera.main != null)
-        {
-            Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-            Vector2 dir = (Vector2)mouseWorldPos - (Vector2)transform.position;
-            if (dir.magnitude > 0.01f)
-            {
-                pushDir = dir.normalized;
-            }
-        }
 
         List<Collider2D> hits = new List<Collider2D>();
         Physics2D.OverlapCircle(transform.position, skillRange, new ContactFilter2D().NoFilter(), hits);
@@ -115,12 +104,14 @@ public class PlayerSkills : MonoBehaviour
             EnemyController enemy = hits[i].GetComponent<EnemyController>();
             if (enemy != null)
             {
-                enemy.transform.position += (Vector3)(pushDir * knockbackDistance);
+                Vector2 backDir = enemy.GetKnockbackDirection();
+                enemy.transform.position += (Vector3)(backDir * knockbackDistance);
+                enemy.PlayKnockbackAnim();
                 pushedCount++;
             }
         }
 
-        Debug.Log($"진형 압축 넉백 발동! 적 {pushedCount}마리를 밀쳐냈습니다.");
+        Debug.Log($"진형 압축 넉백 발동! 적 {pushedCount}마리를 왔던 방향으로 밀쳐냈습니다.");
     }
 
     //스턴 다트 (E)

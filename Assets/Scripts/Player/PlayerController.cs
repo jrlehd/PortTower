@@ -10,10 +10,12 @@ public class PlayerController : MonoBehaviour
     public SpriteRenderer mapRenderer;
     public TowerBuilder towerBuilder;
     public float playerMargin = 0.5f;
-    public float moveSpeed = 5f;
-    public float attackRange = 2f;
+    public float moveSpeed = 3.2f;
+    public float attackRange = 1.4f;
+    public float attackAngle = 110f;
     public int attackDamage = 5;
-    public float attackCooldown = 0.7f;
+    public float attackCooldown = 0.9f;
+    public float attackHitDelay = 0.2f;
     public float minX = -15f;
     public float maxX = 15f;
     public float minY = -10f;
@@ -22,15 +24,21 @@ public class PlayerController : MonoBehaviour
     InputAction moveAction;
     InputAction attackAction;
     Rigidbody2D rb;
+    Animator anim;
+    SpriteRenderer sr;
     Vector2 moveInput;
     Vector2 targetPos;
     bool isMovingToTarget;
+    bool isWaitingHit;
     float attackTimer;
+    float hitDelayTimer;
 
     void Awake()
     {
         playerTransform = transform;
         rb = GetComponent<Rigidbody2D>();
+        anim = GetComponentInChildren<Animator>();
+        sr = GetComponentInChildren<SpriteRenderer>();
     }
 
     void Start()
@@ -78,10 +86,38 @@ public class PlayerController : MonoBehaviour
     {
         if (MainManager.instance != null && MainManager.instance.IsGameStopped() == true)
         {
+            if (anim != null)
+            {
+                anim.SetBool("isMoving", false);
+            }
             return;
         }
         GetInput();
+        UpdateAnimation();
+        UpdateAttackHitDelay();
         CheckAttack();
+    }
+
+    //이동 애니메이션 및 좌우 반전 갱신
+    void UpdateAnimation()
+    {
+        bool moving = moveInput.magnitude > 0.01f;
+        if (anim != null)
+        {
+            anim.SetBool("isMoving", moving);
+        }
+
+        if (sr != null)
+        {
+            if (moveInput.x < -0.01f)
+            {
+                sr.flipX = true;
+            }
+            else if (moveInput.x > 0.01f)
+            {
+                sr.flipX = false;
+            }
+        }
     }
 
     void FixedUpdate()
@@ -212,8 +248,46 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    //기본 공격
+    //기본 공격 시작 (애니메이션 먼저 재생)
     void PerformAttack()
+    {
+        if (anim != null)
+        {
+            anim.SetTrigger("Attack");
+        }
+
+        isWaitingHit = true;
+        hitDelayTimer = attackHitDelay;
+    }
+
+    //공격 선딜레이 후 실제 타격 판정
+    void UpdateAttackHitDelay()
+    {
+        if (isWaitingHit == false)
+        {
+            return;
+        }
+
+        hitDelayTimer -= Time.deltaTime;
+        if (hitDelayTimer <= 0f)
+        {
+            isWaitingHit = false;
+            DealAttackDamage();
+        }
+    }
+
+    //플레이어가 바라보는 방향 반환
+    Vector2 GetFacingDirection()
+    {
+        if (sr != null && sr.flipX == true)
+        {
+            return Vector2.left;
+        }
+        return Vector2.right;
+    }
+
+    //주변 적에게 실제 대미지 적용 (앞쪽 부채꼴 범위)
+    void DealAttackDamage()
     {
         int finalDamage = attackDamage;
         if (MainManager.instance != null)
@@ -224,20 +298,34 @@ public class PlayerController : MonoBehaviour
         List<Collider2D> hits = new List<Collider2D>();
         Physics2D.OverlapCircle(transform.position, attackRange, new ContactFilter2D().NoFilter(), hits);
 
+        Vector2 facingDir = GetFacingDirection();
+        float halfAngle = attackAngle * 0.5f;
+
         for (int i = 0; i < hits.Count; i++)
         {
             EnemyController enemy = hits[i].GetComponent<EnemyController>();
             if (enemy != null)
             {
-                enemy.TakeDamage(finalDamage);
+                Vector2 dirToEnemy = ((Vector2)enemy.transform.position - (Vector2)transform.position).normalized;
+                float angle = Vector2.Angle(facingDir, dirToEnemy);
+                if (angle <= halfAngle)
+                {
+                    enemy.TakeDamage(finalDamage);
+                }
             }
         }
     }
 
-    //공격 범위 시각화
+    //공격 부채꼴 범위 시각화
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, attackRange);
+        Vector2 facingDir = GetFacingDirection();
+        float halfAngle = attackAngle * 0.5f;
+        Vector3 leftRay = Quaternion.Euler(0f, 0f, halfAngle) * facingDir * attackRange;
+        Vector3 rightRay = Quaternion.Euler(0f, 0f, -halfAngle) * facingDir * attackRange;
+
+        Gizmos.DrawLine(transform.position, transform.position + leftRay);
+        Gizmos.DrawLine(transform.position, transform.position + rightRay);
     }
 }

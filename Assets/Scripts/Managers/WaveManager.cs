@@ -20,6 +20,7 @@ public class WaveManager : MonoBehaviour
     int spawnedCount;
     int currentWaveTargetCount;
     float spawnTimer;
+    float nextSpawnDelay = 0.5f;
     float waveDelayTimer;
     bool isSpawning;
     bool isWaitingNextWave;
@@ -160,9 +161,10 @@ public class WaveManager : MonoBehaviour
         }
 
         spawnTimer += dt;
-        if (spawnTimer >= spawnInterval)
+        if (spawnTimer >= nextSpawnDelay)
         {
             spawnTimer = 0f;
+            nextSpawnDelay = Random.Range(0.35f, spawnInterval);
             SpawnEnemy();
         }
     }

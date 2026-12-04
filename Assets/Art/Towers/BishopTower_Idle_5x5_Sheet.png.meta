@@ -1,0 +1,780 @@
+fileFormatVersion: 2
+guid: 5c439f1fd585e694db9b8e98c48e4f8e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8601698652835359036
+    second: BishopTower_Idle_5x5_Sheet_0
+  - first:
+      213: 3490485787040744654
+    second: BishopTower_Idle_5x5_Sheet_1
+  - first:
+      213: -8170688220666161206
+    second: BishopTower_Idle_5x5_Sheet_2
+  - first:
+      213: -6355087880849997425
+    second: BishopTower_Idle_5x5_Sheet_3
+  - first:
+      213: -922998433433842244
+    second: BishopTower_Idle_5x5_Sheet_4
+  - first:
+      213: -7891625382049287608
+    second: BishopTower_Idle_5x5_Sheet_5
+  - first:
+      213: -5373852746587360156
+    second: BishopTower_Idle_5x5_Sheet_6
+  - first:
+      213: 190067456997726012
+    second: BishopTower_Idle_5x5_Sheet_7
+  - first:
+      213: -4998021113535968139
+    second: BishopTower_Idle_5x5_Sheet_8
+  - first:
+      213: -2208047657845388563
+    second: BishopTower_Idle_5x5_Sheet_9
+  - first:
+      213: -1421378922205380187
+    second: BishopTower_Idle_5x5_Sheet_10
+  - first:
+      213: -1186309138725973822
+    second: BishopTower_Idle_5x5_Sheet_11
+  - first:
+      213: 6716065374342833346
+    second: BishopTower_Idle_5x5_Sheet_12
+  - first:
+      213: 20837323046348019
+    second: BishopTower_Idle_5x5_Sheet_13
+  - first:
+      213: 6522496023032635450
+    second: BishopTower_Idle_5x5_Sheet_14
+  - first:
+      213: 2469966370330388418
+    second: BishopTower_Idle_5x5_Sheet_15
+  - first:
+      213: -9115184741573863691
+    second: BishopTower_Idle_5x5_Sheet_16
+  - first:
+      213: -5779783103721505787
+    second: BishopTower_Idle_5x5_Sheet_17
+  - first:
+      213: -2305203730579320490
+    second: BishopTower_Idle_5x5_Sheet_18
+  - first:
+      213: -3348645569935855197
+    second: BishopTower_Idle_5x5_Sheet_19
+  - first:
+      213: 8088204831609660349
+    second: BishopTower_Idle_5x5_Sheet_20
+  - first:
+      213: 3724048466452391255
+    second: BishopTower_Idle_5x5_Sheet_21
+  - first:
+      213: -8364256529578159203
+    second: BishopTower_Idle_5x5_Sheet_22
+  - first:
+      213: -4189717463758702502
+    second: BishopTower_Idle_5x5_Sheet_23
+  - first:
+      213: 7411068782337101339
+    second: BishopTower_Idle_5x5_Sheet_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BishopTower_Idle_5x5_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 827
+        width: 123
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c6dac426a0a0a880800000000000000
+      internalID: -8601698652835359036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Idle_5x5_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 827
+        width: 123
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec40d167452b07030800000000000000
+      internalID: 3490485787040744654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Idle_5x5_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 827
+        width: 123
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac799bc7a52eb9e80800000000000000
+      internalID: -8170688220666161206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Idle_5x5_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 827
+        width: 123
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f81cb893e313ec7a0800000000000000
+      internalID: -6355087880849997425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Idle_5x5_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 827
+        width: 123
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbd0fe6a0d9d033f0800000000000000
+      internalID: -922998433433842244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Idle_5x5_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 624
+        width: 123
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 842fe72d6805b7290800000000000000
+      internalID: -7891625382049287608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Idle_5x5_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 624
+        width: 123
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 464376c166d3c65b0800000000000000
+      internalID: -5373852746587360156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Idle_5x5_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 624
+        width: 123
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3716b9585143a200800000000000000
+      internalID: 190067456997726012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Idle_5x5_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 624
+        width: 123
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57c49c3274673aab0800000000000000
+      internalID: -4998021113535968139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Idle_5x5_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 624
+        width: 123
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dea0efa9a507b51e0800000000000000
+      internalID: -2208047657845388563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Idle_5x5_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 420
+        width: 123
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a188baa66f364ce0800000000000000
+      internalID: -1421378922205380187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Idle_5x5_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 420
+        width: 123
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c05078af12698fe0800000000000000
+      internalID: -1186309138725973822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Idle_5x5_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 420
+        width: 123
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c4610eefd1443d50800000000000000
+      internalID: 6716065374342833346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Idle_5x5_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 420
+        width: 124
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f46f365f670a4000800000000000000
+      internalID: 20837323046348019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Idle_5x5_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 420
+        width: 123
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3022c5439f848a50800000000000000
+      internalID: 6522496023032635450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Idle_5x5_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 216
+        width: 123
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c724bec355174220800000000000000
+      internalID: 2469966370330388418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Idle_5x5_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 216
+        width: 123
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f6dd6895cb508180800000000000000
+      internalID: -9115184741573863691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Idle_5x5_Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 216
+        width: 123
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50cffd7c3e51acfa0800000000000000
+      internalID: -5779783103721505787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Idle_5x5_Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 216
+        width: 123
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6511ae7ab654200e0800000000000000
+      internalID: -2305203730579320490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Idle_5x5_Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 216
+        width: 123
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a1b94598983781d0800000000000000
+      internalID: -3348645569935855197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Idle_5x5_Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 13
+        width: 123
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db321b2f0731f3070800000000000000
+      internalID: 8088204831609660349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Idle_5x5_Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 13
+        width: 123
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 755ab31795a7ea330800000000000000
+      internalID: 3724048466452391255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Idle_5x5_Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 13
+        width: 123
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d93904880013ceb80800000000000000
+      internalID: -8364256529578159203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Idle_5x5_Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 13
+        width: 123
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a58796f2a222bd5c0800000000000000
+      internalID: -4189717463758702502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BishopTower_Idle_5x5_Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 13
+        width: 123
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1e8031cac769d660800000000000000
+      internalID: 7411068782337101339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BishopTower_Idle_5x5_Sheet_0: -8601698652835359036
+      BishopTower_Idle_5x5_Sheet_1: 3490485787040744654
+      BishopTower_Idle_5x5_Sheet_10: -1421378922205380187
+      BishopTower_Idle_5x5_Sheet_11: -1186309138725973822
+      BishopTower_Idle_5x5_Sheet_12: 6716065374342833346
+      BishopTower_Idle_5x5_Sheet_13: 20837323046348019
+      BishopTower_Idle_5x5_Sheet_14: 6522496023032635450
+      BishopTower_Idle_5x5_Sheet_15: 2469966370330388418
+      BishopTower_Idle_5x5_Sheet_16: -9115184741573863691
+      BishopTower_Idle_5x5_Sheet_17: -5779783103721505787
+      BishopTower_Idle_5x5_Sheet_18: -2305203730579320490
+      BishopTower_Idle_5x5_Sheet_19: -3348645569935855197
+      BishopTower_Idle_5x5_Sheet_2: -8170688220666161206
+      BishopTower_Idle_5x5_Sheet_20: 8088204831609660349
+      BishopTower_Idle_5x5_Sheet_21: 3724048466452391255
+      BishopTower_Idle_5x5_Sheet_22: -8364256529578159203
+      BishopTower_Idle_5x5_Sheet_23: -4189717463758702502
+      BishopTower_Idle_5x5_Sheet_24: 7411068782337101339
+      BishopTower_Idle_5x5_Sheet_3: -6355087880849997425
+      BishopTower_Idle_5x5_Sheet_4: -922998433433842244
+      BishopTower_Idle_5x5_Sheet_5: -7891625382049287608
+      BishopTower_Idle_5x5_Sheet_6: -5373852746587360156
+      BishopTower_Idle_5x5_Sheet_7: 190067456997726012
+      BishopTower_Idle_5x5_Sheet_8: -4998021113535968139
+      BishopTower_Idle_5x5_Sheet_9: -2208047657845388563
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
