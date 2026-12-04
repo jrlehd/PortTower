@@ -59,9 +59,8 @@
 ## 4. 제작해야 할 에셋 전체 목록 (체크리스트)
 
 ### A. 시작 화면 (Title Screen) — 슬레이 더 스파이어(Slay the Spire) 참고
-* **`Assets/Art/UI/Title_Background.png`** (16:9 와이드 배경 일러스트, 투명 불필요)
-  * 어둡고 웅장한 새벽/황혼 하늘 아래, **화면 오른쪽에 거대한 체스 킹/룩 성탑(거탑)이 솟아 있고**, 아래쪽에는 성곽/왕국이 펼쳐진 구도.
-  * **화면 왼쪽과 중앙 하단(`New Game / Continue / Quit` 메뉴 영역)은 시선이 분산되지 않게 어둡고 차분한 여백**으로 비워둘 것.
+* **`Assets/Art/UI/Title_Background.png`** (✅ 완료 — 16:9 와이드 배경 일러스트)
+* **`Assets/Art/UI/Title_Button_Normal.png` & `Title_Button_Hover.png`** (✅ 완료 — 메뉴 버튼 프레임 기본/호버 투명 PNG)
 
 ### B. 맵 배경 & 타일맵 & 장애물 (3레이어 완전 분리 필수)
 > [!IMPORTANT]
@@ -83,8 +82,7 @@
 * **`King_Move_5x5_Sheet.png` (개선 필요 — 카툰풍 다리 움직임 보완 + 여유 시 3방향 확장):**
   * **1순위 측면 걷기 (`Side`):** 기존 `King_Idle` 외형 그대로 **양다리·양팔·망토가 확실히 교차하며 경쾌하게 걷는 카툰풍 5×5 시트**
   * **2순위 확장 (여유 시):** 정면 걷기(`King_Move_Front_5x5`), 후면 걷기(`King_Move_Back_5x5`)
-* **`King_Skill_5x5_Sheet.png` (신규 필요):**
-  * 왕관이 황금빛으로 빛나며 검을 높이 치켜드는 지휘/스킬 시전 모션 (5×5, `King_Idle` 참조)
+* **`King_Skill_5x5_Sheet.png`** (✅ 완료 — 왕관·검 황금빛 지휘/스킬 시전 5×5 투명 PNG)
 * **킹 스킬 이펙트 (개별 투명 PNG 또는 4×2/5×5 이펙트 시트):**
   * `Skill_Q_Overclock_Aura.png`: 타워 주변에 뜨는 황금색 왕의 칙령 마법진/오라
   * `Skill_Space_Knockback_Wave.png`: 전방으로 퍼지는 푸른/흰색 충격파 바람 파동
@@ -114,20 +112,19 @@
 ### E. 타워 3종 (+ 시크릿 퀸) & 투사체/무기
 1. **룩 타워 (`RookTower`):**
    * `RookTower_Idle_5x5_Sheet.png` (✅ 완료) / `RookTower_Attack_5x5_Sheet.png` (✅ 완료)
-   * **투사체 (`Rook_Projectile.png` 또는 4×1 시트):** 성벽에서 발사되는 **황금빛 관통 에너지 포탄 / 빛의 화살** (오른쪽 방향 기준, 투명 PNG)
+   * **투사체 (`Rook_Projectile.png`):** (✅ 완료 — 황금빛 관통 에너지 포탄, 투명 PNG)
 2. **비숍 타워 (`BishopTower`):**
    * `BishopTower_Idle_5x5_Sheet.png` (✅ 완료) / `BishopTower_Attack_5x5_Sheet.png` (✅ 완료)
-   * **투사체/무기 (`Bishop_Lightning.png` 또는 4×2 시트):** 적과 적 사이를 튀는 **하늘색 연쇄 마법 번개/오브** (투명 PNG)
+   * **투사체/무기 (`Bishop_Lightning.png`):** (✅ 완료 — 하늘색 연쇄 마법 번개, 투명 PNG)
 3. **나이트 타워 (`KnightTower`):**
    * `KnightTower_Idle_5x5_Sheet.png` (✅ 완료 — 단, 1행 1열 깃털 누락 보완 권장)
-   * **`KnightTower_Attack_5x5_Sheet.png` (제작 필요):** 반드시 `KnightTower_Idle_5x5_Sheet.png`를 직접 참조하여, 금빛 눈이 강렬하게 빛나고 푸른/황금 마력 창을 발사하는 5×5 공격 시트
-   * **투사체/무기 (`Knight_Projectile.png`, 확정):** 발사되는 **황금/파란 마력 창(Magic Lance)** (오른쪽 방향 기준, 투명 PNG)
+   * **`KnightTower_Attack_5x5_Sheet.png`** (✅ 완료 — 금빛 눈 발광 + 마력 창 발사 5×5 투명 PNG)
+   * **투사체/무기 (`Knight_Projectile.png`):** (✅ 완료 — 황금/파란 마력 창, 투명 PNG)
 4. **시크릿 퀸 타워 (`QueenTower`):**
    * `QueenTower_Icon.png`: 타워 설치/해금 현황 UI용 실루엣/아이콘 (투명 PNG)
 
 ### F. 스테이지 이동용 포탈
-* **`RedPortal_5x5_Sheet.png` (5×5 투명 PNG):**
-  * 45도 사선 시점의 석조 체스 아치문 안에 **붉은색/주황색 마법 소용돌이가 회전·일렁이는** 스테이지 이동 포탈.
+* **`RedPortal_5x5_Sheet.png`** (✅ 완료 — `Assets/Art/Towers/RedPortal_5x5_Sheet.png`, 5×5 투명 PNG)
 
 ### G. 인게임 UI 아이콘 · 증강 카드 · 체력/건설 게이지 (`Assets/Art/UI/`)
 > [!TIP]
@@ -140,11 +137,8 @@
    * `Skill_Icon_Q_Decree.png`: 왕의 칙령 (황금 왕관과 빛나는 버프 검 심볼)
    * `Skill_Icon_Space_Knockback.png`: 진형 압축 넉백 (방패/바람 충격파 심볼)
    * `Skill_Icon_E_Stun.png`: 서리 스턴 (얼음 결정/번개 다트 심볼)
-3. **체스 증강 선택 카드 3종 (스테이지 1 클리어 후 포탈 진입 시 카드 UI):**
-   * `Augment_Card_Frame.png`: 중세 판타지/슬더스 느낌의 금테 석판 카드 프레임 (세로형)
-   * `Augment_Icon_Castling.png`: **캐슬링** (성벽 룩과 왕이 교차 빛나는 일러스트)
-   * `Augment_Icon_EnPassant.png`: **앙파상** (빠르게 베고 지나가는 검과 망토 일러스트)
-   * `Augment_Icon_QueensGambit.png`: **퀸스 갬빗** (황금 왕관과 쏟아지는 금화 일러스트)
+3. **체스 증강 선택 카드 3종 (`Assets/Art/UI/Augment_Cards_Sheet.png` ✅ 완료 — 2×2 투명 PNG 시트):**
+   * 카드 프레임 + **캐슬링** + **앙파상** + **퀸스 갬빗** 일러스트 포함.
 4. **적 체력바 & 타워 건설 게이지 (월드 공간 UI):**
    * `Enemy_HP_Bar.png` (배경 틀 + 초록/빨강 채움 바 — 몬스터 머리 위 표시용)
    * `Tower_Build_Bar.png` (타워 건설 중 `1초` 동안 타워 발밑에 차오르는 공사 진행 바 + 선택 시 `Tower_Construction_Base.png` 모래/나무 발판)
