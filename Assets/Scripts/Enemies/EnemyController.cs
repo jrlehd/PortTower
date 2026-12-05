@@ -6,6 +6,7 @@ public class EnemyController : MonoBehaviour
     public WaypointPath path;
     public GameObject goldPrefab;
     public float moveSpeed = 3f;
+    public float verticalSpeedRatio = 0.75f;
     public int maxHealth = 10;
     public int currentHealth;
     public int rewardGold = 10;
@@ -224,7 +225,10 @@ public class EnemyController : MonoBehaviour
 
         if (rb != null)
         {
-            rb.linearVelocity = direction * (moveSpeed * speedMultiplier);
+            float baseSpeed = moveSpeed * speedMultiplier;
+            float vx = direction.x * baseSpeed;
+            float vy = direction.y * baseSpeed * verticalSpeedRatio;
+            rb.linearVelocity = new Vector2(vx, vy);
         }
 
         if (sr != null)
