@@ -93,6 +93,8 @@ public class TowerMenuUI
             if (towerBtn != null)
             {
                 towerBtn.userData = i;
+                towerBtn.RegisterCallback<PointerEnterEvent>(OnTowerBuildButtonHoverEnter);
+                towerBtn.RegisterCallback<PointerLeaveEvent>(OnTowerBuildButtonHoverLeave);
                 towerBtn.RegisterCallback<ClickEvent>(OnTowerBuildButtonClicked);
             }
         }
@@ -202,23 +204,18 @@ public class TowerMenuUI
             if (towerBtn != null)
             {
                 towerBtn.RemoveFromClassList("radial-btn-selected");
+                towerBtn.SetEnabled(true);
                 if (MainManager.instance.IsTowerUnlocked(i) == true)
                 {
-                    towerBtn.SetEnabled(true);
                     towerBtn.RemoveFromClassList("tower-btn-locked");
                     if (selectedBuildIndex == i)
                     {
                         towerBtn.AddToClassList("radial-btn-selected");
-                        towerBtn.text = $"{shortTowerNames[i]} ✔";
                     }
-                    else
-                    {
-                        towerBtn.text = shortTowerNames[i];
-                    }
+                    towerBtn.text = shortTowerNames[i];
                 }
                 else
                 {
-                    towerBtn.SetEnabled(false);
                     towerBtn.AddToClassList("tower-btn-locked");
                     if (i == 2)
                     {
@@ -371,7 +368,43 @@ public class TowerMenuUI
         currentTargetTower = null;
     }
 
-    //타워 설치 버튼 클릭 (1차: 설명 표시, 2차: 설치 실행)
+    //타워 설치 버튼 마우스 호버 시 설명 툴팁 표시
+    void OnTowerBuildButtonHoverEnter(PointerEnterEvent evt)
+    {
+        Button hoveredBtn = evt.currentTarget as Button;
+        if (hoveredBtn == null || hoveredBtn.userData == null)
+        {
+            return;
+        }
+
+        int towerIndex = (int)hoveredBtn.userData;
+        selectedBuildIndex = towerIndex;
+        ShowBuildTooltip(towerIndex);
+        RefreshBuildButtons();
+    }
+
+    //타워 설치 버튼에서 마우스가 벗어나면 툴팁 숨김
+    void OnTowerBuildButtonHoverLeave(PointerLeaveEvent evt)
+    {
+        Button leftBtn = evt.currentTarget as Button;
+        if (leftBtn == null || leftBtn.userData == null)
+        {
+            return;
+        }
+
+        int towerIndex = (int)leftBtn.userData;
+        if (selectedBuildIndex == towerIndex)
+        {
+            selectedBuildIndex = -1;
+            if (buildTooltipBox != null)
+            {
+                buildTooltipBox.AddToClassList("hidden");
+            }
+            RefreshBuildButtons();
+        }
+    }
+
+    //타워 설치 버튼 클릭 시 즉시 설치 실행
     void OnTowerBuildButtonClicked(ClickEvent evt)
     {
         if (Time.frameCount <= menuOpenedFrame + 1)
@@ -386,11 +419,9 @@ public class TowerMenuUI
         }
 
         int towerIndex = (int)clickedBtn.userData;
-        if (selectedBuildIndex != towerIndex)
+        if (MainManager.instance != null && MainManager.instance.IsTowerUnlocked(towerIndex) == false)
         {
-            selectedBuildIndex = towerIndex;
             ShowBuildTooltip(towerIndex);
-            RefreshBuildButtons();
             return;
         }
 
@@ -420,9 +451,22 @@ public class TowerMenuUI
             cost = towerBuilder.GetFinalTowerCost();
         }
 
+        bool unlocked = true;
+        if (MainManager.instance != null)
+        {
+            unlocked = MainManager.instance.IsTowerUnlocked(towerIndex);
+        }
+
         if (buildTooltipTitle != null)
         {
-            buildTooltipTitle.text = $"{towerNames[towerIndex]} ({cost}G)";
+            if (unlocked == true)
+            {
+                buildTooltipTitle.text = $"{towerNames[towerIndex]} ({cost}G)";
+            }
+            else
+            {
+                buildTooltipTitle.text = $"{towerNames[towerIndex]} (잠금)";
+            }
         }
         if (buildTooltipDesc != null && towerIndex < towerDescs.Count)
         {
@@ -431,10 +475,22 @@ public class TowerMenuUI
 
         if (buildTooltipHint != null && MainManager.instance != null)
         {
-            if (MainManager.instance.currentGold >= cost)
+            if (unlocked == false)
+            {
+                buildTooltipHint.AddToClassList("tooltip-hint-error");
+                if (towerIndex == 2)
+                {
+                    buildTooltipHint.text = "1판 플레이 후 해금됩니다.";
+                }
+                else
+                {
+                    buildTooltipHint.text = "100판 이상 진행 시 해금됩니다.";
+                }
+            }
+            else if (MainManager.instance.currentGold >= cost)
             {
                 buildTooltipHint.RemoveFromClassList("tooltip-hint-error");
-                buildTooltipHint.text = "한 번 더 클릭하여 설치";
+                buildTooltipHint.text = "클릭하여 즉시 설치";
             }
             else
             {
