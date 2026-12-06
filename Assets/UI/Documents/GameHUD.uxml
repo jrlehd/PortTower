@@ -26,15 +26,21 @@
             <ui:Label name="PortalGuideLabel" text="➡" class="portal-guide-text" />
         </ui:VisualElement>
 
-        <ui:VisualElement name="SkillBar" class="bottom-skill-bar">
-            <ui:VisualElement class="skill-box">
-                <ui:Label name="SkillQLabel" text="[Q]&#10;칙령" class="skill-text" />
+        <ui:VisualElement name="SkillArea" class="bottom-skill-area">
+            <ui:VisualElement name="SkillTooltipBox" class="skill-tooltip-box hidden">
+                <ui:Label name="SkillTooltipTitle" text="왕의 칙령 [Q]" class="tooltip-title" />
+                <ui:Label name="SkillTooltipDesc" text="주변 타워의 공속과 사거리를 5초간 2배로 증가시킵니다." class="tooltip-desc" />
             </ui:VisualElement>
-            <ui:VisualElement class="skill-box">
-                <ui:Label name="SkillSpaceLabel" text="[Space]&#10;넉백" class="skill-text" />
-            </ui:VisualElement>
-            <ui:VisualElement class="skill-box">
-                <ui:Label name="SkillELabel" text="[E]&#10;스턴" class="skill-text" />
+            <ui:VisualElement name="SkillBar" class="bottom-skill-bar">
+                <ui:VisualElement name="SkillQBox" class="skill-box">
+                    <ui:Label name="SkillQLabel" text="[Q]&#10;칙령" class="skill-text" />
+                </ui:VisualElement>
+                <ui:VisualElement name="SkillSpaceBox" class="skill-box">
+                    <ui:Label name="SkillSpaceLabel" text="[Space]&#10;넉백" class="skill-text" />
+                </ui:VisualElement>
+                <ui:VisualElement name="SkillEBox" class="skill-box">
+                    <ui:Label name="SkillELabel" text="[E]&#10;스턴" class="skill-text" />
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

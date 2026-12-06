@@ -2,53 +2,58 @@
     width: 100%;
     height: 100%;
     background-color: rgb(18, 22, 34);
+    background-image: url("/Assets/Art/UI/Title_Background.png");
+    -unity-background-scale-mode: scale-and-crop;
     justify-content: space-between;
-    align-items: center;
-    padding-top: 110px;
+    align-items: flex-start;
+    padding-left: 90px;
+    padding-top: 100px;
     padding-bottom: 90px;
 }
 
 .title-header {
-    align-items: center;
+    align-items: flex-start;
 }
 
 .game-logo-text {
     color: rgb(245, 210, 95);
-    font-size: 62px;
+    font-size: 58px;
     -unity-font-style: bold;
-    letter-spacing: 3px;
+    letter-spacing: 2px;
     margin-bottom: 8px;
+    text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.85);
 }
 
 .game-sub-text {
-    color: rgb(160, 185, 215);
+    color: rgb(185, 205, 230);
     font-size: 18px;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
+    text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.85);
 }
 
 .menu-list {
-    align-items: center;
+    align-items: flex-start;
 }
 
 .title-menu-btn {
-    width: 240px;
-    height: 46px;
+    width: 280px;
+    height: 64px;
     margin: 6px 0;
-    font-size: 24px;
+    font-size: 22px;
     -unity-font-style: bold;
     color: rgb(240, 240, 245);
-    background-color: rgba(255, 255, 255, 0.04);
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("/Assets/Art/UI/Title_Button_Normal.png");
+    -unity-background-scale-mode: stretch-to-fill;
     border-width: 0;
-    border-radius: 6px;
 }
 
 .title-menu-btn:hover {
-    color: rgb(255, 220, 100);
-    background-color: rgba(255, 220, 100, 0.12);
+    color: rgb(255, 230, 120);
+    background-image: url("/Assets/Art/UI/Title_Button_Hover.png");
 }
 
 .title-menu-btn-disabled {
-    color: rgb(110, 115, 125);
-    background-color: rgba(0, 0, 0, 0);
-    opacity: 0.45;
+    color: rgb(135, 140, 150);
+    opacity: 0.5;
 }

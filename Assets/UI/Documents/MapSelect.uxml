@@ -1,0 +1,21 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="/Assets/UI/Styles/MapSelect.uss" />
+    <ui:VisualElement name="MapSelectRoot" class="map-root">
+        <ui:VisualElement class="map-top-bar">
+            <ui:Label text="스테이지 선택" class="map-title-text" />
+            <ui:Button name="BackToTitleButton" text="타이틀로" class="map-back-btn" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="map-stage-layer">
+            <ui:Button name="Stage1Button" class="stage-flag-btn stage1-pos">
+                <ui:VisualElement class="stage-flag-icon stage1-flag-img" />
+                <ui:Label text="1. 초원 왕국" class="stage-flag-label" />
+            </ui:Button>
+
+            <ui:Button name="Stage2Button" class="stage-flag-btn stage2-pos">
+                <ui:VisualElement class="stage-flag-icon stage2-flag-img" />
+                <ui:Label text="2. 사막 유적" class="stage-flag-label" />
+            </ui:Button>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

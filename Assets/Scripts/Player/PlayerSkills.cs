@@ -48,11 +48,7 @@ public class PlayerSkills : MonoBehaviour
             return;
         }
 
-        float finalCooldown = skillCooldown;
-        if (MainManager.instance != null)
-        {
-            finalCooldown = Mathf.Max(1.0f, skillCooldown - MainManager.instance.skillCooldownBonus);
-        }
+        float finalCooldown = GetFinalCooldown();
 
         if (Keyboard.current.qKey.wasPressedThisFrame == true && qTimer >= finalCooldown)
         {
@@ -148,11 +144,7 @@ public class PlayerSkills : MonoBehaviour
     //최종 스킬 쿨타임 반환
     public float GetFinalCooldown()
     {
-        float finalCooldown = skillCooldown;
-        if (MainManager.instance != null)
-        {
-            finalCooldown = Mathf.Max(1.0f, skillCooldown - MainManager.instance.skillCooldownBonus);
-        }
+        float finalCooldown = GetFinalCooldown();
         return finalCooldown;
     }
 

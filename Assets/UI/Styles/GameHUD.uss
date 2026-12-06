@@ -50,12 +50,27 @@
     color: rgb(130, 220, 255);
 }
 
+.bottom-skill-area {
+    align-self: center;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.skill-tooltip-box {
+    width: 290px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background-color: rgba(14, 18, 28, 0.94);
+    border-radius: 10px;
+    border-width: 2px;
+    border-color: rgba(255, 210, 95, 0.85);
+}
+
 .bottom-skill-bar {
     align-self: center;
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    margin-bottom: 14px;
 }
 
 .skill-box {
@@ -68,6 +83,11 @@
     border-radius: 10px;
     border-width: 2px;
     border-color: rgba(110, 200, 255, 0.65);
+}
+
+.skill-box:hover {
+    border-color: rgb(255, 220, 100);
+    background-color: rgba(32, 46, 68, 0.95);
 }
 
 .skill-text {

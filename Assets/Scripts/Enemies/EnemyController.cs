@@ -129,12 +129,7 @@ public class EnemyController : MonoBehaviour
             if (speedTimer <= 0f)
             {
                 speedMultiplier = 1f;
-                if (hpBarRoot != null)
-        {
-            Destroy(hpBarRoot);
-        }
-
-        if (anim != null)
+                if (anim != null)
                 {
                     anim.SetBool("isFrozen", false);
                 }
