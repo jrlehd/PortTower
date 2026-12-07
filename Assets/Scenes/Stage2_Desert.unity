@@ -2138,7 +2138,7 @@ MonoBehaviour:
   spawnInterval: 1.5
   waveDelay: 3
   baseEnemiesPerWave: 5
-  maxWavesPerStage: 3
+  maxWavesPerStage: 5
 --- !u!4 &1737080301
 Transform:
   m_ObjectHideFlags: 0

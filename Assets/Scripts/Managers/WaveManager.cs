@@ -15,7 +15,7 @@ public class WaveManager : MonoBehaviour
     public float spawnInterval = 1.5f;
     public float waveDelay = 3f;
     public int baseEnemiesPerWave = 5;
-    public int maxWavesPerStage = 3;
+    public int maxWavesPerStage = 5;
     GameObject currentMapInstance;
     int spawnedCount;
     int currentWaveTargetCount;

@@ -27,6 +27,13 @@ public class Bullet : MonoBehaviour
             return;
         }
 
+        Vector2 dir = (Vector2)target.position - (Vector2)transform.position;
+        if (dir.sqrMagnitude > 0.0001f)
+        {
+            float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.Euler(0f, 0f, angle);
+        }
+
         transform.position = Vector2.MoveTowards(transform.position, target.position, moveSpeed * Time.deltaTime);
         float distance = Vector2.Distance(transform.position, target.position);
 

@@ -4,14 +4,17 @@ using UnityEngine;
 //비숍 타워 (연쇄 마법 공격)
 public class BishopTower : TowerBase
 {
-    public int maxBounces = 4;
-    public float bounceRange = 4f;
+    public int maxBounces = 3;
+    public float bounceRange = 3.2f;
+    public Sprite lightningSprite;
+    Animator anim;
 
     void Start()
     {
-        attackRange = 5.5f;
-        attackInterval = 1.5f;
+        attackRange = 4.2f;
+        attackInterval = 2.0f;
         attackDamage = 20;
+        anim = GetComponent<Animator>();
     }
 
     //연쇄 번개 발사
@@ -19,6 +22,20 @@ public class BishopTower : TowerBase
     {
         if (currentTarget == null)
         {
+            return;
+        }
+
+        if (anim != null)
+        {
+            anim.SetTrigger("Attack");
+        }
+
+        if (lightningSprite != null)
+        {
+            GameObject boltObj = new GameObject("Bishop_Lightning_Bolt");
+            boltObj.transform.position = transform.position;
+            ChainLightningProjectile bolt = boltObj.AddComponent<ChainLightningProjectile>();
+            bolt.Init(currentTarget, GetFinalDamage(), maxBounces, bounceRange, lightningSprite);
             return;
         }
 

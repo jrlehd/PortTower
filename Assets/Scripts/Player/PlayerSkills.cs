@@ -11,9 +11,20 @@ public class PlayerSkills : MonoBehaviour
     public float knockbackDistance = 2.5f;
     public float stunDuration = 2.5f;
     public float skillCooldown = 4f;
+    public Sprite qAuraSprite;
+    public Sprite spaceWaveSprite;
+    public Sprite eFrostSprite;
+    Animator anim;
+    SpriteRenderer sr;
     float qTimer;
     float wTimer;
     float eTimer;
+
+    void Awake()
+    {
+        anim = GetComponentInChildren<Animator>();
+        sr = GetComponentInChildren<SpriteRenderer>();
+    }
 
     void Start()
     {
@@ -77,7 +88,12 @@ public class PlayerSkills : MonoBehaviour
         if (nearestTower != null)
         {
             qTimer = 0f;
+            if (anim != null)
+            {
+                anim.SetTrigger("Skill");
+            }
             nearestTower.ActivateOverclock(overclockDuration);
+            SpawnOverclockAura(nearestTower.transform.position);
             Debug.Log($"타워 오버클럭 발동! {overclockDuration}초간 공속/사거리 2배");
         }
         else
@@ -90,24 +106,20 @@ public class PlayerSkills : MonoBehaviour
     void UseKnockback()
     {
         wTimer = 0f;
+        Vector2 aimDir = GetMouseAimDirection();
+        FaceDirection(aimDir.x);
 
-        List<Collider2D> hits = new List<Collider2D>();
-        Physics2D.OverlapCircle(transform.position, skillRange, new ContactFilter2D().NoFilter(), hits);
-
-        int pushedCount = 0;
-        for (int i = 0; i < hits.Count; i++)
+        if (anim != null)
         {
-            EnemyController enemy = hits[i].GetComponent<EnemyController>();
-            if (enemy != null)
-            {
-                Vector2 backDir = enemy.GetKnockbackDirection();
-                enemy.transform.position += (Vector3)(backDir * knockbackDistance);
-                enemy.PlayKnockbackAnim();
-                pushedCount++;
-            }
+            anim.SetTrigger("Skill");
         }
 
-        Debug.Log($"진형 압축 넉백 발동! 적 {pushedCount}마리를 왔던 방향으로 밀쳐냈습니다.");
+        GameObject waveObj = new GameObject("Skill_Space_Wave_Effect");
+        waveObj.transform.position = transform.position;
+        PlayerSkillEffect effect = waveObj.AddComponent<PlayerSkillEffect>();
+        effect.InitKnockbackWave(spaceWaveSprite, aimDir, skillRange, knockbackDistance);
+
+        Debug.Log("진형 압축 넉백 발동!");
     }
 
     //스턴 다트 (E)
@@ -121,30 +133,77 @@ public class PlayerSkills : MonoBehaviour
         eTimer = 0f;
         Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         Vector2 targetPos = new Vector2(mouseWorldPos.x, mouseWorldPos.y);
+        FaceDirection(targetPos.x - transform.position.x);
 
-        Debug.DrawLine(transform.position, targetPos, Color.white, 0.3f);
-
-        List<Collider2D> hits = new List<Collider2D>();
-        Physics2D.OverlapCircle(targetPos, 1.8f, new ContactFilter2D().NoFilter(), hits);
-
-        int stunnedCount = 0;
-        for (int i = 0; i < hits.Count; i++)
+        if (anim != null)
         {
-            EnemyController enemy = hits[i].GetComponent<EnemyController>();
-            if (enemy != null)
-            {
-                enemy.ApplySpeedModifier(0f, stunDuration);
-                stunnedCount++;
-            }
+            anim.SetTrigger("Skill");
         }
 
-        Debug.Log($"스턴 다트 명중! 적 {stunnedCount}마리 {stunDuration}초 정지");
+        GameObject frostObj = new GameObject("Skill_E_Frost_Effect");
+        frostObj.transform.position = transform.position;
+        PlayerSkillEffect effect = frostObj.AddComponent<PlayerSkillEffect>();
+        effect.InitFrostDart(eFrostSprite, targetPos, 1.8f, stunDuration);
+    }
+
+    //마우스 커서 방향 반환
+    Vector2 GetMouseAimDirection()
+    {
+        if (Mouse.current != null && Camera.main != null)
+        {
+            Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+            Vector2 dir = (Vector2)mouseWorldPos - (Vector2)transform.position;
+            if (dir.sqrMagnitude > 0.0001f)
+            {
+                return dir.normalized;
+            }
+        }
+        if (sr != null && sr.flipX == true)
+        {
+            return Vector2.left;
+        }
+        return Vector2.right;
+    }
+
+    //입력 방향에 맞춰 캐릭터 좌우 반전
+    void FaceDirection(float dirX)
+    {
+        if (sr == null)
+        {
+            return;
+        }
+        if (dirX < -0.01f)
+        {
+            sr.flipX = true;
+        }
+        else if (dirX > 0.01f)
+        {
+            sr.flipX = false;
+        }
+    }
+
+    //Q 오버클럭 오라 이펙트 생성
+    void SpawnOverclockAura(Vector3 towerPos)
+    {
+        if (qAuraSprite == null)
+        {
+            return;
+        }
+
+        GameObject auraObj = new GameObject("Skill_Q_Aura_Effect");
+        auraObj.transform.position = towerPos;
+        PlayerSkillEffect effect = auraObj.AddComponent<PlayerSkillEffect>();
+        effect.InitOverclockAura(qAuraSprite, overclockDuration);
     }
 
     //최종 스킬 쿨타임 반환
     public float GetFinalCooldown()
     {
-        float finalCooldown = GetFinalCooldown();
+        float finalCooldown = skillCooldown;
+        if (MainManager.instance != null)
+        {
+            finalCooldown = Mathf.Max(1.0f, skillCooldown - MainManager.instance.skillCooldownBonus);
+        }
         return finalCooldown;
     }
 

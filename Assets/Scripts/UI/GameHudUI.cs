@@ -10,10 +10,8 @@ public class GameHudUI
     Camera mainCamera;
     CameraController cameraController;
     PlayerSkills playerSkills;
-    RenderTexture minimapTexture;
     VisualElement waveWaitBar;
     VisualElement portalGuideBar;
-    VisualElement minimapDisplay;
     VisualElement skillTooltipBox;
     Label skillTooltipTitle;
     Label skillTooltipDesc;
@@ -24,6 +22,13 @@ public class GameHudUI
     Label skillQLabel;
     Label skillSpaceLabel;
     Label skillELabel;
+    int lastWave = -1;
+    int lastGold = -1;
+    int lastHealth = -1;
+    int lastWaveSec = -1;
+    int lastQSec = -2;
+    int lastWSec = -2;
+    int lastESec = -2;
     List<string> skillTitles = new List<string> { "왕의 칙령 [Q]", "진형 압축 넉백 [Space]", "서리 스턴 다트 [E]" };
     List<string> skillDescs = new List<string>
     {
@@ -32,19 +37,17 @@ public class GameHudUI
         "마우스 커서 위치 반경의 적들을 2.5초간 빙결시켜 정지시킵니다."
     };
 
-    //UI 요소 연결 및 미니맵 초기화
-    public void Init(VisualElement rootElement, WaveManager waveMgr, Camera cam, CameraController camCtrl, PlayerSkills skills, RenderTexture minimapRT)
+    //UI 요소 연결 및 초기화
+    public void Init(VisualElement rootElement, WaveManager waveMgr, Camera cam, CameraController camCtrl, PlayerSkills skills)
     {
         root = rootElement;
         waveManager = waveMgr;
         mainCamera = cam;
         cameraController = camCtrl;
         playerSkills = skills;
-        minimapTexture = minimapRT;
 
         waveWaitBar = root.Q<VisualElement>("WaveWaitBar");
         portalGuideBar = root.Q<VisualElement>("PortalGuideBar");
-        minimapDisplay = root.Q<VisualElement>("MinimapDisplay");
         skillTooltipBox = root.Q<VisualElement>("SkillTooltipBox");
         skillTooltipTitle = root.Q<Label>("SkillTooltipTitle");
         skillTooltipDesc = root.Q<Label>("SkillTooltipDesc");
@@ -79,8 +82,6 @@ public class GameHudUI
         {
             portalGuideLabel.pickingMode = PickingMode.Ignore;
         }
-
-        SetupMinimap();
     }
 
     //하단 스킬 박스 호버 이벤트 등록
@@ -133,17 +134,20 @@ public class GameHudUI
             return;
         }
 
-        if (waveLabel != null && waveManager != null)
+        if (waveLabel != null && waveManager != null && lastWave != MainManager.instance.currentWave)
         {
-            waveLabel.text = $"웨이브 {MainManager.instance.currentWave} / {waveManager.maxWavesPerStage}";
+            lastWave = MainManager.instance.currentWave;
+            waveLabel.text = $"웨이브 {lastWave} / {waveManager.maxWavesPerStage}";
         }
-        if (goldLabel != null)
+        if (goldLabel != null && lastGold != MainManager.instance.currentGold)
         {
-            goldLabel.text = $"골드: {MainManager.instance.currentGold}";
+            lastGold = MainManager.instance.currentGold;
+            goldLabel.text = $"골드: {lastGold}";
         }
-        if (healthLabel != null)
+        if (healthLabel != null && lastHealth != MainManager.instance.baseHealth)
         {
-            healthLabel.text = $"체력: {MainManager.instance.baseHealth}";
+            lastHealth = MainManager.instance.baseHealth;
+            healthLabel.text = $"체력: {lastHealth}";
         }
 
         UpdateWaveWaitUI();
@@ -166,92 +170,67 @@ public class GameHudUI
         if (skillQLabel != null)
         {
             float qRem = playerSkills.GetRemainingCooldown(0);
+            int qSec = 0;
             if (qRem > 0.05f)
             {
-                skillQLabel.text = $"[Q]\n{Mathf.CeilToInt(qRem)}s";
+                qSec = Mathf.CeilToInt(qRem);
             }
-            else
+            if (lastQSec != qSec)
             {
-                skillQLabel.text = "[Q]\n칙령";
+                lastQSec = qSec;
+                if (qSec > 0)
+                {
+                    skillQLabel.text = $"[Q]\n{qSec}s";
+                }
+                else
+                {
+                    skillQLabel.text = "[Q]\n칙령";
+                }
             }
         }
 
         if (skillSpaceLabel != null)
         {
             float wRem = playerSkills.GetRemainingCooldown(1);
+            int wSec = 0;
             if (wRem > 0.05f)
             {
-                skillSpaceLabel.text = $"[Space]\n{Mathf.CeilToInt(wRem)}s";
+                wSec = Mathf.CeilToInt(wRem);
             }
-            else
+            if (lastWSec != wSec)
             {
-                skillSpaceLabel.text = "[Space]\n넉백";
+                lastWSec = wSec;
+                if (wSec > 0)
+                {
+                    skillSpaceLabel.text = $"[Space]\n{wSec}s";
+                }
+                else
+                {
+                    skillSpaceLabel.text = "[Space]\n넉백";
+                }
             }
         }
 
         if (skillELabel != null)
         {
             float eRem = playerSkills.GetRemainingCooldown(2);
+            int eSec = 0;
             if (eRem > 0.05f)
             {
-                skillELabel.text = $"[E]\n{Mathf.CeilToInt(eRem)}s";
+                eSec = Mathf.CeilToInt(eRem);
             }
-            else
+            if (lastESec != eSec)
             {
-                skillELabel.text = "[E]\n스턴";
-            }
-        }
-    }
-
-    //미니맵 카메라 및 RenderTexture 자동 연결
-    void SetupMinimap()
-    {
-        if (minimapDisplay == null)
-        {
-            return;
-        }
-
-        if (minimapTexture == null)
-        {
-            minimapTexture = new RenderTexture(256, 160, 16);
-            minimapTexture.name = "RuntimeMinimapRT";
-            minimapTexture.Create();
-        }
-
-        GameObject existingCamObj = GameObject.Find("MinimapCamera");
-        Camera minimapCam = null;
-        if (existingCamObj != null)
-        {
-            minimapCam = existingCamObj.GetComponent<Camera>();
-        }
-        else
-        {
-            GameObject camObj = new GameObject("MinimapCamera");
-            minimapCam = camObj.AddComponent<Camera>();
-            minimapCam.orthographic = true;
-            minimapCam.clearFlags = CameraClearFlags.SolidColor;
-            minimapCam.backgroundColor = new Color(0.08f, 0.1f, 0.15f, 1f);
-            minimapCam.depth = -5f;
-
-            SpriteRenderer[] renderers = Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None);
-            Bounds mapBounds = new Bounds(Vector3.zero, new Vector3(24f, 14f, 1f));
-            for (int i = 0; i < renderers.Length; i++)
-            {
-                if (renderers[i].gameObject.name.Contains("Map_Base") == true)
+                lastESec = eSec;
+                if (eSec > 0)
                 {
-                    mapBounds = renderers[i].bounds;
-                    break;
+                    skillELabel.text = $"[E]\n{eSec}s";
+                }
+                else
+                {
+                    skillELabel.text = "[E]\n스턴";
                 }
             }
-
-            camObj.transform.position = new Vector3(mapBounds.center.x, mapBounds.center.y, -10f);
-            minimapCam.orthographicSize = mapBounds.extents.y;
-        }
-
-        if (minimapCam != null)
-        {
-            minimapCam.targetTexture = minimapTexture;
-            minimapDisplay.style.backgroundImage = new StyleBackground(Background.FromRenderTexture(minimapTexture));
         }
     }
 
@@ -314,7 +293,11 @@ public class GameHudUI
             if (waveWaitLabel != null)
             {
                 int sec = Mathf.CeilToInt(waveManager.GetRemainingWaveDelay());
-                waveWaitLabel.text = $"다음 웨이브까지 {sec}초";
+                if (lastWaveSec != sec)
+                {
+                    lastWaveSec = sec;
+                    waveWaitLabel.text = $"다음 웨이브까지 {sec}초";
+                }
             }
         }
         else

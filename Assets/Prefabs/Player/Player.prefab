@@ -212,6 +212,9 @@ MonoBehaviour:
   knockbackDistance: 2.5
   stunDuration: 2.5
   skillCooldown: 4
+  qAuraSprite: {fileID: 8632195402265982788, guid: ea89c21724eec4d4eb459debd9acb740, type: 3}
+  spaceWaveSprite: {fileID: -8195398105870585632, guid: 53c89f070bcb32d4bade4036a7124f72, type: 3}
+  eFrostSprite: {fileID: -1341013471422254019, guid: 60513c2edecd21842abc0afe5b8266fa, type: 3}
 --- !u!95 &7756949379739719130
 Animator:
   serializedVersion: 7

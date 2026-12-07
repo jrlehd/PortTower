@@ -15,6 +15,7 @@ public class EnemyController : MonoBehaviour
     int currentWaypointIndex;
     float speedMultiplier = 1f;
     float speedTimer;
+    float knockbackLockTimer;
     float hitFlashTimer;
     bool isDead;
     Vector2 pathOffset;
@@ -23,7 +24,11 @@ public class EnemyController : MonoBehaviour
     Animator anim;
     GameObject hpBarRoot;
     Transform hpBarFill;
+    float hpBarMaxWidth = 0.9f;
+    float hpBarFillHeight = 0.09f;
+    float hpBarFillY;
     Color originalColor = Color.white;
+    static Sprite sharedBarSprite;
 
     void Awake()
     {
@@ -41,19 +46,41 @@ public class EnemyController : MonoBehaviour
         currentHealth = maxHealth;
         pathOffset = new Vector2(Random.Range(-pathSpread, pathSpread), Random.Range(-pathSpread, pathSpread));
         InitPathPosition();
-        CreateHealthBar();
+
+        Transform prefabFill = transform.Find("HPBar/Fill");
+        if (prefabFill != null)
+        {
+            hpBarFill = prefabFill;
+            hpBarMaxWidth = hpBarFill.localScale.x;
+            hpBarFillHeight = hpBarFill.localScale.y;
+            hpBarFillY = hpBarFill.localPosition.y;
+            Transform hpBarParent = transform.Find("HPBar");
+            if (hpBarParent != null)
+            {
+                hpBarRoot = hpBarParent.gameObject;
+            }
+            UpdateHealthBar();
+        }
+        else
+        {
+            CreateHealthBar();
+        }
     }
 
     //적 머리 위 체력바 생성
     void CreateHealthBar()
     {
-        Texture2D tex = new Texture2D(2, 2);
-        tex.SetPixel(0, 0, Color.white);
-        tex.SetPixel(1, 0, Color.white);
-        tex.SetPixel(0, 1, Color.white);
-        tex.SetPixel(1, 1, Color.white);
-        tex.Apply();
-        Sprite barSprite = Sprite.Create(tex, new Rect(0, 0, 2, 2), new Vector2(0.5f, 0.5f), 2f);
+        if (sharedBarSprite == null)
+        {
+            Texture2D tex = new Texture2D(2, 2);
+            tex.SetPixel(0, 0, Color.white);
+            tex.SetPixel(1, 0, Color.white);
+            tex.SetPixel(0, 1, Color.white);
+            tex.SetPixel(1, 1, Color.white);
+            tex.Apply();
+            sharedBarSprite = Sprite.Create(tex, new Rect(0, 0, 2, 2), new Vector2(0.5f, 0.5f), 2f);
+        }
+        Sprite barSprite = sharedBarSprite;
 
         hpBarRoot = new GameObject("EnemyHpBar");
         hpBarRoot.transform.SetParent(transform);
@@ -88,9 +115,8 @@ public class EnemyController : MonoBehaviour
         }
 
         float ratio = Mathf.Clamp01((float)currentHealth / maxHealth);
-        float maxW = 0.9f;
-        hpBarFill.localScale = new Vector3(maxW * ratio, 0.09f, 1f);
-        hpBarFill.localPosition = new Vector3(-(maxW - maxW * ratio) * 0.5f, 0f, 0f);
+        hpBarFill.localScale = new Vector3(hpBarMaxWidth * ratio, hpBarFillHeight, 1f);
+        hpBarFill.localPosition = new Vector3(-(hpBarMaxWidth - hpBarMaxWidth * ratio) * 0.5f, hpBarFillY, 0f);
     }
 
     void Update()
@@ -104,12 +130,13 @@ public class EnemyController : MonoBehaviour
             return;
         }
         UpdateSpeedModifier();
+        UpdateKnockbackLock();
         UpdateHitFlash();
     }
 
     void FixedUpdate()
     {
-        if (isDead == true || (MainManager.instance != null && MainManager.instance.IsGameStopped() == true))
+        if (isDead == true || (MainManager.instance != null && MainManager.instance.IsGameStopped() == true) || IsMovementBlockedByAnimation() == true)
         {
             if (rb != null)
             {
@@ -118,6 +145,45 @@ public class EnemyController : MonoBehaviour
             return;
         }
         MoveAlongPath();
+    }
+
+    //넉백 애니메이션 진입 대기 타이머 갱신
+    void UpdateKnockbackLock()
+    {
+        if (knockbackLockTimer > 0f)
+        {
+            knockbackLockTimer -= Time.deltaTime;
+        }
+    }
+
+    //빙결, 해동, 넉백 애니메이션 재생 중 이동 차단 여부 확인
+    bool IsMovementBlockedByAnimation()
+    {
+        if (knockbackLockTimer > 0f)
+        {
+            return true;
+        }
+        if (anim == null)
+        {
+            return false;
+        }
+
+        AnimatorStateInfo current = anim.GetCurrentAnimatorStateInfo(0);
+        if (current.IsName("Pawn_Freeze") || current.IsName("Pawn_Unfreeze") || current.IsName("Pawn_Knockback"))
+        {
+            return true;
+        }
+
+        if (anim.IsInTransition(0) == true)
+        {
+            AnimatorStateInfo next = anim.GetNextAnimatorStateInfo(0);
+            if (next.IsName("Pawn_Freeze") || next.IsName("Pawn_Unfreeze") || next.IsName("Pawn_Knockback"))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     //이동속도 버프/디버프 타이머 갱신
@@ -153,6 +219,7 @@ public class EnemyController : MonoBehaviour
     {
         if (anim != null && isDead == false)
         {
+            knockbackLockTimer = 0.1f;
             anim.SetTrigger("Knockback");
         }
     }
@@ -236,6 +303,12 @@ public class EnemyController : MonoBehaviour
             {
                 sr.flipX = false;
             }
+        }
+
+        if (anim != null)
+        {
+            bool isWalkingBack = direction.y > 0f && direction.y > Mathf.Abs(direction.x);
+            anim.SetBool("isWalkingBack", isWalkingBack);
         }
 
         float distance = Vector2.Distance(currentPos, targetPos);

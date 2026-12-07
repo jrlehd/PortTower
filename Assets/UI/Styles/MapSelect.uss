@@ -96,3 +96,12 @@
     color: rgb(255, 225, 110);
     border-color: rgb(255, 230, 130);
 }
+
+.stage-flag-locked {
+    opacity: 0.55;
+}
+
+.stage-flag-locked .stage-flag-label {
+    color: rgb(165, 170, 180);
+    border-color: rgba(150, 150, 160, 0.5);
+}

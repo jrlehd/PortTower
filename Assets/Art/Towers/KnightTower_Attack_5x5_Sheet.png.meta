@@ -1,0 +1,928 @@
+fileFormatVersion: 2
+guid: 737979c95e96179478dfbfcc48015b82
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4705953424419061828
+    second: KnightTower_Attack_5x5_Sheet_0
+  - first:
+      213: -5141496392180725968
+    second: KnightTower_Attack_5x5_Sheet_1
+  - first:
+      213: 2723141765530916172
+    second: KnightTower_Attack_5x5_Sheet_2
+  - first:
+      213: 2690104724362820495
+    second: KnightTower_Attack_5x5_Sheet_3
+  - first:
+      213: 2008476213982855880
+    second: KnightTower_Attack_5x5_Sheet_4
+  - first:
+      213: -4644489582424742813
+    second: KnightTower_Attack_5x5_Sheet_5
+  - first:
+      213: -6679066848117266728
+    second: KnightTower_Attack_5x5_Sheet_6
+  - first:
+      213: -8120926999113490992
+    second: KnightTower_Attack_5x5_Sheet_7
+  - first:
+      213: 765279632870984297
+    second: KnightTower_Attack_5x5_Sheet_8
+  - first:
+      213: -5491950173088192722
+    second: KnightTower_Attack_5x5_Sheet_9
+  - first:
+      213: 7504507994934131050
+    second: KnightTower_Attack_5x5_Sheet_10
+  - first:
+      213: -4330728768629650411
+    second: KnightTower_Attack_5x5_Sheet_11
+  - first:
+      213: 6288117922436511818
+    second: KnightTower_Attack_5x5_Sheet_12
+  - first:
+      213: 4502072173488460406
+    second: KnightTower_Attack_5x5_Sheet_13
+  - first:
+      213: -6978098809020364625
+    second: KnightTower_Attack_5x5_Sheet_14
+  - first:
+      213: 2293920119875885256
+    second: KnightTower_Attack_5x5_Sheet_15
+  - first:
+      213: 5001634654660610913
+    second: KnightTower_Attack_5x5_Sheet_16
+  - first:
+      213: 9161533082844070801
+    second: KnightTower_Attack_5x5_Sheet_17
+  - first:
+      213: -6312705561549778506
+    second: KnightTower_Attack_5x5_Sheet_18
+  - first:
+      213: -3822962738595918017
+    second: KnightTower_Attack_5x5_Sheet_19
+  - first:
+      213: -2507791564730268033
+    second: KnightTower_Attack_5x5_Sheet_20
+  - first:
+      213: -2817575592010051356
+    second: KnightTower_Attack_5x5_Sheet_21
+  - first:
+      213: -6719901366849444979
+    second: KnightTower_Attack_5x5_Sheet_22
+  - first:
+      213: 2091821986440277784
+    second: KnightTower_Attack_5x5_Sheet_23
+  - first:
+      213: 6570141910732775609
+    second: KnightTower_Attack_5x5_Sheet_24
+  - first:
+      213: -611289994626239542
+    second: KnightTower_Attack_5x5_Sheet_25
+  - first:
+      213: 9201284299812353621
+    second: KnightTower_Attack_5x5_Sheet_26
+  - first:
+      213: 7723011195727157885
+    second: KnightTower_Attack_5x5_Sheet_27
+  - first:
+      213: 7590987648417652554
+    second: KnightTower_Attack_5x5_Sheet_28
+  - first:
+      213: -4946452299999937197
+    second: KnightTower_Attack_5x5_Sheet_29
+  - first:
+      213: -5843607775978444318
+    second: KnightTower_Attack_5x5_Sheet_30
+  - first:
+      213: 754144477770686306
+    second: KnightTower_Attack_5x5_Sheet_31
+  - first:
+      213: -8748436786451191586
+    second: KnightTower_Attack_5x5_Sheet_32
+  - first:
+      213: -5491218734707658716
+    second: KnightTower_Attack_5x5_Sheet_33
+  - first:
+      213: 1666107699230269855
+    second: KnightTower_Attack_5x5_Sheet_34
+  - first:
+      213: 841355296507733195
+    second: KnightTower_Attack_5x5_Sheet_35
+  - first:
+      213: 7240153459464002217
+    second: KnightTower_Attack_5x5_Sheet_36
+  - first:
+      213: -7083285526206202971
+    second: KnightTower_Attack_5x5_Sheet_37
+  - first:
+      213: -51943196196149012
+    second: KnightTower_Attack_5x5_Sheet_38
+  - first:
+      213: -8562817984783140128
+    second: KnightTower_Attack_5x5_Sheet_39
+  - first:
+      213: 5630606150998520470
+    second: KnightTower_Attack_5x5_Sheet_40
+  - first:
+      213: -522861019388219423
+    second: KnightTower_Attack_5x5_Sheet_41
+  - first:
+      213: -2933167969516897535
+    second: KnightTower_Attack_5x5_Sheet_42
+  - first:
+      213: -3844883864126210794
+    second: KnightTower_Attack_5x5_Sheet_43
+  - first:
+      213: 8156793592931785291
+    second: KnightTower_Attack_5x5_Sheet_44
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 828
+        width: 121
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbff7ff2b4811beb0800000000000000
+      internalID: -4705953424419061828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 829
+        width: 122
+        height: 189
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0378d1aa54cb5a8b0800000000000000
+      internalID: -5141496392180725968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 828
+        width: 121
+        height: 191
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c451087020b8ac520800000000000000
+      internalID: 2723141765530916172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 828
+        width: 135
+        height: 191
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c2054aa97a8fdb10800000000000000
+      internalID: 2008476213982855880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 829
+        width: 141
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d6e1eeb6103f43a0800000000000000
+      internalID: -6679066848117266728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 625
+        width: 142
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96acd1f75c1de9a00800000000000000
+      internalID: 765279632870984297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 625
+        width: 145
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e27eee84a6ca8c3b0800000000000000
+      internalID: -5491950173088192722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 625
+        width: 164
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a69b024c24e552860800000000000000
+      internalID: 7504507994934131050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 625
+        width: 205
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51cc34f412926e3c0800000000000000
+      internalID: -4330728768629650411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 625
+        width: 197
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67253fde9c29a7e30800000000000000
+      internalID: 4502072173488460406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 425
+        width: 204
+        height: 195
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c8d2500234a5df10800000000000000
+      internalID: 2293920119875885256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 421
+        width: 207
+        height: 199
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16b4457f730696540800000000000000
+      internalID: 5001634654660610913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 421
+        width: 206
+        height: 199
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19309e88ccd442f70800000000000000
+      internalID: 9161533082844070801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 630
+        y: 421
+        width: 177
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b15138ecb3c468a0800000000000000
+      internalID: -6312705561549778506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 421
+        width: 173
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e01e6e5de5f5e8d0800000000000000
+      internalID: -2817575592010051356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_26
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 218
+        width: 188
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 556b1b7f15781bf70800000000000000
+      internalID: 9201284299812353621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_27
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 218
+        width: 176
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7a9ea5a3c5ad2b60800000000000000
+      internalID: 7723011195727157885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_28
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 217
+        width: 166
+        height: 191
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4fdf462c0b985960800000000000000
+      internalID: 7590987648417652554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_30
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 216
+        width: 164
+        height: 191
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e9281240b557eea0800000000000000
+      internalID: -5843607775978444318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_31
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 217
+        width: 122
+        height: 191
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26f18da2862477a00800000000000000
+      internalID: 754144477770686306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_40
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 14
+        width: 121
+        height: 191
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 692756c467ee32e40800000000000000
+      internalID: 5630606150998520470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_41
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 14
+        width: 122
+        height: 191
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ef67705cac6eb8f0800000000000000
+      internalID: -522861019388219423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_42
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 14
+        width: 122
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10b3466b54b4b47d0800000000000000
+      internalID: -2933167969516897535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_43
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 14
+        width: 121
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61d30242f7a34aac0800000000000000
+      internalID: -3844883864126210794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_44
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 14
+        width: 121
+        height: 191
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4a91e46e80c23170800000000000000
+      internalID: 8156793592931785291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 945
+        width: 23
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0671ee65d2b8fbe478a534b2cd24d307
+      internalID: 2690104724362820495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 853
+        y: 933
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45bef3fec6346374ca4fd9bd7063c4c7
+      internalID: -4644489582424742813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Attack_5x5_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 917
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44158f4c5944b654bbf260ee3e275aa3
+      internalID: -8120926999113490992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9785254ffcb4b714488ba105c4aeecf9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      KnightTower_Attack_5x5_Sheet_0: -4705953424419061828
+      KnightTower_Attack_5x5_Sheet_1: -5141496392180725968
+      KnightTower_Attack_5x5_Sheet_10: 7504507994934131050
+      KnightTower_Attack_5x5_Sheet_11: -4330728768629650411
+      KnightTower_Attack_5x5_Sheet_12: 6288117922436511818
+      KnightTower_Attack_5x5_Sheet_13: 4502072173488460406
+      KnightTower_Attack_5x5_Sheet_14: -6978098809020364625
+      KnightTower_Attack_5x5_Sheet_15: 2293920119875885256
+      KnightTower_Attack_5x5_Sheet_16: 5001634654660610913
+      KnightTower_Attack_5x5_Sheet_17: 9161533082844070801
+      KnightTower_Attack_5x5_Sheet_18: -6312705561549778506
+      KnightTower_Attack_5x5_Sheet_19: -3822962738595918017
+      KnightTower_Attack_5x5_Sheet_2: 2723141765530916172
+      KnightTower_Attack_5x5_Sheet_20: -2507791564730268033
+      KnightTower_Attack_5x5_Sheet_21: -2817575592010051356
+      KnightTower_Attack_5x5_Sheet_22: -6719901366849444979
+      KnightTower_Attack_5x5_Sheet_23: 2091821986440277784
+      KnightTower_Attack_5x5_Sheet_24: 6570141910732775609
+      KnightTower_Attack_5x5_Sheet_25: -611289994626239542
+      KnightTower_Attack_5x5_Sheet_26: 9201284299812353621
+      KnightTower_Attack_5x5_Sheet_27: 7723011195727157885
+      KnightTower_Attack_5x5_Sheet_28: 7590987648417652554
+      KnightTower_Attack_5x5_Sheet_29: -4946452299999937197
+      KnightTower_Attack_5x5_Sheet_3: 2690104724362820495
+      KnightTower_Attack_5x5_Sheet_30: -5843607775978444318
+      KnightTower_Attack_5x5_Sheet_31: 754144477770686306
+      KnightTower_Attack_5x5_Sheet_32: -8748436786451191586
+      KnightTower_Attack_5x5_Sheet_33: -5491218734707658716
+      KnightTower_Attack_5x5_Sheet_34: 1666107699230269855
+      KnightTower_Attack_5x5_Sheet_35: 841355296507733195
+      KnightTower_Attack_5x5_Sheet_36: 7240153459464002217
+      KnightTower_Attack_5x5_Sheet_37: -7083285526206202971
+      KnightTower_Attack_5x5_Sheet_38: -51943196196149012
+      KnightTower_Attack_5x5_Sheet_39: -8562817984783140128
+      KnightTower_Attack_5x5_Sheet_4: 2008476213982855880
+      KnightTower_Attack_5x5_Sheet_40: 5630606150998520470
+      KnightTower_Attack_5x5_Sheet_41: -522861019388219423
+      KnightTower_Attack_5x5_Sheet_42: -2933167969516897535
+      KnightTower_Attack_5x5_Sheet_43: -3844883864126210794
+      KnightTower_Attack_5x5_Sheet_44: 8156793592931785291
+      KnightTower_Attack_5x5_Sheet_5: -4644489582424742813
+      KnightTower_Attack_5x5_Sheet_6: -6679066848117266728
+      KnightTower_Attack_5x5_Sheet_7: -8120926999113490992
+      KnightTower_Attack_5x5_Sheet_8: 765279632870984297
+      KnightTower_Attack_5x5_Sheet_9: -5491950173088192722
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,780 @@
+fileFormatVersion: 2
+guid: a19bcf85d5a22834fb3ce83c9aa8f5bb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4214541295418096202
+    second: King_Skill_5x5_Sheet_0
+  - first:
+      213: 4549723465578709562
+    second: King_Skill_5x5_Sheet_1
+  - first:
+      213: -5644078457288479413
+    second: King_Skill_5x5_Sheet_2
+  - first:
+      213: 5976641985703706054
+    second: King_Skill_5x5_Sheet_3
+  - first:
+      213: -4723829028928648602
+    second: King_Skill_5x5_Sheet_4
+  - first:
+      213: -3223292781797279992
+    second: King_Skill_5x5_Sheet_5
+  - first:
+      213: 2933211665808180441
+    second: King_Skill_5x5_Sheet_6
+  - first:
+      213: -8293505493630713210
+    second: King_Skill_5x5_Sheet_7
+  - first:
+      213: -2526953657550630886
+    second: King_Skill_5x5_Sheet_8
+  - first:
+      213: -5003958088795693293
+    second: King_Skill_5x5_Sheet_9
+  - first:
+      213: -4335041850936813333
+    second: King_Skill_5x5_Sheet_10
+  - first:
+      213: -905534100551657148
+    second: King_Skill_5x5_Sheet_11
+  - first:
+      213: 7289731692143267293
+    second: King_Skill_5x5_Sheet_12
+  - first:
+      213: -9056281652501845367
+    second: King_Skill_5x5_Sheet_13
+  - first:
+      213: 3457855658563425351
+    second: King_Skill_5x5_Sheet_14
+  - first:
+      213: 1292044527923156691
+    second: King_Skill_5x5_Sheet_15
+  - first:
+      213: 698046993937194815
+    second: King_Skill_5x5_Sheet_16
+  - first:
+      213: -5215509185301821589
+    second: King_Skill_5x5_Sheet_17
+  - first:
+      213: -2150241615821284861
+    second: King_Skill_5x5_Sheet_18
+  - first:
+      213: -4913857971588894132
+    second: King_Skill_5x5_Sheet_19
+  - first:
+      213: 1392643767188188118
+    second: King_Skill_5x5_Sheet_20
+  - first:
+      213: 3739113934134746539
+    second: King_Skill_5x5_Sheet_21
+  - first:
+      213: 7337336609008022305
+    second: King_Skill_5x5_Sheet_22
+  - first:
+      213: 563917765661139461
+    second: King_Skill_5x5_Sheet_23
+  - first:
+      213: 5022379764931061167
+    second: King_Skill_5x5_Sheet_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: King_Skill_5x5_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 839
+        width: 139
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b5c36b7501f285c0800000000000000
+      internalID: -4214541295418096202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Skill_5x5_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 838
+        width: 141
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a320410f26dd32f30800000000000000
+      internalID: 4549723465578709562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Skill_5x5_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 836
+        width: 187
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4da2e4fb843ca1b0800000000000000
+      internalID: -5644078457288479413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Skill_5x5_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 836
+        width: 172
+        height: 161
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cdfd8b683c41f250800000000000000
+      internalID: 5976641985703706054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Skill_5x5_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 838
+        width: 152
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66a870fa686917eb0800000000000000
+      internalID: -4723829028928648602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Skill_5x5_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 635
+        width: 149
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80774edea409443d0800000000000000
+      internalID: -3223292781797279992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Skill_5x5_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 635
+        width: 161
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d4478f187cd4b820800000000000000
+      internalID: 2933211665808180441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Skill_5x5_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 635
+        width: 162
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6820465c1bc87ec80800000000000000
+      internalID: -8293505493630713210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Skill_5x5_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 635
+        width: 161
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1012dd69057eecd0800000000000000
+      internalID: -2526953657550630886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Skill_5x5_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 635
+        width: 161
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31fd36e51ae5e8ab0800000000000000
+      internalID: -5003958088795693293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Skill_5x5_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 431
+        width: 161
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be895749766d6d3c0800000000000000
+      internalID: -4335041850936813333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Skill_5x5_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 431
+        width: 161
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4499d948885ee63f0800000000000000
+      internalID: -905534100551657148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Skill_5x5_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 431
+        width: 161
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddd4b12f9545a2560800000000000000
+      internalID: 7289731692143267293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Skill_5x5_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 431
+        width: 161
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98a6dbcb1df915280800000000000000
+      internalID: -9056281652501845367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Skill_5x5_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 431
+        width: 164
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7445f35a665ccff20800000000000000
+      internalID: 3457855658563425351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Skill_5x5_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 227
+        width: 160
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d6d8d017a34ee110800000000000000
+      internalID: 1292044527923156691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Skill_5x5_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 227
+        width: 151
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3fd726ea06ffa900800000000000000
+      internalID: 698046993937194815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Skill_5x5_Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 227
+        width: 146
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b674c47670ace97b0800000000000000
+      internalID: -5215509185301821589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Skill_5x5_Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 227
+        width: 149
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30ad5b394aec822e0800000000000000
+      internalID: -2150241615821284861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Skill_5x5_Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 227
+        width: 138
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c42f8b6a5387ecbb0800000000000000
+      internalID: -4913857971588894132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Skill_5x5_Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 24
+        width: 138
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dbe9e1b02aa35310800000000000000
+      internalID: 1392643767188188118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Skill_5x5_Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 24
+        width: 139
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bad90daff4004e330800000000000000
+      internalID: 3739113934134746539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Skill_5x5_Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 24
+        width: 137
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 123746165c473d560800000000000000
+      internalID: 7337336609008022305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Skill_5x5_Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 24
+        width: 138
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 502a3c8583073d700800000000000000
+      internalID: 563917765661139461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: King_Skill_5x5_Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 853
+        y: 24
+        width: 144
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa563d759c313b540800000000000000
+      internalID: 5022379764931061167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      King_Skill_5x5_Sheet_0: -4214541295418096202
+      King_Skill_5x5_Sheet_1: 4549723465578709562
+      King_Skill_5x5_Sheet_10: -4335041850936813333
+      King_Skill_5x5_Sheet_11: -905534100551657148
+      King_Skill_5x5_Sheet_12: 7289731692143267293
+      King_Skill_5x5_Sheet_13: -9056281652501845367
+      King_Skill_5x5_Sheet_14: 3457855658563425351
+      King_Skill_5x5_Sheet_15: 1292044527923156691
+      King_Skill_5x5_Sheet_16: 698046993937194815
+      King_Skill_5x5_Sheet_17: -5215509185301821589
+      King_Skill_5x5_Sheet_18: -2150241615821284861
+      King_Skill_5x5_Sheet_19: -4913857971588894132
+      King_Skill_5x5_Sheet_2: -5644078457288479413
+      King_Skill_5x5_Sheet_20: 1392643767188188118
+      King_Skill_5x5_Sheet_21: 3739113934134746539
+      King_Skill_5x5_Sheet_22: 7337336609008022305
+      King_Skill_5x5_Sheet_23: 563917765661139461
+      King_Skill_5x5_Sheet_24: 5022379764931061167
+      King_Skill_5x5_Sheet_3: 5976641985703706054
+      King_Skill_5x5_Sheet_4: -4723829028928648602
+      King_Skill_5x5_Sheet_5: -3223292781797279992
+      King_Skill_5x5_Sheet_6: 2933211665808180441
+      King_Skill_5x5_Sheet_7: -8293505493630713210
+      King_Skill_5x5_Sheet_8: -2526953657550630886
+      King_Skill_5x5_Sheet_9: -5003958088795693293
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

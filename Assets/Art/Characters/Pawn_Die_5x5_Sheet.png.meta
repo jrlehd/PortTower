@@ -188,12 +188,12 @@ TextureImporter:
       name: Pawn_Die_5x5_Sheet_0
       rect:
         serializedVersion: 2
-        x: 47
-        y: 838
-        width: 72
-        height: 147
+        x: 91
+        y: 1100
+        width: 77
+        height: 97
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -210,12 +210,12 @@ TextureImporter:
       name: Pawn_Die_5x5_Sheet_1
       rect:
         serializedVersion: 2
-        x: 251
-        y: 838
-        width: 72
-        height: 147
+        x: 349
+        y: 1100
+        width: 73
+        height: 97
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -232,12 +232,12 @@ TextureImporter:
       name: Pawn_Die_5x5_Sheet_2
       rect:
         serializedVersion: 2
-        x: 458
-        y: 838
+        x: 606
+        y: 1100
         width: 74
-        height: 147
+        height: 95
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -254,12 +254,12 @@ TextureImporter:
       name: Pawn_Die_5x5_Sheet_3
       rect:
         serializedVersion: 2
-        x: 658
-        y: 838
-        width: 88
-        height: 146
+        x: 869
+        y: 1100
+        width: 59
+        height: 96
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -276,12 +276,12 @@ TextureImporter:
       name: Pawn_Die_5x5_Sheet_4
       rect:
         serializedVersion: 2
-        x: 866
-        y: 838
-        width: 84
-        height: 146
+        x: 1124
+        y: 1100
+        width: 68
+        height: 96
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -298,12 +298,12 @@ TextureImporter:
       name: Pawn_Die_5x5_Sheet_5
       rect:
         serializedVersion: 2
-        x: 47
-        y: 633
+        x: 90
+        y: 844
         width: 79
-        height: 146
+        height: 95
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -320,12 +320,12 @@ TextureImporter:
       name: Pawn_Die_5x5_Sheet_6
       rect:
         serializedVersion: 2
-        x: 260
-        y: 633
-        width: 69
-        height: 142
+        x: 344
+        y: 843
+        width: 82
+        height: 98
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -342,12 +342,12 @@ TextureImporter:
       name: Pawn_Die_5x5_Sheet_7
       rect:
         serializedVersion: 2
-        x: 461
-        y: 632
-        width: 80
-        height: 123
+        x: 598
+        y: 844
+        width: 87
+        height: 93
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -364,12 +364,12 @@ TextureImporter:
       name: Pawn_Die_5x5_Sheet_8
       rect:
         serializedVersion: 2
-        x: 665
-        y: 633
-        width: 95
-        height: 107
+        x: 856
+        y: 844
+        width: 82
+        height: 86
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -386,12 +386,12 @@ TextureImporter:
       name: Pawn_Die_5x5_Sheet_9
       rect:
         serializedVersion: 2
-        x: 871
-        y: 633
-        width: 89
-        height: 109
+        x: 1112
+        y: 844
+        width: 85
+        height: 81
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -408,12 +408,12 @@ TextureImporter:
       name: Pawn_Die_5x5_Sheet_10
       rect:
         serializedVersion: 2
-        x: 52
-        y: 428
-        width: 84
-        height: 113
+        x: 87
+        y: 589
+        width: 88
+        height: 80
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -430,12 +430,12 @@ TextureImporter:
       name: Pawn_Die_5x5_Sheet_11
       rect:
         serializedVersion: 2
-        x: 257
-        y: 428
-        width: 83
-        height: 114
+        x: 335
+        y: 588
+        width: 101
+        height: 61
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -452,12 +452,12 @@ TextureImporter:
       name: Pawn_Die_5x5_Sheet_12
       rect:
         serializedVersion: 2
-        x: 462
-        y: 428
-        width: 83
-        height: 113
+        x: 588
+        y: 587
+        width: 106
+        height: 57
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -474,12 +474,12 @@ TextureImporter:
       name: Pawn_Die_5x5_Sheet_13
       rect:
         serializedVersion: 2
-        x: 667
-        y: 428
-        width: 84
-        height: 112
+        x: 844
+        y: 587
+        width: 106
+        height: 55
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -496,12 +496,12 @@ TextureImporter:
       name: Pawn_Die_5x5_Sheet_14
       rect:
         serializedVersion: 2
-        x: 872
-        y: 428
-        width: 87
-        height: 110
+        x: 1099
+        y: 587
+        width: 108
+        height: 55
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -518,12 +518,12 @@ TextureImporter:
       name: Pawn_Die_5x5_Sheet_15
       rect:
         serializedVersion: 2
-        x: 54
-        y: 224
-        width: 89
-        height: 107
+        x: 586
+        y: 331
+        width: 109
+        height: 80
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -540,10 +540,10 @@ TextureImporter:
       name: Pawn_Die_5x5_Sheet_16
       rect:
         serializedVersion: 2
-        x: 258
-        y: 224
-        width: 100
-        height: 102
+        x: 844
+        y: 79
+        width: 107
+        height: 100
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -562,12 +562,12 @@ TextureImporter:
       name: Pawn_Die_5x5_Sheet_17
       rect:
         serializedVersion: 2
-        x: 464
-        y: 223
-        width: 112
-        height: 92
+        x: 842
+        y: 331
+        width: 109
+        height: 93
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -584,12 +584,12 @@ TextureImporter:
       name: Pawn_Die_5x5_Sheet_18
       rect:
         serializedVersion: 2
-        x: 658
-        y: 220
-        width: 133
-        height: 62
+        x: 1099
+        y: 331
+        width: 108
+        height: 85
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -603,37 +603,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pawn_Die_5x5_Sheet_19
-      rect:
-        serializedVersion: 2
-        x: 852
-        y: 219
-        width: 154
-        height: 58
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ccb03ffdbbcee34f0800000000000000
-      internalID: -846979388238787636
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: Pawn_Die_5x5_Sheet_20
       rect:
         serializedVersion: 2
-        x: 32
-        y: 14
-        width: 153
-        height: 59
+        x: 74
+        y: 331
+        width: 109
+        height: 73
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -650,12 +628,12 @@ TextureImporter:
       name: Pawn_Die_5x5_Sheet_21
       rect:
         serializedVersion: 2
-        x: 237
-        y: 14
-        width: 153
-        height: 59
+        x: 330
+        y: 331
+        width: 109
+        height: 79
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -669,67 +647,67 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pawn_Die_5x5_Sheet_22
+      name: Pawn_Die_5x5_Sheet_26
       rect:
         serializedVersion: 2
-        x: 442
-        y: 14
-        width: 153
-        height: 59
+        x: 75
+        y: 79
+        width: 108
+        height: 84
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6c5c7c32fba748ec0800000000000000
-      internalID: -3565590043612953146
+      spriteID: 66b55c67f5faa954980ca2af896a0f84
+      internalID: -629294404
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pawn_Die_5x5_Sheet_23
+      name: Pawn_Die_5x5_Sheet_37
       rect:
         serializedVersion: 2
-        x: 647
-        y: 14
-        width: 153
-        height: 59
+        x: 333
+        y: 79
+        width: 103
+        height: 98
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a070fd635351de8a0800000000000000
-      internalID: -6274335387559196918
+      spriteID: bf08f3bf4e2c3e54788a5c5db6c364e1
+      internalID: 288526163
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pawn_Die_5x5_Sheet_24
+      name: Pawn_Die_5x5_Sheet_39
       rect:
         serializedVersion: 2
-        x: 852
-        y: 14
-        width: 153
-        height: 59
+        x: 589
+        y: 81
+        width: 105
+        height: 95
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cd5948ccb36002ee0800000000000000
-      internalID: -1288022639523883556
+      spriteID: 5b89ed1d017a2e7479601e9130fe36a8
+      internalID: -2144199439
       vertices: []
       indices: 
       edges: []
@@ -738,7 +716,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 828f7acd89c88b641879d31c677df451
     internalID: 0
     vertices: []
     indices: 
@@ -746,7 +724,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Pawn_Die_5x5_Sheet_0: 8990422425588014572
       Pawn_Die_5x5_Sheet_1: 5474712759754618083
@@ -766,8 +746,32 @@ TextureImporter:
       Pawn_Die_5x5_Sheet_22: -3565590043612953146
       Pawn_Die_5x5_Sheet_23: -6274335387559196918
       Pawn_Die_5x5_Sheet_24: -1288022639523883556
+      Pawn_Die_5x5_Sheet_25: 320482651
+      Pawn_Die_5x5_Sheet_26: -629294404
+      Pawn_Die_5x5_Sheet_27: -244102687
+      Pawn_Die_5x5_Sheet_28: 2007971697
+      Pawn_Die_5x5_Sheet_29: 1034253245
       Pawn_Die_5x5_Sheet_3: 844816068407562438
+      Pawn_Die_5x5_Sheet_30: 1559167284
+      Pawn_Die_5x5_Sheet_31: 451474469
+      Pawn_Die_5x5_Sheet_32: 1400145569
+      Pawn_Die_5x5_Sheet_33: -214663107
+      Pawn_Die_5x5_Sheet_34: 204000401
+      Pawn_Die_5x5_Sheet_35: -285324716
+      Pawn_Die_5x5_Sheet_36: 462379167
+      Pawn_Die_5x5_Sheet_37: 288526163
+      Pawn_Die_5x5_Sheet_38: -51917476
+      Pawn_Die_5x5_Sheet_39: -2144199439
       Pawn_Die_5x5_Sheet_4: 5382440957597793545
+      Pawn_Die_5x5_Sheet_40: -98052893
+      Pawn_Die_5x5_Sheet_41: 1751548551
+      Pawn_Die_5x5_Sheet_42: 707775759
+      Pawn_Die_5x5_Sheet_43: 1942686435
+      Pawn_Die_5x5_Sheet_44: -467653356
+      Pawn_Die_5x5_Sheet_45: -1793899406
+      Pawn_Die_5x5_Sheet_46: 1953245066
+      Pawn_Die_5x5_Sheet_47: 1675829641
+      Pawn_Die_5x5_Sheet_48: -1569828279
       Pawn_Die_5x5_Sheet_5: -7095068824416444251
       Pawn_Die_5x5_Sheet_6: -269393427870279791
       Pawn_Die_5x5_Sheet_7: -1543312449591279051

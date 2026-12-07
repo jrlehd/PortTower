@@ -1,0 +1,782 @@
+fileFormatVersion: 2
+guid: 1425b1d5a0184154e9d7fa00e0674123
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4967664375472659150
+    second: RedPortal_5x5_Sheet_0
+  - first:
+      213: 7930203871089651112
+    second: RedPortal_5x5_Sheet_1
+  - first:
+      213: 4045084554388551032
+    second: RedPortal_5x5_Sheet_2
+  - first:
+      213: 5012961345358329996
+    second: RedPortal_5x5_Sheet_3
+  - first:
+      213: -8467361854156312620
+    second: RedPortal_5x5_Sheet_4
+  - first:
+      213: 3794076369810853549
+    second: RedPortal_5x5_Sheet_5
+  - first:
+      213: 1847627158910803961
+    second: RedPortal_5x5_Sheet_6
+  - first:
+      213: 826883551155175266
+    second: RedPortal_5x5_Sheet_7
+  - first:
+      213: 8887158973774972010
+    second: RedPortal_5x5_Sheet_8
+  - first:
+      213: 8744375169996159723
+    second: RedPortal_5x5_Sheet_9
+  - first:
+      213: -3489131742657398445
+    second: RedPortal_5x5_Sheet_10
+  - first:
+      213: -5265428247855592265
+    second: RedPortal_5x5_Sheet_11
+  - first:
+      213: -3930680258565947700
+    second: RedPortal_5x5_Sheet_12
+  - first:
+      213: -7404974651284349424
+    second: RedPortal_5x5_Sheet_13
+  - first:
+      213: 4196188575986296518
+    second: RedPortal_5x5_Sheet_14
+  - first:
+      213: 2794097929724087632
+    second: RedPortal_5x5_Sheet_15
+  - first:
+      213: 6552193222767690332
+    second: RedPortal_5x5_Sheet_16
+  - first:
+      213: -4057175984137041704
+    second: RedPortal_5x5_Sheet_17
+  - first:
+      213: 5355394297814138707
+    second: RedPortal_5x5_Sheet_18
+  - first:
+      213: 8867924368616459574
+    second: RedPortal_5x5_Sheet_19
+  - first:
+      213: -8149588541541051453
+    second: RedPortal_5x5_Sheet_20
+  - first:
+      213: 6961745071642637207
+    second: RedPortal_5x5_Sheet_21
+  - first:
+      213: 7046762037907515911
+    second: RedPortal_5x5_Sheet_22
+  - first:
+      213: -8011273292804490535
+    second: RedPortal_5x5_Sheet_23
+  - first:
+      213: -7507893800620084628
+    second: RedPortal_5x5_Sheet_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RedPortal_5x5_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 828
+        width: 122
+        height: 171
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eca196ffd60b0f440800000000000000
+      internalID: 4967664375472659150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedPortal_5x5_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 829
+        width: 122
+        height: 170
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ade9bc976ebd0e60800000000000000
+      internalID: 7930203871089651112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedPortal_5x5_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 828
+        width: 122
+        height: 171
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 875bfbe68f6032830800000000000000
+      internalID: 4045084554388551032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedPortal_5x5_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 828
+        width: 121
+        height: 171
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c88f8d6a8cd919540800000000000000
+      internalID: 5012961345358329996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedPortal_5x5_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 828
+        width: 122
+        height: 171
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dfe1527143ed7a80800000000000000
+      internalID: -8467361854156312620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedPortal_5x5_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 625
+        width: 122
+        height: 170
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dae87414b5447a430800000000000000
+      internalID: 3794076369810853549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedPortal_5x5_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 625
+        width: 122
+        height: 170
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ff1e34ac1714a910800000000000000
+      internalID: 1847627158910803961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedPortal_5x5_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 625
+        width: 122
+        height: 170
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26fb731753ea97b00800000000000000
+      internalID: 826883551155175266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedPortal_5x5_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 625
+        width: 121
+        height: 170
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a64484e1008855b70800000000000000
+      internalID: 8887158973774972010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedPortal_5x5_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 625
+        width: 122
+        height: 170
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beafd5e23e24a5970800000000000000
+      internalID: 8744375169996159723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedPortal_5x5_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 421
+        width: 122
+        height: 171
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 359bd509a2d149fc0800000000000000
+      internalID: -3489131742657398445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedPortal_5x5_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 421
+        width: 122
+        height: 171
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bc8240f7e07de6b0800000000000000
+      internalID: -5265428247855592265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedPortal_5x5_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 421
+        width: 122
+        height: 171
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cce3986612b6379c0800000000000000
+      internalID: -3930680258565947700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedPortal_5x5_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 421
+        width: 122
+        height: 171
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01e9c63b9ce3c3990800000000000000
+      internalID: -7404974651284349424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedPortal_5x5_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 421
+        width: 121
+        height: 171
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c6273a074bdb3a30800000000000000
+      internalID: 4196188575986296518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedPortal_5x5_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 217
+        width: 122
+        height: 171
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05dcbd86341a6c620800000000000000
+      internalID: 2794097929724087632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedPortal_5x5_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 217
+        width: 123
+        height: 171
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c524ac665011eea50800000000000000
+      internalID: 6552193222767690332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedPortal_5x5_Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 217
+        width: 122
+        height: 171
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d8044230f302b7c0800000000000000
+      internalID: -4057175984137041704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedPortal_5x5_Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 217
+        width: 122
+        height: 171
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35f3d516dbe225a40800000000000000
+      internalID: 5355394297814138707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedPortal_5x5_Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 217
+        width: 121
+        height: 171
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63d0a6e9a32311b70800000000000000
+      internalID: 8867924368616459574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedPortal_5x5_Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 13
+        width: 122
+        height: 171
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c31adb5668d6ee80800000000000000
+      internalID: -8149588541541051453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedPortal_5x5_Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 13
+        width: 122
+        height: 171
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 793f51cf1461d9060800000000000000
+      internalID: 6961745071642637207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedPortal_5x5_Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 13
+        width: 122
+        height: 171
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70a6f26fcb02bc160800000000000000
+      internalID: 7046762037907515911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedPortal_5x5_Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 13
+        width: 122
+        height: 171
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9da70dfb26d32d090800000000000000
+      internalID: -8011273292804490535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RedPortal_5x5_Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 13
+        width: 122
+        height: 171
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c62beaaed5a9ec790800000000000000
+      internalID: -7507893800620084628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 73182f067c4101542a5a51d53eb3a5ab
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      RedPortal_5x5_Sheet_0: 4967664375472659150
+      RedPortal_5x5_Sheet_1: 7930203871089651112
+      RedPortal_5x5_Sheet_10: -3489131742657398445
+      RedPortal_5x5_Sheet_11: -5265428247855592265
+      RedPortal_5x5_Sheet_12: -3930680258565947700
+      RedPortal_5x5_Sheet_13: -7404974651284349424
+      RedPortal_5x5_Sheet_14: 4196188575986296518
+      RedPortal_5x5_Sheet_15: 2794097929724087632
+      RedPortal_5x5_Sheet_16: 6552193222767690332
+      RedPortal_5x5_Sheet_17: -4057175984137041704
+      RedPortal_5x5_Sheet_18: 5355394297814138707
+      RedPortal_5x5_Sheet_19: 8867924368616459574
+      RedPortal_5x5_Sheet_2: 4045084554388551032
+      RedPortal_5x5_Sheet_20: -8149588541541051453
+      RedPortal_5x5_Sheet_21: 6961745071642637207
+      RedPortal_5x5_Sheet_22: 7046762037907515911
+      RedPortal_5x5_Sheet_23: -8011273292804490535
+      RedPortal_5x5_Sheet_24: -7507893800620084628
+      RedPortal_5x5_Sheet_3: 5012961345358329996
+      RedPortal_5x5_Sheet_4: -8467361854156312620
+      RedPortal_5x5_Sheet_5: 3794076369810853549
+      RedPortal_5x5_Sheet_6: 1847627158910803961
+      RedPortal_5x5_Sheet_7: 826883551155175266
+      RedPortal_5x5_Sheet_8: 8887158973774972010
+      RedPortal_5x5_Sheet_9: 8744375169996159723
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

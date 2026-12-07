@@ -37,6 +37,14 @@
     color: rgb(220, 235, 255);
 }
 
+.hud-gold-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 6px;
+    background-image: url("/Assets/Art/UI/Gold_Coin.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
 .hud-gold {
     color: rgb(255, 215, 0);
 }
@@ -74,27 +82,45 @@
 }
 
 .skill-box {
-    width: 78px;
-    height: 54px;
-    justify-content: center;
+    width: 72px;
+    height: 72px;
+    justify-content: flex-end;
     align-items: center;
-    background-color: rgba(18, 24, 34, 0.88);
+    padding-bottom: 5px;
+    background-color: rgba(18, 24, 34, 0.9);
+    -unity-background-scale-mode: scale-to-fit;
     margin: 0 8px;
     border-radius: 10px;
     border-width: 2px;
     border-color: rgba(110, 200, 255, 0.65);
 }
 
+#SkillQBox {
+    background-image: url("/Assets/Art/UI/Skill_UI_Icons_Sheet.png#Skill_UI_Icons_Sheet_0");
+}
+
+#SkillSpaceBox {
+    background-image: url("/Assets/Art/UI/Skill_UI_Icons_Sheet.png#Skill_UI_Icons_Sheet_1");
+}
+
+#SkillEBox {
+    background-image: url("/Assets/Art/UI/Skill_UI_Icons_Sheet.png#Skill_UI_Icons_Sheet_2");
+}
+
 .skill-box:hover {
     border-color: rgb(255, 220, 100);
-    background-color: rgba(32, 46, 68, 0.95);
+    scale: 1.06 1.06;
 }
 
 .skill-text {
-    color: rgb(225, 242, 255);
-    font-size: 13px;
+    color: rgb(255, 250, 230);
+    font-size: 12px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 1);
+    background-color: rgba(10, 14, 22, 0.68);
+    padding: 1px 5px;
+    border-radius: 4px;
 }
 
 .overlay-panel {
@@ -287,25 +313,47 @@
 }
 
 .augment-card {
-    width: 190px;
-    height: 220px;
+    width: 205px;
+    height: 270px;
     margin: 0 10px;
-    padding: 16px;
-    background-color: rgb(40, 50, 72);
-    border-radius: 12px;
-    border-width: 2px;
-    border-color: rgb(255, 200, 80);
-    justify-content: center;
+    padding: 147px 16px 18px 16px;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("/Assets/Art/UI/Augment_Cards_Sheet.png#Augment_Cards_Sheet_0");
+    -unity-background-scale-mode: stretch-to-fill;
+    border-width: 0;
+    justify-content: flex-start;
     align-items: center;
+    -unity-text-align: upper-center;
     white-space: normal;
-    color: rgb(255, 255, 255);
-    font-size: 16px;
+    color: rgb(255, 248, 230);
+    font-size: 13px;
     -unity-font-style: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.95);
 }
 
 .augment-card:hover {
-    background-color: rgb(60, 78, 112);
-    border-color: rgb(255, 230, 130);
+    scale: 1.05 1.05;
+}
+
+.augment-card-art {
+    position: absolute;
+    top: 32px;
+    left: 38px;
+    width: 129px;
+    height: 94px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.augment-art-0 {
+    background-image: url("/Assets/Art/UI/Augment_Cards_Sheet.png#Augment_Cards_Sheet_1");
+}
+
+.augment-art-1 {
+    background-image: url("/Assets/Art/UI/Augment_Cards_Sheet.png#Augment_Cards_Sheet_2");
+}
+
+.augment-art-2 {
+    background-image: url("/Assets/Art/UI/Augment_Cards_Sheet.png#Augment_Cards_Sheet_4");
 }
 
 .tower-btn-locked {
@@ -436,29 +484,6 @@
     -unity-text-align: middle-center;
 }
 
-.minimap-frame {
-    width: 168px;
-    height: 105px;
-    margin-right: 10px;
-    padding: 3px;
-    background-color: rgba(15, 20, 30, 0.9);
-    border-width: 2px;
-    border-color: rgba(255, 215, 130, 0.7);
-    border-radius: 8px;
-    opacity: 0.45;
-}
-
-.minimap-frame:hover {
-    opacity: 1;
-}
-
-.minimap-display {
-    width: 100%;
-    height: 100%;
-    border-radius: 4px;
-    background-color: rgb(20, 28, 40);
-}
-
 .radial-overlay {
     position: absolute;
     left: 0;
@@ -490,20 +515,51 @@
 
 .radial-node-btn {
     position: absolute;
-    width: 78px;
-    height: 62px;
-    font-size: 13px;
+    width: 76px;
+    height: 76px;
+    padding-top: 38px;
+    font-size: 12px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 1);
     color: rgb(255, 255, 255);
-    background-color: rgba(34, 46, 68, 0.95);
+    background-color: rgba(24, 32, 48, 0.92);
+    -unity-background-scale-mode: scale-to-fit;
     border-width: 2px;
     border-color: rgb(135, 175, 235);
-    border-radius: 14px;
+    border-radius: 38px;
+}
+
+#TowerBtn0 {
+    background-image: url("/Assets/Art/UI/Tower_UI_Icons_Sheet.png#Tower_UI_Icons_Sheet_0");
+}
+
+#TowerBtn1 {
+    background-image: url("/Assets/Art/UI/Tower_UI_Icons_Sheet.png#Tower_UI_Icons_Sheet_1");
+}
+
+#TowerBtn2 {
+    background-image: url("/Assets/Art/UI/Tower_UI_Icons_Sheet.png#Tower_UI_Icons_Sheet_2");
+}
+
+#TowerBtn3 {
+    background-image: url("/Assets/Art/UI/Tower_UI_Icons_Sheet.png#Tower_UI_Icons_Sheet_3");
+}
+
+#UpgradeTowerButton {
+    background-image: url("/Assets/Art/UI/Tower_UI_Icons_Sheet.png#Tower_UI_Icons_Sheet_4");
+}
+
+#RelocateButton {
+    background-image: url("/Assets/Art/UI/Tower_UI_Icons_Sheet.png#Tower_UI_Icons_Sheet_5");
+}
+
+#DemolishButton {
+    background-image: url("/Assets/Art/UI/Tower_UI_Icons_Sheet.png#Tower_UI_Icons_Sheet_6");
 }
 
 .radial-node-btn:hover {
-    background-color: rgb(52, 74, 110);
+    scale: 1.08 1.08;
     border-color: rgb(255, 215, 110);
 }
 

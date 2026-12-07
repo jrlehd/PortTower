@@ -4,11 +4,13 @@ using UnityEngine;
 public class KnightTower : TowerBase
 {
     public GameObject bulletPrefab;
+    Animator anim;
 
     void Start()
     {
         attackInterval = 0.15f;
         attackDamage = 1;
+        anim = GetComponent<Animator>();
     }
 
     //고속 단일 연사
@@ -17,6 +19,11 @@ public class KnightTower : TowerBase
         if (currentTarget == null)
         {
             return;
+        }
+
+        if (anim != null)
+        {
+            anim.SetTrigger("Attack");
         }
 
         if (bulletPrefab != null)

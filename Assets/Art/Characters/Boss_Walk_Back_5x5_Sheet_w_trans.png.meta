@@ -1,0 +1,780 @@
+fileFormatVersion: 2
+guid: e72d8b01f38c4354ab049c977c2b4098
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 28147751482416092
+    second: Boss_Walk_Back_5x5_Sheet_w_trans_0
+  - first:
+      213: -1199517898694878586
+    second: Boss_Walk_Back_5x5_Sheet_w_trans_1
+  - first:
+      213: -933058816512829564
+    second: Boss_Walk_Back_5x5_Sheet_w_trans_2
+  - first:
+      213: 8209190944343547823
+    second: Boss_Walk_Back_5x5_Sheet_w_trans_3
+  - first:
+      213: -2027863092266599706
+    second: Boss_Walk_Back_5x5_Sheet_w_trans_4
+  - first:
+      213: -311401404776701558
+    second: Boss_Walk_Back_5x5_Sheet_w_trans_5
+  - first:
+      213: 4482618573245331465
+    second: Boss_Walk_Back_5x5_Sheet_w_trans_6
+  - first:
+      213: -3610242034117847132
+    second: Boss_Walk_Back_5x5_Sheet_w_trans_7
+  - first:
+      213: -8855644788304597557
+    second: Boss_Walk_Back_5x5_Sheet_w_trans_8
+  - first:
+      213: -3344687326271666316
+    second: Boss_Walk_Back_5x5_Sheet_w_trans_9
+  - first:
+      213: 5036954474393783307
+    second: Boss_Walk_Back_5x5_Sheet_w_trans_10
+  - first:
+      213: -401698825645999345
+    second: Boss_Walk_Back_5x5_Sheet_w_trans_11
+  - first:
+      213: -5109274469138780254
+    second: Boss_Walk_Back_5x5_Sheet_w_trans_12
+  - first:
+      213: 5575113502330695361
+    second: Boss_Walk_Back_5x5_Sheet_w_trans_13
+  - first:
+      213: -6799329034219003147
+    second: Boss_Walk_Back_5x5_Sheet_w_trans_14
+  - first:
+      213: 7789767419845488445
+    second: Boss_Walk_Back_5x5_Sheet_w_trans_15
+  - first:
+      213: 2484011240527822544
+    second: Boss_Walk_Back_5x5_Sheet_w_trans_16
+  - first:
+      213: -3980007562201705055
+    second: Boss_Walk_Back_5x5_Sheet_w_trans_17
+  - first:
+      213: -3751657080225937180
+    second: Boss_Walk_Back_5x5_Sheet_w_trans_18
+  - first:
+      213: -891294749875336637
+    second: Boss_Walk_Back_5x5_Sheet_w_trans_19
+  - first:
+      213: -7888492184532526375
+    second: Boss_Walk_Back_5x5_Sheet_w_trans_20
+  - first:
+      213: 7279179852958730745
+    second: Boss_Walk_Back_5x5_Sheet_w_trans_21
+  - first:
+      213: -6174598866353851860
+    second: Boss_Walk_Back_5x5_Sheet_w_trans_22
+  - first:
+      213: -457041277490156366
+    second: Boss_Walk_Back_5x5_Sheet_w_trans_23
+  - first:
+      213: 2546002525003203255
+    second: Boss_Walk_Back_5x5_Sheet_w_trans_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Boss_Walk_Back_5x5_Sheet_w_trans_0
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 1057
+        width: 148
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdbd5581b30046000800000000000000
+      internalID: 28147751482416092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Walk_Back_5x5_Sheet_w_trans_1
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 1057
+        width: 148
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68a919293d47a5fe0800000000000000
+      internalID: -1199517898694878586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Walk_Back_5x5_Sheet_w_trans_2
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 1057
+        width: 149
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 487d43f23fb1d03f0800000000000000
+      internalID: -933058816512829564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Walk_Back_5x5_Sheet_w_trans_3
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 1061
+        width: 148
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faf53f27ba7ece170800000000000000
+      internalID: 8209190944343547823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Walk_Back_5x5_Sheet_w_trans_4
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 1057
+        width: 148
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eaf25cf2459bd3e0800000000000000
+      internalID: -2027863092266599706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Walk_Back_5x5_Sheet_w_trans_5
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 801
+        width: 148
+        height: 191
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a812abd721eadabf0800000000000000
+      internalID: -311401404776701558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Walk_Back_5x5_Sheet_w_trans_6
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 808
+        width: 147
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9083bd9a7d5753e30800000000000000
+      internalID: 4482618573245331465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Walk_Back_5x5_Sheet_w_trans_7
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 802
+        width: 148
+        height: 190
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a7d8337ff7d5edc0800000000000000
+      internalID: -3610242034117847132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Walk_Back_5x5_Sheet_w_trans_8
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 804
+        width: 148
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcda018fbfd6a1580800000000000000
+      internalID: -8855644788304597557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Walk_Back_5x5_Sheet_w_trans_9
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 807
+        width: 148
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47783d009984591d0800000000000000
+      internalID: -3344687326271666316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Walk_Back_5x5_Sheet_w_trans_10
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 547
+        width: 147
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0c4e04586bd6e540800000000000000
+      internalID: 5036954474393783307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Walk_Back_5x5_Sheet_w_trans_11
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 548
+        width: 148
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0bbdaedb01ec6af0800000000000000
+      internalID: -401698825645999345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Walk_Back_5x5_Sheet_w_trans_12
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 550
+        width: 147
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2afa20fb0f53819b0800000000000000
+      internalID: -5109274469138780254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Walk_Back_5x5_Sheet_w_trans_13
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 547
+        width: 147
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cea7e03138ce5d40800000000000000
+      internalID: 5575113502330695361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Walk_Back_5x5_Sheet_w_trans_14
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 546
+        width: 151
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f2606c844ee3a1a0800000000000000
+      internalID: -6799329034219003147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Walk_Back_5x5_Sheet_w_trans_15
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 291
+        width: 151
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3f2dc64230da1c60800000000000000
+      internalID: 7789767419845488445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Walk_Back_5x5_Sheet_w_trans_16
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 291
+        width: 152
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0defcb9ff0bf87220800000000000000
+      internalID: 2484011240527822544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Walk_Back_5x5_Sheet_w_trans_17
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 295
+        width: 151
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a5599b853c24c8c0800000000000000
+      internalID: -3980007562201705055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Walk_Back_5x5_Sheet_w_trans_18
+      rect:
+        serializedVersion: 2
+        x: 829
+        y: 296
+        width: 152
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e8cd0e33cf6febc0800000000000000
+      internalID: -3751657080225937180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Walk_Back_5x5_Sheet_w_trans_19
+      rect:
+        serializedVersion: 2
+        x: 1081
+        y: 291
+        width: 156
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34a8283b52c71a3f0800000000000000
+      internalID: -891294749875336637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Walk_Back_5x5_Sheet_w_trans_20
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 36
+        width: 151
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9da5e773722768290800000000000000
+      internalID: -7888492184532526375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Walk_Back_5x5_Sheet_w_trans_21
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 36
+        width: 155
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f909cf6287d40560800000000000000
+      internalID: 7279179852958730745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Walk_Back_5x5_Sheet_w_trans_22
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 36
+        width: 155
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c22f274ab0b6f4aa0800000000000000
+      internalID: -6174598866353851860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Walk_Back_5x5_Sheet_w_trans_23
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 36
+        width: 157
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bc228f216348a9f0800000000000000
+      internalID: -457041277490156366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Walk_Back_5x5_Sheet_w_trans_24
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 35
+        width: 157
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b24014aec7355320800000000000000
+      internalID: 2546002525003203255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Boss_Walk_Back_5x5_Sheet_w_trans_0: 28147751482416092
+      Boss_Walk_Back_5x5_Sheet_w_trans_1: -1199517898694878586
+      Boss_Walk_Back_5x5_Sheet_w_trans_10: 5036954474393783307
+      Boss_Walk_Back_5x5_Sheet_w_trans_11: -401698825645999345
+      Boss_Walk_Back_5x5_Sheet_w_trans_12: -5109274469138780254
+      Boss_Walk_Back_5x5_Sheet_w_trans_13: 5575113502330695361
+      Boss_Walk_Back_5x5_Sheet_w_trans_14: -6799329034219003147
+      Boss_Walk_Back_5x5_Sheet_w_trans_15: 7789767419845488445
+      Boss_Walk_Back_5x5_Sheet_w_trans_16: 2484011240527822544
+      Boss_Walk_Back_5x5_Sheet_w_trans_17: -3980007562201705055
+      Boss_Walk_Back_5x5_Sheet_w_trans_18: -3751657080225937180
+      Boss_Walk_Back_5x5_Sheet_w_trans_19: -891294749875336637
+      Boss_Walk_Back_5x5_Sheet_w_trans_2: -933058816512829564
+      Boss_Walk_Back_5x5_Sheet_w_trans_20: -7888492184532526375
+      Boss_Walk_Back_5x5_Sheet_w_trans_21: 7279179852958730745
+      Boss_Walk_Back_5x5_Sheet_w_trans_22: -6174598866353851860
+      Boss_Walk_Back_5x5_Sheet_w_trans_23: -457041277490156366
+      Boss_Walk_Back_5x5_Sheet_w_trans_24: 2546002525003203255
+      Boss_Walk_Back_5x5_Sheet_w_trans_3: 8209190944343547823
+      Boss_Walk_Back_5x5_Sheet_w_trans_4: -2027863092266599706
+      Boss_Walk_Back_5x5_Sheet_w_trans_5: -311401404776701558
+      Boss_Walk_Back_5x5_Sheet_w_trans_6: 4482618573245331465
+      Boss_Walk_Back_5x5_Sheet_w_trans_7: -3610242034117847132
+      Boss_Walk_Back_5x5_Sheet_w_trans_8: -8855644788304597557
+      Boss_Walk_Back_5x5_Sheet_w_trans_9: -3344687326271666316
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

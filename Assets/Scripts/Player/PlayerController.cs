@@ -28,6 +28,7 @@ public class PlayerController : MonoBehaviour
     SpriteRenderer sr;
     Vector2 moveInput;
     Vector2 targetPos;
+    Vector2 attackAimDir = Vector2.right;
     bool isMovingToTarget;
     bool isWaitingHit;
     float attackTimer;
@@ -46,8 +47,12 @@ public class PlayerController : MonoBehaviour
         if (iaa != null)
         {
             playerMap = iaa.FindActionMap("Player");
-            moveAction = playerMap.FindAction("Move");
-            attackAction = playerMap.FindAction("Attack");
+            if (playerMap != null)
+            {
+                playerMap.Enable();
+                moveAction = playerMap.FindAction("Move");
+                attackAction = playerMap.FindAction("Attack");
+            }
         }
         if (towerBuilder == null)
         {
@@ -107,7 +112,7 @@ public class PlayerController : MonoBehaviour
             anim.SetBool("isMoving", moving);
         }
 
-        if (sr != null)
+        if (sr != null && isWaitingHit == false)
         {
             if (moveInput.x < -0.01f)
             {
@@ -248,9 +253,22 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    //기본 공격 시작 (애니메이션 먼저 재생)
+    //기본 공격 시작 (마우스 방향 바라보고 애니메이션 재생)
     void PerformAttack()
     {
+        attackAimDir = GetAimDirectionToMouse();
+        if (sr != null)
+        {
+            if (attackAimDir.x < -0.01f)
+            {
+                sr.flipX = true;
+            }
+            else if (attackAimDir.x > 0.01f)
+            {
+                sr.flipX = false;
+            }
+        }
+
         if (anim != null)
         {
             anim.SetTrigger("Attack");
@@ -258,6 +276,21 @@ public class PlayerController : MonoBehaviour
 
         isWaitingHit = true;
         hitDelayTimer = attackHitDelay;
+    }
+
+    //마우스 커서 방향 반환 (마우스 없으면 현재 바라보는 방향)
+    Vector2 GetAimDirectionToMouse()
+    {
+        if (Mouse.current != null && Camera.main != null)
+        {
+            Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+            Vector2 dir = (Vector2)mouseWorldPos - (Vector2)transform.position;
+            if (dir.sqrMagnitude > 0.0001f)
+            {
+                return dir.normalized;
+            }
+        }
+        return GetFacingDirection();
     }
 
     //공격 선딜레이 후 실제 타격 판정
@@ -298,7 +331,7 @@ public class PlayerController : MonoBehaviour
         List<Collider2D> hits = new List<Collider2D>();
         Physics2D.OverlapCircle(transform.position, attackRange, new ContactFilter2D().NoFilter(), hits);
 
-        Vector2 facingDir = GetFacingDirection();
+        Vector2 facingDir = attackAimDir.sqrMagnitude > 0.0001f ? attackAimDir : GetFacingDirection();
         float halfAngle = attackAngle * 0.5f;
 
         for (int i = 0; i < hits.Count; i++)
@@ -320,7 +353,7 @@ public class PlayerController : MonoBehaviour
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
-        Vector2 facingDir = GetFacingDirection();
+        Vector2 facingDir = attackAimDir.sqrMagnitude > 0.0001f ? attackAimDir : GetFacingDirection();
         float halfAngle = attackAngle * 0.5f;
         Vector3 leftRay = Quaternion.Euler(0f, 0f, halfAngle) * facingDir * attackRange;
         Vector3 rightRay = Quaternion.Euler(0f, 0f, -halfAngle) * facingDir * attackRange;

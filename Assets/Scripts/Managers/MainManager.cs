@@ -80,6 +80,10 @@ public class MainManager : MonoBehaviour
         isGameClear = false;
         pendingNextSceneName = "";
         currentStage = 1;
+        if (SceneManager.GetActiveScene().name == "Stage2_Desert")
+        {
+            currentStage = 2;
+        }
         currentWave = 1;
         currentGold = startingGold;
         remainingEnemies = 0;
@@ -136,7 +140,14 @@ public class MainManager : MonoBehaviour
         savedTowerCells.Clear();
         savedTowerIds.Clear();
         savedTowerLevels.Clear();
-        SceneManager.LoadScene("Stage1_Grass");
+        if (Application.CanStreamedLevelBeLoaded("MapSelectScene") == true)
+        {
+            SceneManager.LoadScene("MapSelectScene");
+        }
+        else
+        {
+            SceneManager.LoadScene("Stage1_Grass");
+        }
     }
 
     //타이틀에서 이어하기
@@ -281,8 +292,9 @@ public class MainManager : MonoBehaviour
     {
         currentStage++;
         currentWave = 1;
-        currentGold = 0;
+        currentGold = startingGold;
         isStageCleared = false;
+        SaveManager.SaveStage(currentStage);
         Debug.Log($"스테이지 {currentStage} 진입!");
     }
 

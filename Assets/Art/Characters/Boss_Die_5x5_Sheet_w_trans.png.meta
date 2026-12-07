@@ -1,0 +1,938 @@
+fileFormatVersion: 2
+guid: 15fd5db2f1e7d494bba9ed8536b9ae94
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 455000292679380328
+    second: Boss_Die_5x5_Sheet_w_trans_0
+  - first:
+      213: -4538217561263576975
+    second: Boss_Die_5x5_Sheet_w_trans_1
+  - first:
+      213: 3616153761052612467
+    second: Boss_Die_5x5_Sheet_w_trans_2
+  - first:
+      213: 8461981479671597645
+    second: Boss_Die_5x5_Sheet_w_trans_3
+  - first:
+      213: 4354975474667437011
+    second: Boss_Die_5x5_Sheet_w_trans_4
+  - first:
+      213: -1503483735387104593
+    second: Boss_Die_5x5_Sheet_w_trans_5
+  - first:
+      213: -5200829311583857562
+    second: Boss_Die_5x5_Sheet_w_trans_6
+  - first:
+      213: 5304670536102377357
+    second: Boss_Die_5x5_Sheet_w_trans_7
+  - first:
+      213: -8445526852047982946
+    second: Boss_Die_5x5_Sheet_w_trans_8
+  - first:
+      213: 5341596854791139150
+    second: Boss_Die_5x5_Sheet_w_trans_9
+  - first:
+      213: 4361934145049145721
+    second: Boss_Die_5x5_Sheet_w_trans_10
+  - first:
+      213: -3776713435486060953
+    second: Boss_Die_5x5_Sheet_w_trans_11
+  - first:
+      213: -8836015749957965976
+    second: Boss_Die_5x5_Sheet_w_trans_12
+  - first:
+      213: 5815539465234452573
+    second: Boss_Die_5x5_Sheet_w_trans_13
+  - first:
+      213: 5843071975194272928
+    second: Boss_Die_5x5_Sheet_w_trans_14
+  - first:
+      213: 8511246026779512307
+    second: Boss_Die_5x5_Sheet_w_trans_15
+  - first:
+      213: -2506825693616155456
+    second: Boss_Die_5x5_Sheet_w_trans_16
+  - first:
+      213: -9191222790440993328
+    second: Boss_Die_5x5_Sheet_w_trans_17
+  - first:
+      213: -7169194161369898269
+    second: Boss_Die_5x5_Sheet_w_trans_18
+  - first:
+      213: -8222135637284297925
+    second: Boss_Die_5x5_Sheet_w_trans_19
+  - first:
+      213: 5434331729623307032
+    second: Boss_Die_5x5_Sheet_w_trans_20
+  - first:
+      213: 3372617248011481279
+    second: Boss_Die_5x5_Sheet_w_trans_21
+  - first:
+      213: -2422633505970803739
+    second: Boss_Die_5x5_Sheet_w_trans_22
+  - first:
+      213: -2351026239136532312
+    second: Boss_Die_5x5_Sheet_w_trans_23
+  - first:
+      213: 2775225948546808654
+    second: Boss_Die_5x5_Sheet_w_trans_24
+  - first:
+      213: 4763476960379339264
+    second: Boss_Die_5x5_Sheet_w_trans_25
+  - first:
+      213: -6286759801319344355
+    second: Boss_Die_5x5_Sheet_w_trans_26
+  - first:
+      213: 2943926488405824974
+    second: Boss_Die_5x5_Sheet_w_trans_27
+  - first:
+      213: -5224966414247244360
+    second: Boss_Die_5x5_Sheet_w_trans_28
+  - first:
+      213: -1752661514907398233
+    second: Boss_Die_5x5_Sheet_w_trans_29
+  - first:
+      213: -6799128897642148471
+    second: Boss_Die_5x5_Sheet_w_trans_30
+  - first:
+      213: 5028754415157638174
+    second: Boss_Die_5x5_Sheet_w_trans_31
+  - first:
+      213: 7679201646656080009
+    second: Boss_Die_5x5_Sheet_w_trans_32
+  - first:
+      213: 5494612309752027640
+    second: Boss_Die_5x5_Sheet_w_trans_33
+  - first:
+      213: -4132739362222477425
+    second: Boss_Die_5x5_Sheet_w_trans_34
+  - first:
+      213: 3284439594917542898
+    second: Boss_Die_5x5_Sheet_w_trans_35
+  - first:
+      213: -3569770952226019700
+    second: Boss_Die_5x5_Sheet_w_trans_36
+  - first:
+      213: -1802769706659941149
+    second: Boss_Die_5x5_Sheet_w_trans_37
+  - first:
+      213: 5672351358607510634
+    second: Boss_Die_5x5_Sheet_w_trans_38
+  - first:
+      213: -7855431605628583329
+    second: Boss_Die_5x5_Sheet_w_trans_39
+  - first:
+      213: -5158026590392944315
+    second: Boss_Die_5x5_Sheet_w_trans_40
+  - first:
+      213: -2040023491614024003
+    second: Boss_Die_5x5_Sheet_w_trans_41
+  - first:
+      213: 7662512239624252378
+    second: Boss_Die_5x5_Sheet_w_trans_42
+  - first:
+      213: -9118053497345644112
+    second: Boss_Die_5x5_Sheet_w_trans_43
+  - first:
+      213: -4828346420098595314
+    second: Boss_Die_5x5_Sheet_w_trans_44
+  - first:
+      213: -652997994314319264
+    second: Boss_Die_5x5_Sheet_w_trans_45
+  - first:
+      213: -4825193477162394850
+    second: Boss_Die_5x5_Sheet_w_trans_46
+  - first:
+      213: 8243403870522241092
+    second: Boss_Die_5x5_Sheet_w_trans_47
+  - first:
+      213: 6324766132324653679
+    second: Boss_Die_5x5_Sheet_w_trans_48
+  - first:
+      213: 739710620350323821
+    second: Boss_Die_5x5_Sheet_w_trans_49
+  - first:
+      213: -5416571061471029995
+    second: Boss_Die_5x5_Sheet_w_trans_50
+  - first:
+      213: -7393449650769389452
+    second: Boss_Die_5x5_Sheet_w_trans_51
+  - first:
+      213: -7001036967087040091
+    second: Boss_Die_5x5_Sheet_w_trans_52
+  - first:
+      213: 5870954367218299294
+    second: Boss_Die_5x5_Sheet_w_trans_53
+  - first:
+      213: -8927431296133289642
+    second: Boss_Die_5x5_Sheet_w_trans_54
+  - first:
+      213: -3393488331378799911
+    second: Boss_Die_5x5_Sheet_w_trans_55
+  - first:
+      213: -5492404515681489951
+    second: Boss_Die_5x5_Sheet_w_trans_56
+  - first:
+      213: -7143411953169439620
+    second: Boss_Die_5x5_Sheet_w_trans_57
+  - first:
+      213: 6707738456992819731
+    second: Boss_Die_5x5_Sheet_w_trans_58
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_0
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 1095
+        width: 87
+        height: 106
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86d6ad10b5c705600800000000000000
+      internalID: 455000292679380328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_1
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 1095
+        width: 104
+        height: 106
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 178e17b2c230501c0800000000000000
+      internalID: -4538217561263576975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_2
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 1095
+        width: 106
+        height: 106
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 377dbbcbfa82f2230800000000000000
+      internalID: 3616153761052612467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_3
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 1095
+        width: 125
+        height: 97
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4a82cf725ffe6570800000000000000
+      internalID: 8461981479671597645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_4
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 1095
+        width: 130
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3db371dde1bff6c30800000000000000
+      internalID: 4354975474667437011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_5
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 841
+        width: 123
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faa9caa228d822be0800000000000000
+      internalID: -1503483735387104593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_6
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 841
+        width: 119
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 664da99db41f2d7b0800000000000000
+      internalID: -5200829311583857562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_7
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 841
+        width: 120
+        height: 115
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d87fcda4fb9fd9940800000000000000
+      internalID: 5304670536102377357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_8
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 841
+        width: 139
+        height: 75
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9e28aa03167bca80800000000000000
+      internalID: -8445526852047982946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_9
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 75
+        width: 90
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4f6b27d90a212a40800000000000000
+      internalID: 5341596854791139150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_10
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 836
+        width: 148
+        height: 68
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9713d419ef3b88c30800000000000000
+      internalID: 4361934145049145721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_11
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 76
+        width: 84
+        height: 105
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76e786be32b669bc0800000000000000
+      internalID: -3776713435486060953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_12
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 579
+        width: 135
+        height: 73
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 867aff99d7a206580800000000000000
+      internalID: -8836015749957965976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_13
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 579
+        width: 135
+        height: 105
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d509092e452f4b050800000000000000
+      internalID: 5815539465234452573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_14
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 75
+        width: 103
+        height: 98
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a4ae76e003c61150800000000000000
+      internalID: 5843071975194272928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_15
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 583
+        width: 141
+        height: 105
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fdc526ba250e1670800000000000000
+      internalID: 8511246026779512307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_16
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 582
+        width: 142
+        height: 65
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c4df2a3057f53dd0800000000000000
+      internalID: -2506825693616155456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_17
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 582
+        width: 142
+        height: 65
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dd3a4cb197327080800000000000000
+      internalID: -9191222790440993328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_18
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 333
+        width: 146
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e22ebde4e7e18c90800000000000000
+      internalID: -7169194161369898269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_19
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 329
+        width: 145
+        height: 111
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b33e69c533b15ed80800000000000000
+      internalID: -8222135637284297925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_20
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 80
+        width: 73
+        height: 92
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 813d4df6aef9a6b40800000000000000
+      internalID: 5434331729623307032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_21
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 78
+        width: 51
+        height: 87
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb07417a481fdce20800000000000000
+      internalID: 3372617248011481279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_23
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 330
+        width: 126
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a8f4ae771a7f5fd0800000000000000
+      internalID: -2351026239136532312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_24
+      rect:
+        serializedVersion: 2
+        x: 827
+        y: 333
+        width: 145
+        height: 113
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4b3492eb45938620800000000000000
+      internalID: 2775225948546808654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_31
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 334
+        width: 149
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e14f5224f79b9c540800000000000000
+      internalID: 5028754415157638174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_5x5_Sheet_w_trans_53
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 101
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e91339e24e1d97150800000000000000
+      internalID: 5870954367218299294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 681e2de13c5b49c4fbde687008194d2b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Boss_Die_5x5_Sheet_w_trans_0: 455000292679380328
+      Boss_Die_5x5_Sheet_w_trans_1: -4538217561263576975
+      Boss_Die_5x5_Sheet_w_trans_10: 4361934145049145721
+      Boss_Die_5x5_Sheet_w_trans_11: -3776713435486060953
+      Boss_Die_5x5_Sheet_w_trans_12: -8836015749957965976
+      Boss_Die_5x5_Sheet_w_trans_13: 5815539465234452573
+      Boss_Die_5x5_Sheet_w_trans_14: 5843071975194272928
+      Boss_Die_5x5_Sheet_w_trans_15: 8511246026779512307
+      Boss_Die_5x5_Sheet_w_trans_16: -2506825693616155456
+      Boss_Die_5x5_Sheet_w_trans_17: -9191222790440993328
+      Boss_Die_5x5_Sheet_w_trans_18: -7169194161369898269
+      Boss_Die_5x5_Sheet_w_trans_19: -8222135637284297925
+      Boss_Die_5x5_Sheet_w_trans_2: 3616153761052612467
+      Boss_Die_5x5_Sheet_w_trans_20: 5434331729623307032
+      Boss_Die_5x5_Sheet_w_trans_21: 3372617248011481279
+      Boss_Die_5x5_Sheet_w_trans_22: -2422633505970803739
+      Boss_Die_5x5_Sheet_w_trans_23: -2351026239136532312
+      Boss_Die_5x5_Sheet_w_trans_24: 2775225948546808654
+      Boss_Die_5x5_Sheet_w_trans_25: 4763476960379339264
+      Boss_Die_5x5_Sheet_w_trans_26: -6286759801319344355
+      Boss_Die_5x5_Sheet_w_trans_27: 2943926488405824974
+      Boss_Die_5x5_Sheet_w_trans_28: -5224966414247244360
+      Boss_Die_5x5_Sheet_w_trans_29: -1752661514907398233
+      Boss_Die_5x5_Sheet_w_trans_3: 8461981479671597645
+      Boss_Die_5x5_Sheet_w_trans_30: -6799128897642148471
+      Boss_Die_5x5_Sheet_w_trans_31: 5028754415157638174
+      Boss_Die_5x5_Sheet_w_trans_32: 7679201646656080009
+      Boss_Die_5x5_Sheet_w_trans_33: 5494612309752027640
+      Boss_Die_5x5_Sheet_w_trans_34: -4132739362222477425
+      Boss_Die_5x5_Sheet_w_trans_35: 3284439594917542898
+      Boss_Die_5x5_Sheet_w_trans_36: -3569770952226019700
+      Boss_Die_5x5_Sheet_w_trans_37: -1802769706659941149
+      Boss_Die_5x5_Sheet_w_trans_38: 5672351358607510634
+      Boss_Die_5x5_Sheet_w_trans_39: -7855431605628583329
+      Boss_Die_5x5_Sheet_w_trans_4: 4354975474667437011
+      Boss_Die_5x5_Sheet_w_trans_40: -5158026590392944315
+      Boss_Die_5x5_Sheet_w_trans_41: -2040023491614024003
+      Boss_Die_5x5_Sheet_w_trans_42: 7662512239624252378
+      Boss_Die_5x5_Sheet_w_trans_43: -9118053497345644112
+      Boss_Die_5x5_Sheet_w_trans_44: -4828346420098595314
+      Boss_Die_5x5_Sheet_w_trans_45: -652997994314319264
+      Boss_Die_5x5_Sheet_w_trans_46: -4825193477162394850
+      Boss_Die_5x5_Sheet_w_trans_47: 8243403870522241092
+      Boss_Die_5x5_Sheet_w_trans_48: 6324766132324653679
+      Boss_Die_5x5_Sheet_w_trans_49: 739710620350323821
+      Boss_Die_5x5_Sheet_w_trans_5: -1503483735387104593
+      Boss_Die_5x5_Sheet_w_trans_50: -5416571061471029995
+      Boss_Die_5x5_Sheet_w_trans_51: -7393449650769389452
+      Boss_Die_5x5_Sheet_w_trans_52: -7001036967087040091
+      Boss_Die_5x5_Sheet_w_trans_53: 5870954367218299294
+      Boss_Die_5x5_Sheet_w_trans_54: -8927431296133289642
+      Boss_Die_5x5_Sheet_w_trans_55: -3393488331378799911
+      Boss_Die_5x5_Sheet_w_trans_56: -5492404515681489951
+      Boss_Die_5x5_Sheet_w_trans_57: -7143411953169439620
+      Boss_Die_5x5_Sheet_w_trans_58: 6707738456992819731
+      Boss_Die_5x5_Sheet_w_trans_6: -5200829311583857562
+      Boss_Die_5x5_Sheet_w_trans_7: 5304670536102377357
+      Boss_Die_5x5_Sheet_w_trans_8: -8445526852047982946
+      Boss_Die_5x5_Sheet_w_trans_9: 5341596854791139150
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

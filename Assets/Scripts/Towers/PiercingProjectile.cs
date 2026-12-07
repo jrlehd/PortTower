@@ -29,6 +29,11 @@ public class PiercingProjectile : MonoBehaviour
     {
         moveDirection = direction.normalized;
         damage = dmg;
+        if (moveDirection.sqrMagnitude > 0.0001f)
+        {
+            float angle = Mathf.Atan2(moveDirection.y, moveDirection.x) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.Euler(0f, 0f, angle);
+        }
     }
 
     //투사체 직진 이동

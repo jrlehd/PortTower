@@ -9,6 +9,7 @@ public class MapSelectUIController : MonoBehaviour
     Button stage1Button;
     Button stage2Button;
     Button backToTitleButton;
+    Label stage2Label;
 
     void Start()
     {
@@ -25,6 +26,7 @@ public class MapSelectUIController : MonoBehaviour
         stage1Button = root.Q<Button>("Stage1Button");
         stage2Button = root.Q<Button>("Stage2Button");
         backToTitleButton = root.Q<Button>("BackToTitleButton");
+        stage2Label = root.Q<Label>("Stage2Label");
 
         if (stage1Button != null)
         {
@@ -37,6 +39,38 @@ public class MapSelectUIController : MonoBehaviour
         if (backToTitleButton != null)
         {
             backToTitleButton.RegisterCallback<ClickEvent>(OnBackToTitleClicked);
+        }
+
+        RefreshStageUnlock();
+    }
+
+    //사막 스테이지 해금 여부 반영
+    void RefreshStageUnlock()
+    {
+        if (stage2Button == null)
+        {
+            return;
+        }
+
+        int savedStage = SaveManager.LoadSave();
+        bool isDesertUnlocked = savedStage >= 2;
+        stage2Button.SetEnabled(isDesertUnlocked);
+
+        if (isDesertUnlocked == true)
+        {
+            stage2Button.RemoveFromClassList("stage-flag-locked");
+            if (stage2Label != null)
+            {
+                stage2Label.text = "2. 사막 유적";
+            }
+        }
+        else
+        {
+            stage2Button.AddToClassList("stage-flag-locked");
+            if (stage2Label != null)
+            {
+                stage2Label.text = "2. 사막 유적 (잠금)";
+            }
         }
     }
 
@@ -54,6 +88,10 @@ public class MapSelectUIController : MonoBehaviour
     //2스테이지 사막 시작
     void OnStage2Clicked(ClickEvent evt)
     {
+        if (SaveManager.LoadSave() < 2)
+        {
+            return;
+        }
         if (MainManager.instance != null)
         {
             MainManager.instance.currentStage = 2;

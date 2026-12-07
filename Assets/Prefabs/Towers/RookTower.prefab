@@ -110,7 +110,7 @@ MonoBehaviour:
   towerId: 0
   towerLevel: 1
   maxTowerLevel: 3
-  upgradeGoldCost: 15
+  upgradeGoldCost: 20
   attackRange: 5
   attackInterval: 1
   attackDamage: 3

@@ -1,0 +1,780 @@
+fileFormatVersion: 2
+guid: 12836a01e2458de47adaa64a5d41ab48
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5530897627321668489
+    second: Pawn_Knockback_5x5_Sheet_0
+  - first:
+      213: 3352455000969604027
+    second: Pawn_Knockback_5x5_Sheet_1
+  - first:
+      213: -5991771804291742510
+    second: Pawn_Knockback_5x5_Sheet_2
+  - first:
+      213: 8400410664052617041
+    second: Pawn_Knockback_5x5_Sheet_3
+  - first:
+      213: -9152834156550089631
+    second: Pawn_Knockback_5x5_Sheet_4
+  - first:
+      213: 5365781235563959358
+    second: Pawn_Knockback_5x5_Sheet_5
+  - first:
+      213: 83896824967717429
+    second: Pawn_Knockback_5x5_Sheet_6
+  - first:
+      213: 7348436035827176931
+    second: Pawn_Knockback_5x5_Sheet_7
+  - first:
+      213: -7990036988176904690
+    second: Pawn_Knockback_5x5_Sheet_8
+  - first:
+      213: 1600130730396659224
+    second: Pawn_Knockback_5x5_Sheet_9
+  - first:
+      213: -8906114961394955537
+    second: Pawn_Knockback_5x5_Sheet_10
+  - first:
+      213: -3353025172726477224
+    second: Pawn_Knockback_5x5_Sheet_11
+  - first:
+      213: -6566635090820493644
+    second: Pawn_Knockback_5x5_Sheet_12
+  - first:
+      213: 3066653201125969126
+    second: Pawn_Knockback_5x5_Sheet_13
+  - first:
+      213: -8138916126464910682
+    second: Pawn_Knockback_5x5_Sheet_14
+  - first:
+      213: 5349120154196462920
+    second: Pawn_Knockback_5x5_Sheet_15
+  - first:
+      213: 459157794931374823
+    second: Pawn_Knockback_5x5_Sheet_16
+  - first:
+      213: 2215561914003611966
+    second: Pawn_Knockback_5x5_Sheet_17
+  - first:
+      213: -802505112536613759
+    second: Pawn_Knockback_5x5_Sheet_18
+  - first:
+      213: -7225844553976661183
+    second: Pawn_Knockback_5x5_Sheet_19
+  - first:
+      213: -8493032250099357369
+    second: Pawn_Knockback_5x5_Sheet_20
+  - first:
+      213: -3385910696999352890
+    second: Pawn_Knockback_5x5_Sheet_21
+  - first:
+      213: -2431354319689821540
+    second: Pawn_Knockback_5x5_Sheet_22
+  - first:
+      213: -8482593246393200606
+    second: Pawn_Knockback_5x5_Sheet_23
+  - first:
+      213: 4867636547270310144
+    second: Pawn_Knockback_5x5_Sheet_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pawn_Knockback_5x5_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 1100
+        width: 81
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9831f8d8612b1cc40800000000000000
+      internalID: 5530897627321668489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Knockback_5x5_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 1100
+        width: 83
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbb6642bf00568e20800000000000000
+      internalID: 3352455000969604027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Knockback_5x5_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 1100
+        width: 90
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d44dfd2a43f8dca0800000000000000
+      internalID: -5991771804291742510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Knockback_5x5_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 1100
+        width: 81
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15f624eddf0449470800000000000000
+      internalID: 8400410664052617041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Knockback_5x5_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 1110
+        y: 1100
+        width: 82
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16415c214d99af080800000000000000
+      internalID: -9152834156550089631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Knockback_5x5_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 842
+        width: 87
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e341f38ca95177a40800000000000000
+      internalID: 5365781235563959358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Knockback_5x5_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 842
+        width: 89
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 532ebf1c7bf0a2100800000000000000
+      internalID: 83896824967717429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Knockback_5x5_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 842
+        width: 90
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e5982214a3eaf560800000000000000
+      internalID: 7348436035827176931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Knockback_5x5_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 843
+        width: 93
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0ecb7931bfad1190800000000000000
+      internalID: -7990036988176904690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Knockback_5x5_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 845
+        width: 95
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81eaa73eb6ec43610800000000000000
+      internalID: 1600130730396659224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Knockback_5x5_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 589
+        width: 94
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fea034511af176480800000000000000
+      internalID: -8906114961394955537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Knockback_5x5_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 588
+        width: 91
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85e02b8de59a771d0800000000000000
+      internalID: -3353025172726477224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Knockback_5x5_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 587
+        width: 88
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4be870a2d20aed4a0800000000000000
+      internalID: -6566635090820493644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Knockback_5x5_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 587
+        width: 85
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ec8d6ea6d0fe8a20800000000000000
+      internalID: 3066653201125969126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Knockback_5x5_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 1113
+        y: 586
+        width: 75
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aa5c51a7e2cc0f80800000000000000
+      internalID: -8138916126464910682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Knockback_5x5_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 332
+        width: 73
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84d43cb7074eb3a40800000000000000
+      internalID: 5349120154196462920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Knockback_5x5_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 332
+        width: 75
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ea7cbee4914f5600800000000000000
+      internalID: 459157794931374823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Knockback_5x5_Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 332
+        width: 72
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e31e11e72d14fbe10800000000000000
+      internalID: 2215561914003611966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Knockback_5x5_Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 332
+        width: 72
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18cf1dc1addecd4f0800000000000000
+      internalID: -802505112536613759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Knockback_5x5_Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 332
+        width: 71
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14bb70e89a4a8bb90800000000000000
+      internalID: -7225844553976661183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Knockback_5x5_Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 76
+        width: 78
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74924e2aa20b22a80800000000000000
+      internalID: -8493032250099357369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Knockback_5x5_Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 76
+        width: 70
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c588201924d201d0800000000000000
+      internalID: -3385910696999352890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Knockback_5x5_Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 76
+        width: 70
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c92d6cbc028124ed0800000000000000
+      internalID: -2431354319689821540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Knockback_5x5_Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 76
+        width: 76
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2201b969266c74a80800000000000000
+      internalID: -8482593246393200606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Knockback_5x5_Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 1113
+        y: 76
+        width: 79
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00971cf56a15d8340800000000000000
+      internalID: 4867636547270310144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Pawn_Knockback_5x5_Sheet_0: 5530897627321668489
+      Pawn_Knockback_5x5_Sheet_1: 3352455000969604027
+      Pawn_Knockback_5x5_Sheet_10: -8906114961394955537
+      Pawn_Knockback_5x5_Sheet_11: -3353025172726477224
+      Pawn_Knockback_5x5_Sheet_12: -6566635090820493644
+      Pawn_Knockback_5x5_Sheet_13: 3066653201125969126
+      Pawn_Knockback_5x5_Sheet_14: -8138916126464910682
+      Pawn_Knockback_5x5_Sheet_15: 5349120154196462920
+      Pawn_Knockback_5x5_Sheet_16: 459157794931374823
+      Pawn_Knockback_5x5_Sheet_17: 2215561914003611966
+      Pawn_Knockback_5x5_Sheet_18: -802505112536613759
+      Pawn_Knockback_5x5_Sheet_19: -7225844553976661183
+      Pawn_Knockback_5x5_Sheet_2: -5991771804291742510
+      Pawn_Knockback_5x5_Sheet_20: -8493032250099357369
+      Pawn_Knockback_5x5_Sheet_21: -3385910696999352890
+      Pawn_Knockback_5x5_Sheet_22: -2431354319689821540
+      Pawn_Knockback_5x5_Sheet_23: -8482593246393200606
+      Pawn_Knockback_5x5_Sheet_24: 4867636547270310144
+      Pawn_Knockback_5x5_Sheet_3: 8400410664052617041
+      Pawn_Knockback_5x5_Sheet_4: -9152834156550089631
+      Pawn_Knockback_5x5_Sheet_5: 5365781235563959358
+      Pawn_Knockback_5x5_Sheet_6: 83896824967717429
+      Pawn_Knockback_5x5_Sheet_7: 7348436035827176931
+      Pawn_Knockback_5x5_Sheet_8: -7990036988176904690
+      Pawn_Knockback_5x5_Sheet_9: 1600130730396659224
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

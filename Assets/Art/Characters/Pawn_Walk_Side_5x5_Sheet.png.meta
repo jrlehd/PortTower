@@ -1,0 +1,780 @@
+fileFormatVersion: 2
+guid: 0720eefa562559b47bf34451b15f12f3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3445555883583163506
+    second: Pawn_Walk_Side_5x5_Sheet_0
+  - first:
+      213: -6042797437285083136
+    second: Pawn_Walk_Side_5x5_Sheet_1
+  - first:
+      213: 8312921454944580497
+    second: Pawn_Walk_Side_5x5_Sheet_2
+  - first:
+      213: 8726559981891099651
+    second: Pawn_Walk_Side_5x5_Sheet_3
+  - first:
+      213: -2198259463026278781
+    second: Pawn_Walk_Side_5x5_Sheet_4
+  - first:
+      213: 7747039730936009015
+    second: Pawn_Walk_Side_5x5_Sheet_5
+  - first:
+      213: -4850105840489684586
+    second: Pawn_Walk_Side_5x5_Sheet_6
+  - first:
+      213: 327749219794414171
+    second: Pawn_Walk_Side_5x5_Sheet_7
+  - first:
+      213: 7931399255571746969
+    second: Pawn_Walk_Side_5x5_Sheet_8
+  - first:
+      213: -6617231546585974931
+    second: Pawn_Walk_Side_5x5_Sheet_9
+  - first:
+      213: 1252466308847193733
+    second: Pawn_Walk_Side_5x5_Sheet_10
+  - first:
+      213: 534628379228720655
+    second: Pawn_Walk_Side_5x5_Sheet_11
+  - first:
+      213: 1458001731471592045
+    second: Pawn_Walk_Side_5x5_Sheet_12
+  - first:
+      213: 6201755903807382965
+    second: Pawn_Walk_Side_5x5_Sheet_13
+  - first:
+      213: -7241879785072948940
+    second: Pawn_Walk_Side_5x5_Sheet_14
+  - first:
+      213: 6251203558240122303
+    second: Pawn_Walk_Side_5x5_Sheet_15
+  - first:
+      213: 5354876818792212791
+    second: Pawn_Walk_Side_5x5_Sheet_16
+  - first:
+      213: 5804197185164450748
+    second: Pawn_Walk_Side_5x5_Sheet_17
+  - first:
+      213: 5118857539776920007
+    second: Pawn_Walk_Side_5x5_Sheet_18
+  - first:
+      213: -4331488892212430710
+    second: Pawn_Walk_Side_5x5_Sheet_19
+  - first:
+      213: -8255882638086761942
+    second: Pawn_Walk_Side_5x5_Sheet_20
+  - first:
+      213: 6270410508960059700
+    second: Pawn_Walk_Side_5x5_Sheet_21
+  - first:
+      213: 926162140598465827
+    second: Pawn_Walk_Side_5x5_Sheet_22
+  - first:
+      213: 7284804487391620727
+    second: Pawn_Walk_Side_5x5_Sheet_23
+  - first:
+      213: -3322949402849727566
+    second: Pawn_Walk_Side_5x5_Sheet_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pawn_Walk_Side_5x5_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 1071
+        width: 125
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e83b441ed2dee20d0800000000000000
+      internalID: -3445555883583163506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Walk_Side_5x5_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 1071
+        width: 109
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0085bf43fbba32ca0800000000000000
+      internalID: -6042797437285083136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Walk_Side_5x5_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 1071
+        width: 118
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 193f1bff40e6d5370800000000000000
+      internalID: 8312921454944580497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Walk_Side_5x5_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 1071
+        width: 128
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30c12c77118fa1970800000000000000
+      internalID: 8726559981891099651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Walk_Side_5x5_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 1071
+        width: 113
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38e7d2e4aa63e71e0800000000000000
+      internalID: -2198259463026278781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Walk_Side_5x5_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 815
+        width: 110
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7315747f693038b60800000000000000
+      internalID: 7747039730936009015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Walk_Side_5x5_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 815
+        width: 110
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 691a09e5f66f0bcb0800000000000000
+      internalID: -4850105840489684586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Walk_Side_5x5_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 815
+        width: 128
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5ae14dcd266c8400800000000000000
+      internalID: 327749219794414171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Walk_Side_5x5_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 815
+        width: 126
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 990d620c99df11e60800000000000000
+      internalID: 7931399255571746969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Walk_Side_5x5_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 815
+        width: 106
+        height: 143
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d67fb3dc7feda24a0800000000000000
+      internalID: -6617231546585974931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Walk_Side_5x5_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 559
+        width: 118
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58e4bf7d877a16110800000000000000
+      internalID: 1252466308847193733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Walk_Side_5x5_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 559
+        width: 128
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0e45c6ada16b6700800000000000000
+      internalID: 534628379228720655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Walk_Side_5x5_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 559
+        width: 95
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6ac44699dcdb3410800000000000000
+      internalID: 1458001731471592045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Walk_Side_5x5_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 559
+        width: 110
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b5ee1ed220111650800000000000000
+      internalID: 6201755903807382965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Walk_Side_5x5_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 1089
+        y: 559
+        width: 126
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43905a064bcaf7b90800000000000000
+      internalID: -7241879785072948940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Walk_Side_5x5_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 303
+        width: 129
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb57f83148cb0c650800000000000000
+      internalID: 6251203558240122303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Walk_Side_5x5_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 303
+        width: 95
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73965186818505a40800000000000000
+      internalID: 5354876818792212791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Walk_Side_5x5_Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 303
+        width: 124
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbb9c048696ac8050800000000000000
+      internalID: 5804197185164450748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Walk_Side_5x5_Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 303
+        width: 127
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c9bb32cfc5d90740800000000000000
+      internalID: 5118857539776920007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Walk_Side_5x5_Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 303
+        width: 98
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a88b02f3dc573e3c0800000000000000
+      internalID: -4331488892212430710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Walk_Side_5x5_Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 47
+        width: 122
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2216817b763d6d80800000000000000
+      internalID: -8255882638086761942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Walk_Side_5x5_Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 47
+        width: 128
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 431d076c229f40750800000000000000
+      internalID: 6270410508960059700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Walk_Side_5x5_Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 47
+        width: 120
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32579c25f836adc00800000000000000
+      internalID: 926162140598465827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Walk_Side_5x5_Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 47
+        width: 127
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77e2621b513d81560800000000000000
+      internalID: 7284804487391620727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawn_Walk_Side_5x5_Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 47
+        width: 124
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bbab84bf1382e1d0800000000000000
+      internalID: -3322949402849727566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Pawn_Walk_Side_5x5_Sheet_0: -3445555883583163506
+      Pawn_Walk_Side_5x5_Sheet_1: -6042797437285083136
+      Pawn_Walk_Side_5x5_Sheet_10: 1252466308847193733
+      Pawn_Walk_Side_5x5_Sheet_11: 534628379228720655
+      Pawn_Walk_Side_5x5_Sheet_12: 1458001731471592045
+      Pawn_Walk_Side_5x5_Sheet_13: 6201755903807382965
+      Pawn_Walk_Side_5x5_Sheet_14: -7241879785072948940
+      Pawn_Walk_Side_5x5_Sheet_15: 6251203558240122303
+      Pawn_Walk_Side_5x5_Sheet_16: 5354876818792212791
+      Pawn_Walk_Side_5x5_Sheet_17: 5804197185164450748
+      Pawn_Walk_Side_5x5_Sheet_18: 5118857539776920007
+      Pawn_Walk_Side_5x5_Sheet_19: -4331488892212430710
+      Pawn_Walk_Side_5x5_Sheet_2: 8312921454944580497
+      Pawn_Walk_Side_5x5_Sheet_20: -8255882638086761942
+      Pawn_Walk_Side_5x5_Sheet_21: 6270410508960059700
+      Pawn_Walk_Side_5x5_Sheet_22: 926162140598465827
+      Pawn_Walk_Side_5x5_Sheet_23: 7284804487391620727
+      Pawn_Walk_Side_5x5_Sheet_24: -3322949402849727566
+      Pawn_Walk_Side_5x5_Sheet_3: 8726559981891099651
+      Pawn_Walk_Side_5x5_Sheet_4: -2198259463026278781
+      Pawn_Walk_Side_5x5_Sheet_5: 7747039730936009015
+      Pawn_Walk_Side_5x5_Sheet_6: -4850105840489684586
+      Pawn_Walk_Side_5x5_Sheet_7: 327749219794414171
+      Pawn_Walk_Side_5x5_Sheet_8: 7931399255571746969
+      Pawn_Walk_Side_5x5_Sheet_9: -6617231546585974931
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

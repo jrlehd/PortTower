@@ -123,7 +123,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 80
+  spritePixelsToUnits: 150
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -188,12 +188,12 @@ TextureImporter:
       name: RookTower_Idle_5x5_Sheet_0
       rect:
         serializedVersion: 2
-        x: 45
-        y: 827
-        width: 145
-        height: 181
+        x: 34
+        y: 832
+        width: 165
+        height: 176
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -210,12 +210,12 @@ TextureImporter:
       name: RookTower_Idle_5x5_Sheet_1
       rect:
         serializedVersion: 2
-        x: 249
-        y: 827
-        width: 144
-        height: 181
+        x: 237
+        y: 830
+        width: 165
+        height: 178
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -232,12 +232,12 @@ TextureImporter:
       name: RookTower_Idle_5x5_Sheet_2
       rect:
         serializedVersion: 2
-        x: 453
-        y: 827
-        width: 144
-        height: 181
+        x: 437
+        y: 829
+        width: 165
+        height: 176
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -254,12 +254,12 @@ TextureImporter:
       name: RookTower_Idle_5x5_Sheet_3
       rect:
         serializedVersion: 2
-        x: 658
-        y: 827
-        width: 144
-        height: 181
+        x: 641
+        y: 826
+        width: 161
+        height: 182
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -276,12 +276,12 @@ TextureImporter:
       name: RookTower_Idle_5x5_Sheet_4
       rect:
         serializedVersion: 2
-        x: 861
+        x: 843
         y: 827
-        width: 145
+        width: 163
         height: 181
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -298,12 +298,12 @@ TextureImporter:
       name: RookTower_Idle_5x5_Sheet_5
       rect:
         serializedVersion: 2
-        x: 45
-        y: 624
-        width: 145
-        height: 180
+        x: 26
+        y: 627
+        width: 164
+        height: 177
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -320,12 +320,12 @@ TextureImporter:
       name: RookTower_Idle_5x5_Sheet_6
       rect:
         serializedVersion: 2
-        x: 249
+        x: 231
         y: 624
-        width: 144
+        width: 162
         height: 180
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -342,12 +342,12 @@ TextureImporter:
       name: RookTower_Idle_5x5_Sheet_7
       rect:
         serializedVersion: 2
-        x: 453
-        y: 624
-        width: 144
-        height: 180
+        x: 438
+        y: 627
+        width: 165
+        height: 177
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -364,12 +364,12 @@ TextureImporter:
       name: RookTower_Idle_5x5_Sheet_8
       rect:
         serializedVersion: 2
-        x: 658
-        y: 624
-        width: 144
-        height: 180
+        x: 634
+        y: 628
+        width: 166
+        height: 176
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -386,12 +386,12 @@ TextureImporter:
       name: RookTower_Idle_5x5_Sheet_9
       rect:
         serializedVersion: 2
-        x: 861
+        x: 839
         y: 624
-        width: 145
+        width: 167
         height: 180
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -408,12 +408,12 @@ TextureImporter:
       name: RookTower_Idle_5x5_Sheet_10
       rect:
         serializedVersion: 2
-        x: 45
-        y: 420
-        width: 145
-        height: 180
+        x: 26
+        y: 422
+        width: 164
+        height: 178
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -430,12 +430,12 @@ TextureImporter:
       name: RookTower_Idle_5x5_Sheet_11
       rect:
         serializedVersion: 2
-        x: 249
-        y: 420
-        width: 144
-        height: 180
+        x: 228
+        y: 422
+        width: 165
+        height: 178
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -452,12 +452,12 @@ TextureImporter:
       name: RookTower_Idle_5x5_Sheet_12
       rect:
         serializedVersion: 2
-        x: 453
-        y: 420
-        width: 145
-        height: 180
+        x: 435
+        y: 423
+        width: 163
+        height: 177
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -474,12 +474,12 @@ TextureImporter:
       name: RookTower_Idle_5x5_Sheet_13
       rect:
         serializedVersion: 2
-        x: 657
-        y: 420
-        width: 145
-        height: 180
+        x: 635
+        y: 422
+        width: 167
+        height: 178
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -496,12 +496,12 @@ TextureImporter:
       name: RookTower_Idle_5x5_Sheet_14
       rect:
         serializedVersion: 2
-        x: 861
-        y: 420
-        width: 145
-        height: 180
+        x: 840
+        y: 425
+        width: 166
+        height: 175
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -518,12 +518,12 @@ TextureImporter:
       name: RookTower_Idle_5x5_Sheet_15
       rect:
         serializedVersion: 2
-        x: 45
-        y: 216
-        width: 145
-        height: 181
+        x: 23
+        y: 220
+        width: 167
+        height: 177
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -540,12 +540,12 @@ TextureImporter:
       name: RookTower_Idle_5x5_Sheet_16
       rect:
         serializedVersion: 2
-        x: 249
-        y: 216
-        width: 145
-        height: 181
+        x: 229
+        y: 220
+        width: 165
+        height: 177
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -562,12 +562,12 @@ TextureImporter:
       name: RookTower_Idle_5x5_Sheet_17
       rect:
         serializedVersion: 2
-        x: 453
-        y: 216
-        width: 145
-        height: 181
+        x: 430
+        y: 217
+        width: 165
+        height: 177
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -584,12 +584,12 @@ TextureImporter:
       name: RookTower_Idle_5x5_Sheet_18
       rect:
         serializedVersion: 2
-        x: 658
-        y: 216
-        width: 144
-        height: 181
+        x: 638
+        y: 217
+        width: 164
+        height: 180
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -606,12 +606,12 @@ TextureImporter:
       name: RookTower_Idle_5x5_Sheet_19
       rect:
         serializedVersion: 2
-        x: 861
-        y: 216
-        width: 145
-        height: 181
+        x: 840
+        y: 220
+        width: 166
+        height: 177
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -628,12 +628,12 @@ TextureImporter:
       name: RookTower_Idle_5x5_Sheet_20
       rect:
         serializedVersion: 2
-        x: 45
+        x: 24
         y: 13
-        width: 145
+        width: 166
         height: 180
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -650,12 +650,12 @@ TextureImporter:
       name: RookTower_Idle_5x5_Sheet_21
       rect:
         serializedVersion: 2
-        x: 249
-        y: 13
-        width: 145
-        height: 180
+        x: 232
+        y: 15
+        width: 165
+        height: 178
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -672,12 +672,12 @@ TextureImporter:
       name: RookTower_Idle_5x5_Sheet_22
       rect:
         serializedVersion: 2
-        x: 453
-        y: 13
-        width: 145
-        height: 180
+        x: 430
+        y: 15
+        width: 168
+        height: 178
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -694,12 +694,12 @@ TextureImporter:
       name: RookTower_Idle_5x5_Sheet_23
       rect:
         serializedVersion: 2
-        x: 658
-        y: 13
-        width: 144
-        height: 180
+        x: 635
+        y: 15
+        width: 167
+        height: 178
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -716,12 +716,12 @@ TextureImporter:
       name: RookTower_Idle_5x5_Sheet_24
       rect:
         serializedVersion: 2
-        x: 861
+        x: 840
         y: 13
-        width: 146
+        width: 167
         height: 180
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -738,7 +738,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 9ae5a37d8989f764aa1c4d9bcf39c2e3
     internalID: 0
     vertices: []
     indices: 

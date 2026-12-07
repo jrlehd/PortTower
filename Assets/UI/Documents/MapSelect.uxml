@@ -14,7 +14,7 @@
 
             <ui:Button name="Stage2Button" class="stage-flag-btn stage2-pos">
                 <ui:VisualElement class="stage-flag-icon stage2-flag-img" />
-                <ui:Label text="2. 사막 유적" class="stage-flag-label" />
+                <ui:Label name="Stage2Label" text="2. 사막 유적" class="stage-flag-label" />
             </ui:Button>
         </ui:VisualElement>
     </ui:VisualElement>

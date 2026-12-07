@@ -93,6 +93,9 @@ public class TitleUIController : MonoBehaviour
     void OnQuitClicked(ClickEvent evt)
     {
         Debug.Log("게임 종료가 호출되었습니다.");
-        Application.Quit();
+        // Application.Quit();
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.ExitPlaymode();
+#endif
     }
 }

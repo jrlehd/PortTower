@@ -7,7 +7,7 @@ public class TowerBase : MonoBehaviour
     public int towerId;
     public int towerLevel = 1;
     public int maxTowerLevel = 3;
-    public int upgradeGoldCost = 15;
+    public int upgradeGoldCost = 20;
     public float attackRange = 5f;
     public float attackInterval = 1f;
     public int attackDamage = 5;
@@ -23,6 +23,9 @@ public class TowerBase : MonoBehaviour
     SpriteRenderer towerRenderer;
     GameObject buildBarRoot;
     Transform buildBarFill;
+    List<Collider2D> hitBuffer = new List<Collider2D>();
+    ContactFilter2D noFilter = new ContactFilter2D().NoFilter();
+    static Sprite sharedBarSprite;
 
     void Awake()
     {
@@ -78,13 +81,17 @@ public class TowerBase : MonoBehaviour
             towerRenderer.color = c;
         }
 
-        Texture2D tex = new Texture2D(2, 2);
-        tex.SetPixel(0, 0, Color.white);
-        tex.SetPixel(1, 0, Color.white);
-        tex.SetPixel(0, 1, Color.white);
-        tex.SetPixel(1, 1, Color.white);
-        tex.Apply();
-        Sprite barSprite = Sprite.Create(tex, new Rect(0, 0, 2, 2), new Vector2(0.5f, 0.5f), 2f);
+        if (sharedBarSprite == null)
+        {
+            Texture2D tex = new Texture2D(2, 2);
+            tex.SetPixel(0, 0, Color.white);
+            tex.SetPixel(1, 0, Color.white);
+            tex.SetPixel(0, 1, Color.white);
+            tex.SetPixel(1, 1, Color.white);
+            tex.Apply();
+            sharedBarSprite = Sprite.Create(tex, new Rect(0, 0, 2, 2), new Vector2(0.5f, 0.5f), 2f);
+        }
+        Sprite barSprite = sharedBarSprite;
 
         buildBarRoot = new GameObject("BuildProgressBar");
         buildBarRoot.transform.SetParent(transform);
@@ -189,6 +196,7 @@ public class TowerBase : MonoBehaviour
     void ApplyLevelUpStats()
     {
         towerLevel++;
+        upgradeGoldCost += 10;
         if (attackDamage > 0)
         {
             attackDamage += 2;
@@ -252,15 +260,15 @@ public class TowerBase : MonoBehaviour
     public virtual void FindNearestTarget()
     {
         float currentRange = GetFinalRange();
-        List<Collider2D> hits = new List<Collider2D>();
-        Physics2D.OverlapCircle(transform.position, currentRange, new ContactFilter2D().NoFilter(), hits);
+        hitBuffer.Clear();
+        Physics2D.OverlapCircle(transform.position, currentRange, noFilter, hitBuffer);
 
         EnemyController nearestEnemy = null;
         float minDistance = float.MaxValue;
 
-        for (int i = 0; i < hits.Count; i++)
+        for (int i = 0; i < hitBuffer.Count; i++)
         {
-            EnemyController enemy = hits[i].GetComponent<EnemyController>();
+            EnemyController enemy = hitBuffer[i].GetComponent<EnemyController>();
             if (enemy != null)
             {
                 float dist = Vector2.Distance(transform.position, enemy.transform.position);

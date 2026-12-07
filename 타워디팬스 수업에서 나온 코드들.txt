@@ -1,4 +1,137 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
+
+public class GameManager : MonoBehaviour
+{
+    public static GameManager instance;
+    public PanelRenderer renderer;
+
+    public int gold = 100;
+    public int life = 10;
+    public int totalEnemies = 10;
+    public int remainEnemies = 0;
+    public bool isGameOver = false;
+
+    //UI요소들
+    Label goldText;
+    Label lifeText;
+    Label enemyText;
+    VisualElement resultPanel;
+    Label resultText;
+    Button restartBtn;
+    Button nextBtn;
+
+    public string nextSceneName = "Stage2";
+
+    void Awake()
+    {
+        instance = this;
+        remainEnemies = totalEnemies;
+        renderer.RegisterUIReloadCallback(OnUIReload);
+    }
+
+    void OnUIReload(PanelRenderer renderer, VisualElement root, int version)
+    {
+        goldText = root.Q<Label>("GoldText");
+        lifeText = root.Q<Label>("LifeText");
+        enemyText = root.Q<Label>("EnemyText");
+        resultPanel = root.Q<VisualElement>("ResultPanel");
+        resultText = root.Q<Label>("ResultText");
+        restartBtn = root.Q<Button>("RestartBtn");
+        nextBtn = root.Q<Button>("NextBtn");
+
+        nextBtn.clicked += LoadNextStage;
+
+        resultPanel.style.display = DisplayStyle.None;
+        UpdateHUD();
+    }
+
+    void LoadNextStage()
+    {
+        Time.timeScale = 1;
+        SceneManager.LoadScene(nextSceneName);
+    }
+
+    void Update()
+    {
+        
+    }
+
+    void UpdateHUD()
+    {
+        goldText.text = $"Gold : {gold}";
+        lifeText.text = $"Life : {life}";
+        enemyText.text = $"{remainEnemies} / {totalEnemies}"; 
+    }
+
+    public bool BuyGold(int price)
+    {
+        if (gold < price)
+        {
+            Debug.Log("골드가 부족합니다");
+            return false;
+        }
+        gold -= price;
+        UpdateHUD();
+        return true;
+    }
+
+    public void AddGold(int price)
+    {
+        gold += price;
+        UpdateHUD();
+    }
+
+    public void Kill(int reward)
+    {
+        AddGold(reward);
+        remainEnemies -= 1;
+        if (remainEnemies <= 0 && life > 0)
+        {
+            isGameOver = true;
+            Time.timeScale = 0; //Time.deltaTime은 Time.deltaTime * Time.timeScale = 1/60 * 1 이였으니 Time.timeScale을 0으로 바꾸면 전부 다 멈춤.
+            resultText.text = "GameClear!";
+            resultPanel.style.display = DisplayStyle.Flex;
+            //게임 클리어시 다음판으로 넘어가는 기능 추가
+        }
+    }
+
+    public void LoseLife(int amount)
+    {
+        if(isGameOver == true)
+        {
+            return;
+        }
+
+        life -= amount;
+
+        if(life <= 0)
+        {
+            life = 0;
+            isGameOver = true;
+            Time.timeScale = 0; //Time.deltaTime은 Time.deltaTime * Time.timeScale = 1/60 * 1 이였으니 Time.timeScale을 0으로 바꾸면 전부 다 멈춤.
+            resultText.text = "GameOver!";
+            resultPanel.style.display = DisplayStyle.Flex;
+        }
+        else
+        {
+            remainEnemies -= 1;
+            if(remainEnemies <= 0 && life > 0)
+            {
+                isGameOver = true;
+                Time.timeScale = 0; //Time.deltaTime은 Time.deltaTime * Time.timeScale = 1/60 * 1 이였으니 Time.timeScale을 0으로 바꾸면 전부 다 멈춤.
+                resultText.text = "GameClear!";
+                resultPanel.style.display = DisplayStyle.Flex;
+                //게임 클리어시 다음판으로 넘어가는 기능 추가
+            }
+        }
+        UpdateHUD();
+    }
+}
+
+
+using UnityEngine;
 
 public class TowerUpgrade : MonoBehaviour
 {
@@ -38,39 +171,6 @@ public class TowerUpgrade : MonoBehaviour
     }
 }
 
-
-using UnityEngine;
-
-public class Bullet : MonoBehaviour
-{
-    int dmg;
-    Transform target;
-    float moveSpeed = 10.0f;
-
-    public void SetUp(Transform targetEnemy, int bulletDmg)
-    {
-        target = targetEnemy;
-        dmg = bulletDmg;
-    }
-
-    void Update()
-    {
-        transform.position = Vector2.MoveTowards(transform.position, target.position, moveSpeed * Time.deltaTime);
-        float distance = Vector2.Distance(transform.position, target.position);
-
-        if (distance < 0.1f)
-        {
-            Hit();
-        }
-    }
-
-    void Hit()
-    {
-        EnemyHealth enemyHealth = target.GetComponent<EnemyHealth>();
-        enemyHealth.TakeDamage(dmg);
-        Destroy(gameObject);
-    }
-}
 
 
 using System.Runtime.Serialization;
@@ -142,6 +242,7 @@ public class TowerAttack : MonoBehaviour
 }
 
 
+
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using System.Collections.Generic;
@@ -205,6 +306,7 @@ public class TowerManager : MonoBehaviour
 
     void Sell()
     {
+        GameManager.instance.AddGold(30);
         placedTowers.Remove(selectedCellpos);   //클릭포인트 값을 확보 및 클릭포인트에 해당하는 타워 삭제 
         Destroy(selectedTower);                 //화면상의 타워 삭제
         selectedTower = null;                   //변수상의 타워 삭제
@@ -214,8 +316,11 @@ public class TowerManager : MonoBehaviour
     void TowerUpgrade()
     {
         TowerUpgrade upgrade = selectedTower.GetComponent<TowerUpgrade>();
-        upgrade.Upgrade();
-        InfoText();
+        if(GameManager.instance.BuyGold(30) == true)
+        {
+            upgrade.Upgrade();
+            InfoText();
+        }
     }
 
     void Update()
@@ -247,6 +352,11 @@ public class TowerManager : MonoBehaviour
             return;
         }
 
+        if(GameManager.instance.BuyGold(60) == false)
+        {
+            return;
+        }
+
         Vector3 center = buildable.GetCellCenterWorld(cellPos); //해당 칸이 갖고 있는 중앙 좌표값, 칸의 끝부분을 클릭해도 칸의 중앙좌표값을 가져올 수 있도록 만들기 위해서
         GameObject newTower = Instantiate(towerPrefab, center, towerPrefab.transform.rotation);
         placedTowers.Add(cellPos, newTower);
@@ -260,6 +370,7 @@ public class TowerManager : MonoBehaviour
         InfoText();
     }
 }
+
 
 
 using UnityEngine;
@@ -298,6 +409,7 @@ public class Spawner : MonoBehaviour
     }
 }
 
+
 using UnityEngine;
 
 public class EnemyMove : MonoBehaviour
@@ -320,7 +432,7 @@ public class EnemyMove : MonoBehaviour
             currentIndex++;
             if(currentIndex >= WP.Length)
             {
-                Debug.Log("적이 목적지 도달");
+                GameManager.instance.LoseLife(1);
                 Destroy(gameObject);
             }
         }
@@ -336,8 +448,10 @@ using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
 {
-    int maxHp = 10;
-    int currentHP = 0;
+    float maxHp = 10;
+    float currentHP = 0;
+    Transform hpFill;
+
 
     //맞는 메서드
 
@@ -346,11 +460,14 @@ public class EnemyHealth : MonoBehaviour
     void Start()
     {
         currentHP = maxHp;
+        hpFill = transform.Find("HPBar/Fill");
+        UpdateHPBar();
     }
 
     public void TakeDamage(int dmg)
     {
         currentHP -= dmg;
+        UpdateHPBar();
         if (currentHP <= 0)
         {
             Die();
@@ -359,7 +476,100 @@ public class EnemyHealth : MonoBehaviour
 
     public void Die()
     {
+        GameManager.instance.Kill(20);
         Destroy(gameObject);
+    }
+
+    void UpdateHPBar()
+    {
+        float percent = currentHP / maxHp;
+        hpFill.localScale = new Vector3(percent, 0.1f, 1.0f);
+        hpFill.localPosition = new Vector3((percent - 1f) * 0.5f, 0.7f, 0);
+    }
+}
+
+
+using UnityEngine;
+
+public class Bullet : MonoBehaviour
+{
+    int dmg;
+    Transform target;
+    float moveSpeed = 10.0f;
+
+    public void SetUp(Transform targetEnemy, int bulletDmg)
+    {
+        target = targetEnemy;
+        dmg = bulletDmg;
+    }
+
+    void Update()
+    {
+        transform.position = Vector2.MoveTowards(transform.position, target.position, moveSpeed * Time.deltaTime);
+        float distance = Vector2.Distance(transform.position, target.position);
+
+        if (distance < 0.1f)
+        {
+            Hit();
+        }
+    }
+
+    void Hit()
+    {
+        EnemyHealth enemyHealth = target.GetComponent<EnemyHealth>();
+        enemyHealth.TakeDamage(dmg);
+        Destroy(gameObject);
+    }
+}
+
+
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
+
+public class MainMenuManager : MonoBehaviour
+{
+    public PanelRenderer renderer;
+    Button stage1Btn;
+    Button stage2Btn;
+    Button quitBtn;
+
+    void Start()
+    {
+        renderer.RegisterUIReloadCallback(OnUIReload);
+    }
+
+    void OnUIReload(PanelRenderer renderer, VisualElement root, int version)
+    {
+        stage1Btn = root.Q<Button>("Stage1Btn");
+        stage2Btn = root.Q<Button>("Stage2Btn");
+        quitBtn = root.Q<Button>("QuitBtn");
+
+        stage1Btn.clicked += Stage1;
+        stage2Btn.clicked += Stage2;
+        quitBtn.clicked += Quit;
+    }
+
+    void Quit()
+    {
+        //Application.Quit(); //빌드 이후 끌 때 사용
+        UnityEditor.EditorApplication.ExitPlaymode(); //유니티 플레이모드에서 사용
+    }
+
+    void Stage1()
+    {
+        LoadStage("Stage1");
+    }
+
+    void Stage2()
+    {
+        LoadStage("Stage2");
+    }
+
+    void LoadStage(string sceneName)
+    {
+        Time.timeScale = 1.0f;
+        SceneManager.LoadScene(sceneName);
     }
 
     void Update()
@@ -367,3 +577,493 @@ public class EnemyHealth : MonoBehaviour
         
     }
 }
+
+
+
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/MainMenuUI.uss?fileID=7433441132597879392&amp;guid=f76213a72e679bd44af5feae2d0426e4&amp;type=3#MainMenuUI"/>
+    <ui:VisualElement name="Root" style="flex-grow: 1;">
+        <ui:Label text="BukBuTD" name="TitleText"/>
+        <ui:VisualElement name="StagePanel">
+            <ui:Button text="Stage1" name="Stage1Btn"/>
+            <ui:Button text="Stage2" name="Stage2Btn"/>
+        </ui:VisualElement>
+        <ui:Button text="Quit" name="QuitBtn"/>
+    </ui:VisualElement>
+</ui:UXML>
+
+
+:root {
+
+}/* 메인 메뉴 전체 배경 및 중앙 정렬 */
+#Root {
+    flex-grow: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #0B1120;
+    padding: 40px;
+}
+
+/* 게임 타이틀 */
+#TitleText {
+    margin-bottom: 36px;
+    padding: 10px 24px;
+    color: #F8FAFC;
+    font-size: 42px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    letter-spacing: 3px;
+    text-shadow: 0 4px 10px rgba(56, 189, 248, 0.35);
+}
+
+/* 스테이지 버튼 컨테이너 */
+#StagePanel {
+    flex-grow: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 28px;
+    margin-bottom: 32px;
+    background-color: rgba(15, 21, 34, 0.92);
+    border-width: 1.5px;
+    border-bottom-width: 4px;
+    border-color: rgba(56, 189, 248, 0.4);
+    border-bottom-color: rgba(15, 23, 42, 0.98);
+    border-radius: 18px;
+}
+
+/* 스테이지 선택 버튼 공통 스타일 */
+#StagePanel > Button {
+    width: 160px;
+    height: 96px;
+    margin: 0 12px;
+    padding: 12px;
+    background-image: none;
+    background-color: #1E293B;
+    border-width: 1.5px;
+    border-bottom-width: 4px;
+    border-color: #38BDF8;
+    border-bottom-color: #0369A1;
+    border-radius: 12px;
+    color: #F8FAFC;
+    font-size: 18px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+    transition-property: background-color, border-color, scale, translate;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
+}
+
+#StagePanel > Button:hover {
+    background-color: #0284C7;
+    border-color: #7DD3FC;
+    border-bottom-color: #075985;
+    scale: 1.05 1.05;
+    translate: 0 -3px;
+}
+
+#StagePanel > Button:active {
+    background-color: #0369A1;
+    scale: 0.96 0.96;
+    translate: 0 1px;
+    border-bottom-width: 1.5px;
+}
+
+/* 잠긴 스테이지용 (C#에서 SetEnabled(false) 시 자동 적용) */
+#StagePanel > Button:disabled {
+    background-color: #1E293B;
+    border-color: #475569;
+    border-bottom-color: #0F172A;
+    color: #64748B;
+    scale: 1 1;
+    translate: 0 0;
+}
+
+/* 게임 종료 버튼 */
+#QuitBtn {
+    min-width: 160px;
+    padding: 12px 28px;
+    background-image: none;
+    background-color: #334155;
+    border-width: 1px;
+    border-bottom-width: 3px;
+    border-color: #64748B;
+    border-bottom-color: #1E293B;
+    border-radius: 10px;
+    color: #CBD5E1;
+    font-size: 15px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    transition-property: background-color, border-color, color, scale, translate;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
+}
+
+#QuitBtn:hover {
+    background-color: #E11D48;
+    border-color: #FB7185;
+    border-bottom-color: #881337;
+    color: #FFFFFF;
+    scale: 1.04 1.04;
+    translate: 0 -2px;
+}
+
+#QuitBtn:active {
+    background-color: #BE123C;
+    scale: 0.96 0.96;
+    translate: 0 1px;
+    border-bottom-width: 1px;
+}
+
+
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/TDUSS.uss?fileID=7433441132597879392&amp;guid=d07d8f1c708f39f43aee9f0dc05f2ec5&amp;type=3#TDUSS"/>
+    <ui:VisualElement name="Root" picking-mode="Ignore" style="flex-grow: 1;">
+        <ui:VisualElement name="TopBar" style="flex-grow: 1;">
+            <ui:Label text="Gold" name="GoldText"/>
+            <ui:Label text="Life" name="LifeText"/>
+            <ui:Label text="Enemy" name="EnemyText"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="Panel" style="flex-grow: 1;">
+            <ui:Label text="Tower LV1" name="InfoText"/>
+            <ui:Button text="Upgrade" name="UpgradeBtn"/>
+            <ui:Button text="Sell" name="SellBtn"/>
+            <ui:Button text="X" name="CloseBtn"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="ResultPanel">
+        <ui:VisualElement name="ResultBox">
+            <ui:Label text="Label" name="ResultText"/>
+            <ui:Button text="Restart" name="RestartBtn"/>
+            <ui:Button text="NextStage" name="NextBtn"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
+
+
+:root {
+
+}
+/* 전체 화면 컨테이너: 자식 요소를 화면 하단 중앙에 배치 */
+#Root {
+    flex-grow: 1;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 28px;
+}
+
+/* 하단 타워 조작 패널 */
+#Panel {
+    position:absolute;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-grow: 0;
+    min-width: 480px;
+    padding: 14px 20px;
+    background-color: rgba(15, 21, 34, 0.92);
+    border-width: 1.5px;
+    border-bottom-width: 3px;
+    border-color: rgba(56, 189, 248, 0.4);
+    border-bottom-color: rgba(15, 23, 42, 0.95);
+    border-radius: 16px;
+}
+
+/* 타워 이름 / 레벨 / 스탯 표시 라벨 */
+#InfoText {
+    min-width: 170px;
+    margin-right: 16px;
+    padding: 8px 14px;
+    background-color: rgba(30, 41, 59, 0.8);
+    border-left-width: 3.5px;
+    border-left-color: #38BDF8;
+    border-radius: 6px;
+    color: #F8FAFC;
+    font-size: 15px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+/* 패널 내 버튼 공통 스타일 (입체감 + 부드러운 애니메이션) */
+#Panel > Button {
+    background-image: none;
+    border-width: 1px;
+    border-bottom-width: 3px;
+    border-radius: 10px;
+    padding: 10px 18px;
+    margin-left: 6px;
+    margin-right: 6px;
+    color: #FFFFFF;
+    font-size: 14px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    transition-property: background-color, border-color, scale, translate;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
+}
+
+#Panel > Button:hover {
+    scale: 1.05 1.05;
+    translate: 0 -2px;
+}
+
+#Panel > Button:active {
+    scale: 0.96 0.96;
+    translate: 0 1px;
+    border-bottom-width: 1px;
+}
+
+/* 업그레이드 버튼 (에메랄드 그린) */
+#UpgradeBtn {
+    min-width: 112px;
+    background-color: #059669;
+    border-color: #34D399;
+    border-bottom-color: #064E3B;
+}
+
+#UpgradeBtn:hover {
+    background-color: #10B981;
+    border-color: #6EE7B7;
+    border-bottom-color: #065F46;
+}
+
+#UpgradeBtn:active {
+    background-color: #047857;
+}
+
+/* 골드 부족 또는 최대 레벨일 때 (SetEnabled(false) 시 자동 적용) */
+#UpgradeBtn:disabled {
+    background-color: #334155;
+    border-color: #475569;
+    border-bottom-color: #1E293B;
+    color: #94A3B8;
+    scale: 1 1;
+    translate: 0 0;
+}
+
+/* 판매 버튼 (골드/앰버 계열) */
+#SellBtn {
+    min-width: 96px;
+    background-color: #D97706;
+    border-color: #FBBF24;
+    border-bottom-color: #78350F;
+}
+
+#SellBtn:hover {
+    background-color: #F59E0B;
+    border-color: #FDE68A;
+    border-bottom-color: #92400E;
+}
+
+#SellBtn:active {
+    background-color: #B45309;
+}
+
+/* 닫기 버튼 (원형 아이콘 버튼) */
+#CloseBtn {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    margin-left: 12px;
+    margin-right: 0;
+    border-radius: 19px;
+    background-color: #334155;
+    border-color: #64748B;
+    border-bottom-color: #1E293B;
+    color: #CBD5E1;
+    font-size: 15px;
+}
+
+#CloseBtn:hover {
+    background-color: #E11D48;
+    border-color: #FB7185;
+    border-bottom-color: #881337;
+    color: #FFFFFF;
+}
+
+#CloseBtn:active {
+    background-color: #BE123C;
+}
+
+    /* 좌측 상단 상태 바 (골드 / 라이프 / 남은 적) */
+#TopBar {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 0;
+    padding: 10px 14px;
+    background-color: rgba(15, 21, 34, 0.92);
+    border-width: 1.5px;
+    border-bottom-width: 3px;
+    border-color: rgba(56, 189, 248, 0.4);
+    border-bottom-color: rgba(15, 23, 42, 0.95);
+    border-radius: 14px;
+}
+
+/* 상단 바 내부 라벨 공통 스타일 */
+#TopBar > Label {
+    min-width: 96px;
+    margin-right: 10px;
+    padding: 6px 12px;
+    background-color: rgba(30, 41, 59, 0.8);
+    border-left-width: 3px;
+    border-radius: 6px;
+    font-size: 14px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+/* 골드 (골드/앰버 포인트) */
+#GoldText {
+    border-left-color: #FBBF24;
+    color: #FDE68A;
+}
+
+/* 라이프 (로즈/레드 포인트) */
+#LifeText {
+    border-left-color: #FB7185;
+    color: #FECDD3;
+}
+
+/* 적 / 웨이브 정보 (스카이 블루 포인트) */
+#EnemyText {
+    margin-right: 0;
+    border-left-color: #38BDF8;
+    color: #E0F2FE;
+}
+
+    /* 결과 모달 팝업 (화면 정중앙) */
+#ResultPanel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(8, 12, 22, 0.72);
+    align-items: center;
+    justify-content: center;
+}
+
+/* 결과 타이틀 (VICTORY / GAME OVER) */
+#ResultText {
+    margin-bottom: 24px;
+    padding: 8px 16px;
+    color: #F8FAFC;
+    font-size: 28px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+}
+
+/* 승리 / 패배 상태별 컬러 포인트 (선택 사용) */
+#ResultPanel.victory {
+    border-color: rgba(52, 211, 153, 0.65);
+}
+
+#ResultPanel.victory #ResultText {
+    color: #34D399;
+}
+
+#ResultPanel.defeat {
+    border-color: rgba(251, 113, 133, 0.65);
+}
+
+#ResultPanel.defeat #ResultText {
+    color: #FB7185;
+}
+
+/* 재시작 버튼 */
+#RestartBtn {
+    min-width: 160px;
+    padding: 12px 24px;
+    background-image: none;
+    background-color: #0284C7;
+    border-width: 1px;
+    border-bottom-width: 3px;
+    border-color: #38BDF8;
+    border-bottom-color: #075985;
+    border-radius: 10px;
+    color: #FFFFFF;
+    font-size: 16px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    transition-property: background-color, border-color, scale, translate;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
+}
+
+#RestartBtn:hover {
+    background-color: #0EA5E9;
+    border-color: #7DD3FC;
+    border-bottom-color: #0369A1;
+    scale: 1.05 1.05;
+    translate: 0 -2px;
+}
+
+#RestartBtn:active {
+    background-color: #0369A1;
+    scale: 0.96 0.96;
+    translate: 0 1px;
+    border-bottom-width: 1px;
+}
+/* 다음 스테이지 버튼 (에메랄드 그린) */
+#NextBtn {
+    min-width: 160px;
+    margin-top: 12px;
+    padding: 12px 24px;
+    background-image: none;
+    background-color: #059669;
+    border-width: 1px;
+    border-bottom-width: 3px;
+    border-color: #34D399;
+    border-bottom-color: #064E3B;
+    border-radius: 10px;
+    color: #FFFFFF;
+    font-size: 16px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    transition-property: background-color, border-color, scale, translate;
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
+}
+
+#NextBtn:hover {
+    background-color: #10B981;
+    border-color: #6EE7B7;
+    border-bottom-color: #065F46;
+    scale: 1.05 1.05;
+    translate: 0 -2px;
+}
+
+#NextBtn:active {
+    background-color: #047857;
+    scale: 0.96 0.96;
+    translate: 0 1px;
+    border-bottom-width: 1px;
+}
+
+/* 마지막 스테이지 등에서 비활성화할 때 */
+#NextBtn:disabled {
+    background-color: #334155;
+    border-color: #475569;
+    border-bottom-color: #1E293B;
+    color: #94A3B8;
+    scale: 1 1;
+    translate: 0 0;
+}
+
+
+

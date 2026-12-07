@@ -11,7 +11,7 @@ public class TowerBuilder : MonoBehaviour
     public GameUIController gameUI;
     public int towerCost = 10;
     public int refundGold = 5;
-    public Vector3 towerSpawnOffset = new Vector3(0f, 0.8f, 0f);
+    public Vector3 towerSpawnOffset = new Vector3(0f, 0.3f, 0f);
     public bool isMenuOpen;
     public List<Vector3Int> towerCells = new List<Vector3Int>();
     public List<GameObject> placedTowers = new List<GameObject>();

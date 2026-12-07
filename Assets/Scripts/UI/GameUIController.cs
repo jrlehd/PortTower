@@ -7,7 +7,6 @@ public class GameUIController : MonoBehaviour
 {
     public WaveManager waveManager;
     public TowerBuilder towerBuilder;
-    public RenderTexture minimapTexture;
     PanelRenderer panelRenderer;
     Camera mainCamera;
     CameraController cameraController;
@@ -25,7 +24,6 @@ public class GameUIController : MonoBehaviour
     VisualElement towerLabPanel;
     VisualElement waveWaitBar;
     VisualElement topLeftHud;
-    VisualElement minimapFrame;
     VisualElement skillBar;
     Label gameOverInfoLabel;
     Label gameClearInfoLabel;
@@ -83,7 +81,6 @@ public class GameUIController : MonoBehaviour
         towerLabPanel = root.Q<VisualElement>("TowerLabPanel");
         waveWaitBar = root.Q<VisualElement>("WaveWaitBar");
         topLeftHud = root.Q<VisualElement>("TopLeftHud");
-        minimapFrame = root.Q<VisualElement>("MinimapFrame");
         skillBar = root.Q<VisualElement>("SkillBar");
 
         SetNonBlockingContainers();
@@ -104,7 +101,7 @@ public class GameUIController : MonoBehaviour
         openLabFromOverBtn = root.Q<Button>("OpenLabFromOverBtn");
         nextWaveNowButton = root.Q<Button>("NextWaveNowButton");
 
-        gameHudUI.Init(root, waveManager, mainCamera, cameraController, playerSkills, minimapTexture);
+        gameHudUI.Init(root, waveManager, mainCamera, cameraController, playerSkills);
         towerMenuUI.Init(root, towerBuilder, mainCamera);
         augmentAndLabUI.Init(root, towerBuilder, towerMenuUI);
         RegisterButtonCallbacks();
@@ -241,7 +238,6 @@ public class GameUIController : MonoBehaviour
         Vector2 panelPos = RuntimePanelUtils.ScreenToPanel(root.panel, topOriginPos);
 
         if (IsPanelPosOverElement(panelPos, topLeftHud) == true ||
-            IsPanelPosOverElement(panelPos, minimapFrame) == true ||
             IsPanelPosOverElement(panelPos, menuButton) == true ||
             IsPanelPosOverElement(panelPos, waveWaitBar) == true ||
             IsPanelPosOverElement(panelPos, skillBar) == true)
@@ -489,7 +485,10 @@ public class GameUIController : MonoBehaviour
     //게임 종료 버튼 클릭
     void OnQuitButtonClicked(ClickEvent evt)
     {
-        Application.Quit();
+        // Application.Quit();
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.ExitPlaymode();
+#endif
     }
 
     //타워 해금 현황 창 열기

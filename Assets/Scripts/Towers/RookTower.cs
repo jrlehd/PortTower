@@ -13,7 +13,7 @@ public class RookTower : TowerBase
     void Start()
     {
         attackInterval = 2f;
-        attackDamage = 10;
+        attackDamage = 12;
         anim = GetComponent<Animator>();
     }
 
