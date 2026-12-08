@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  m_Sprite: {fileID: 4282135639742286997, guid: 95242376e296aa445ad5aec5e39a8f1e, type: 3}
   m_Color: {r: 0.8584906, g: 0.7268603, b: 0.14173192, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -143,3 +143,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoldItem
   goldAmount: 10
+  dropDelay: 0.4
+  magnetSpeed: 14

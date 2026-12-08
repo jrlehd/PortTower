@@ -433,7 +433,7 @@ public class TowerMenuUI
                 return;
             }
 
-            ShowGoldWarning(towerBuilder.GetFinalTowerCost());
+            ShowGoldWarning(towerBuilder.GetFinalTowerCost(towerIndex));
         }
     }
 
@@ -448,7 +448,7 @@ public class TowerMenuUI
         int cost = 10;
         if (towerBuilder != null)
         {
-            cost = towerBuilder.GetFinalTowerCost();
+            cost = towerBuilder.GetFinalTowerCost(towerIndex);
         }
 
         bool unlocked = true;

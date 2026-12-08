@@ -1,8 +1,7 @@
 using UnityEngine;
 using System.IO;
 
-//진행도 파일 저장 및 불러오기
-public static class SaveManager
+public static class SaveManager //static 으로 만든 이유는 세이브를 관할하는 스크립트가 여러개면 안되니깐.
 {
     static string GetSavePath()
     {
@@ -18,24 +17,21 @@ public static class SaveManager
             return 0;
         }
 
-        string content = File.ReadAllText(path).Trim();
-        if (int.TryParse(content, out int savedStage) == true)
-        {
-            return savedStage;
-        }
-        return 0;
+        string text = File.ReadAllText(path);
+        int stage = int.Parse(text);
+        return stage;
     }
 
-    public static void SaveStage(int unlockedStage)
+    public static void SaveStage(int stage)
     {
-        int currentSaved = LoadSave();
-        if (unlockedStage <= currentSaved)
+        int currentClear = LoadSave(); //기존에 클리어한 값을 받아옴
+
+        if (stage <= currentClear)
         {
             return;
         }
 
         string path = GetSavePath();
-        File.WriteAllText(path, unlockedStage.ToString());
-        Debug.Log($"스테이지 해금 저장 완료: {unlockedStage} ({path})");
+        File.WriteAllText(path, stage + "");
     }
 }

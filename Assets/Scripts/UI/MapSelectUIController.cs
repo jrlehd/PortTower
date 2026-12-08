@@ -52,8 +52,8 @@ public class MapSelectUIController : MonoBehaviour
             return;
         }
 
-        int savedStage = SaveManager.LoadSave();
-        bool isDesertUnlocked = savedStage >= 2;
+        int cleared = SaveManager.LoadSave();
+        bool isDesertUnlocked = cleared >= 1;
         stage2Button.SetEnabled(isDesertUnlocked);
 
         if (isDesertUnlocked == true)
@@ -88,7 +88,7 @@ public class MapSelectUIController : MonoBehaviour
     //2스테이지 사막 시작
     void OnStage2Clicked(ClickEvent evt)
     {
-        if (SaveManager.LoadSave() < 2)
+        if (SaveManager.LoadSave() < 1)
         {
             return;
         }

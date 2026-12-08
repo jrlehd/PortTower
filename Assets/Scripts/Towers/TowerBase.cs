@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 //타워 공통 베이스
@@ -23,8 +22,9 @@ public class TowerBase : MonoBehaviour
     SpriteRenderer towerRenderer;
     GameObject buildBarRoot;
     Transform buildBarFill;
-    List<Collider2D> hitBuffer = new List<Collider2D>();
-    ContactFilter2D noFilter = new ContactFilter2D().NoFilter();
+    float buildBarMaxWidth = 1f;
+    float buildBarHeight = 0.11f;
+    float buildBarFillY;
     static Sprite sharedBarSprite;
 
     void Awake()
@@ -81,6 +81,25 @@ public class TowerBase : MonoBehaviour
             towerRenderer.color = c;
         }
 
+        Transform barParent = transform.Find("Builder");
+        if (barParent == null)
+        {
+            barParent = transform.Find("BuildBar");
+        }
+        Transform prefabFill = barParent != null ? barParent.Find("Fill") : null;
+        if (prefabFill != null)
+        {
+            buildBarFill = prefabFill;
+            buildBarMaxWidth = buildBarFill.localScale.x;
+            buildBarHeight = buildBarFill.localScale.y;
+            buildBarFillY = buildBarFill.localPosition.y;
+            buildBarRoot = barParent.gameObject;
+            buildBarRoot.SetActive(true);
+            buildBarFill.localScale = new Vector3(0f, buildBarHeight, 1f);
+            buildBarFill.localPosition = new Vector3(-buildBarMaxWidth * 0.5f, buildBarFillY, 0f);
+            return;
+        }
+
         if (sharedBarSprite == null)
         {
             Texture2D tex = new Texture2D(2, 2);
@@ -124,8 +143,8 @@ public class TowerBase : MonoBehaviour
         float ratio = Mathf.Clamp01(buildTimer / buildDuration);
         if (buildBarFill != null)
         {
-            buildBarFill.localScale = new Vector3(ratio, 0.11f, 1f);
-            buildBarFill.localPosition = new Vector3(-0.5f + ratio * 0.5f, 0f, 0f);
+            buildBarFill.localScale = new Vector3(buildBarMaxWidth * ratio, buildBarHeight, 1f);
+            buildBarFill.localPosition = new Vector3(-(buildBarMaxWidth - buildBarMaxWidth * ratio) * 0.5f, buildBarFillY, 0f);
         }
 
         if (buildTimer >= buildDuration)
@@ -146,7 +165,7 @@ public class TowerBase : MonoBehaviour
         }
         if (buildBarRoot != null)
         {
-            Destroy(buildBarRoot);
+            buildBarRoot.SetActive(false);
         }
     }
 
@@ -260,23 +279,17 @@ public class TowerBase : MonoBehaviour
     public virtual void FindNearestTarget()
     {
         float currentRange = GetFinalRange();
-        hitBuffer.Clear();
-        Physics2D.OverlapCircle(transform.position, currentRange, noFilter, hitBuffer);
-
+        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
         EnemyController nearestEnemy = null;
-        float minDistance = float.MaxValue;
+        float shortestDistance = currentRange;
 
-        for (int i = 0; i < hitBuffer.Count; i++)
+        for (int i = 0; i < enemies.Length; i++)
         {
-            EnemyController enemy = hitBuffer[i].GetComponent<EnemyController>();
-            if (enemy != null)
+            float dist = Vector2.Distance(transform.position, enemies[i].transform.position);
+            if (dist <= shortestDistance)
             {
-                float dist = Vector2.Distance(transform.position, enemy.transform.position);
-                if (dist < minDistance)
-                {
-                    minDistance = dist;
-                    nearestEnemy = enemy;
-                }
+                shortestDistance = dist;
+                nearestEnemy = enemies[i].GetComponent<EnemyController>();
             }
         }
 

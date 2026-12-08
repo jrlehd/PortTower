@@ -49,7 +49,7 @@ GameObject:
   - component: {fileID: 5965287405977018707}
   m_Layer: 0
   m_Name: Pawn
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -207,9 +207,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   path: {fileID: 0}
   goldPrefab: {fileID: 869468375653966494, guid: 4a24e473f9ba6e94b94d441edc948331, type: 3}
-  moveSpeed: 1.1
+  moveSpeed: 0.55
   verticalSpeedRatio: 0.75
-  maxHealth: 32
+  maxHealth: 96
   currentHealth: 0
   rewardGold: 10
   dieDelay: 0.6

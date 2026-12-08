@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Tilemaps;
 using UnityEngine.UIElements;
 
 //인게임 상단/하단 HUD, 미니맵, 스킬 쿨타임 및 포탈 안내 UI 담당
@@ -10,9 +12,13 @@ public class GameHudUI
     Camera mainCamera;
     CameraController cameraController;
     PlayerSkills playerSkills;
+    TowerBuilder towerBuilder;
     VisualElement waveWaitBar;
     VisualElement portalGuideBar;
     VisualElement skillTooltipBox;
+    VisualElement playerMoveTutorial;
+    VisualElement skillTutorialArrow;
+    VisualElement tileTutorialArrow;
     Label skillTooltipTitle;
     Label skillTooltipDesc;
     Label waveLabel;
@@ -29,6 +35,15 @@ public class GameHudUI
     int lastQSec = -2;
     int lastWSec = -2;
     int lastESec = -2;
+    bool tutorialStarted;
+    bool playerHintHidden;
+    bool skillTutorialDone;
+    bool tileTutorialDone;
+    bool blinkState;
+    bool hasTutorialTilePos;
+    float tutorialTimer;
+    float blinkTimer;
+    Vector3 tutorialTileWorldPos;
     List<string> skillTitles = new List<string> { "왕의 칙령 [Q]", "진형 압축 넉백 [Space]", "서리 스턴 다트 [E]" };
     List<string> skillDescs = new List<string>
     {
@@ -38,17 +53,21 @@ public class GameHudUI
     };
 
     //UI 요소 연결 및 초기화
-    public void Init(VisualElement rootElement, WaveManager waveMgr, Camera cam, CameraController camCtrl, PlayerSkills skills)
+    public void Init(VisualElement rootElement, WaveManager waveMgr, Camera cam, CameraController camCtrl, PlayerSkills skills, TowerBuilder builder)
     {
         root = rootElement;
         waveManager = waveMgr;
         mainCamera = cam;
         cameraController = camCtrl;
         playerSkills = skills;
+        towerBuilder = builder;
 
         waveWaitBar = root.Q<VisualElement>("WaveWaitBar");
         portalGuideBar = root.Q<VisualElement>("PortalGuideBar");
         skillTooltipBox = root.Q<VisualElement>("SkillTooltipBox");
+        playerMoveTutorial = root.Q<VisualElement>("PlayerMoveTutorial");
+        skillTutorialArrow = root.Q<VisualElement>("SkillTutorialArrow");
+        tileTutorialArrow = root.Q<VisualElement>("TileTutorialArrow");
         skillTooltipTitle = root.Q<Label>("SkillTooltipTitle");
         skillTooltipDesc = root.Q<Label>("SkillTooltipDesc");
         waveLabel = root.Q<Label>("WaveLabel");
@@ -82,6 +101,18 @@ public class GameHudUI
         {
             portalGuideLabel.pickingMode = PickingMode.Ignore;
         }
+        if (playerMoveTutorial != null)
+        {
+            playerMoveTutorial.pickingMode = PickingMode.Ignore;
+        }
+        if (skillTutorialArrow != null)
+        {
+            skillTutorialArrow.pickingMode = PickingMode.Ignore;
+        }
+        if (tileTutorialArrow != null)
+        {
+            tileTutorialArrow.pickingMode = PickingMode.Ignore;
+        }
     }
 
     //하단 스킬 박스 호버 이벤트 등록
@@ -99,6 +130,12 @@ public class GameHudUI
     //스킬 박스 마우스 호버 시 설명 표시
     void OnSkillHoverEnter(PointerEnterEvent evt)
     {
+        if (skillTutorialDone == false && skillTutorialArrow != null)
+        {
+            skillTutorialDone = true;
+            skillTutorialArrow.AddToClassList("hidden");
+        }
+
         VisualElement box = evt.currentTarget as VisualElement;
         if (box == null || box.userData == null || skillTooltipBox == null)
         {
@@ -153,6 +190,149 @@ public class GameHudUI
         UpdateWaveWaitUI();
         UpdatePortalGuideUI();
         UpdateSkillCooldownUI();
+        UpdateStage1Tutorial();
+    }
+
+    //스테이지 1 튜토리얼 안내 (이동 3초 + 스킬/타일 깜빡임 화살표)
+    void UpdateStage1Tutorial()
+    {
+        if (MainManager.instance == null || MainManager.instance.currentStage != 1 || MainManager.instance.IsGameStopped() == true)
+        {
+            return;
+        }
+
+        if (tutorialStarted == false)
+        {
+            tutorialStarted = true;
+            tutorialTimer = 0f;
+            FindTutorialTileWorldPos();
+
+            if (playerMoveTutorial != null)
+            {
+                playerMoveTutorial.RemoveFromClassList("hidden");
+                playerMoveTutorial.AddToClassList("tutorial-player-hint-show");
+            }
+            if (skillTutorialArrow != null)
+            {
+                skillTutorialArrow.RemoveFromClassList("hidden");
+            }
+            if (tileTutorialArrow != null && hasTutorialTilePos == true)
+            {
+                tileTutorialArrow.RemoveFromClassList("hidden");
+            }
+        }
+
+        tutorialTimer += Time.deltaTime;
+        blinkTimer += Time.deltaTime;
+        if (blinkTimer >= 0.5f)
+        {
+            blinkTimer = 0f;
+            blinkState = !blinkState;
+            if (skillTutorialArrow != null && skillTutorialDone == false)
+            {
+                skillTutorialArrow.EnableInClassList("tutorial-arrow-blink", blinkState);
+            }
+            if (tileTutorialArrow != null && tileTutorialDone == false)
+            {
+                tileTutorialArrow.EnableInClassList("tutorial-arrow-blink", blinkState);
+            }
+        }
+
+        if (playerHintHidden == false && playerMoveTutorial != null)
+        {
+            if (PlayerController.playerTransform != null)
+            {
+                PositionElementAtWorld(playerMoveTutorial, PlayerController.playerTransform.position + new Vector3(0f, 1.15f, 0f));
+            }
+            if (tutorialTimer >= 3.0f)
+            {
+                playerMoveTutorial.RemoveFromClassList("tutorial-player-hint-show");
+            }
+            if (tutorialTimer >= 3.5f)
+            {
+                playerHintHidden = true;
+                playerMoveTutorial.AddToClassList("hidden");
+            }
+        }
+
+        if (skillTutorialDone == false && skillTutorialArrow != null)
+        {
+            bool usedSkill = Keyboard.current != null && (Keyboard.current.qKey.wasPressedThisFrame || Keyboard.current.spaceKey.wasPressedThisFrame || Keyboard.current.eKey.wasPressedThisFrame);
+            if (usedSkill == true || tutorialTimer >= 12f)
+            {
+                skillTutorialDone = true;
+                skillTutorialArrow.AddToClassList("hidden");
+            }
+        }
+
+        if (tileTutorialDone == false && tileTutorialArrow != null)
+        {
+            if (hasTutorialTilePos == true)
+            {
+                PositionElementAtWorld(tileTutorialArrow, tutorialTileWorldPos + new Vector3(0f, 0.7f, 0f));
+            }
+            bool clickedOrBuiltTower = towerBuilder != null && (towerBuilder.isMenuOpen == true || towerBuilder.placedTowers.Count > 0);
+            if (clickedOrBuiltTower == true || hasTutorialTilePos == false || tutorialTimer >= 15f)
+            {
+                tileTutorialDone = true;
+                tileTutorialArrow.AddToClassList("hidden");
+            }
+        }
+    }
+
+    //튜토리얼용 설치 가능 타워 타일 1개 탐색
+    void FindTutorialTileWorldPos()
+    {
+        if (towerBuilder == null || towerBuilder.buildable == null)
+        {
+            return;
+        }
+
+        Tilemap tm = towerBuilder.buildable;
+        BoundsInt bounds = tm.cellBounds;
+        float bestDist = float.MaxValue;
+        Vector3 refPos = PlayerController.playerTransform != null ? PlayerController.playerTransform.position : Vector3.zero;
+
+        foreach (Vector3Int cell in bounds.allPositionsWithin)
+        {
+            if (tm.HasTile(cell) == true)
+            {
+                Vector3 center = tm.GetCellCenterWorld(cell);
+                float dist = Vector2.Distance(refPos, center);
+                if (dist < bestDist)
+                {
+                    bestDist = dist;
+                    tutorialTileWorldPos = center;
+                    hasTutorialTilePos = true;
+                }
+            }
+        }
+    }
+
+    //월드 좌표를 UI Toolkit 패널 좌표로 변환하여 배치
+    void PositionElementAtWorld(VisualElement element, Vector3 worldPos)
+    {
+        if (element == null || root == null || root.panel == null)
+        {
+            return;
+        }
+        if (mainCamera == null)
+        {
+            mainCamera = Camera.main;
+        }
+        if (mainCamera == null)
+        {
+            return;
+        }
+
+        Vector2 panelPos = RuntimePanelUtils.CameraTransformWorldToPanel(root.panel, worldPos, mainCamera);
+        float w = element.resolvedStyle.width;
+        float h = element.resolvedStyle.height;
+        if (float.IsNaN(w) == true || w <= 0f) w = 180f;
+        if (float.IsNaN(h) == true || h <= 0f) h = 36f;
+
+        element.style.left = panelPos.x - w * 0.5f;
+        element.style.top = panelPos.y - h;
     }
 
     //스킬 쿨타임 UI 갱신
@@ -180,11 +360,11 @@ public class GameHudUI
                 lastQSec = qSec;
                 if (qSec > 0)
                 {
-                    skillQLabel.text = $"[Q]\n{qSec}s";
+                    skillQLabel.text = $"Q\n{qSec}s";
                 }
                 else
                 {
-                    skillQLabel.text = "[Q]\n칙령";
+                    skillQLabel.text = "Q\n타워강화";
                 }
             }
         }
@@ -202,11 +382,11 @@ public class GameHudUI
                 lastWSec = wSec;
                 if (wSec > 0)
                 {
-                    skillSpaceLabel.text = $"[Space]\n{wSec}s";
+                    skillSpaceLabel.text = $"Space\n{wSec}s";
                 }
                 else
                 {
-                    skillSpaceLabel.text = "[Space]\n넉백";
+                    skillSpaceLabel.text = "Space\n넉백";
                 }
             }
         }
@@ -224,11 +404,11 @@ public class GameHudUI
                 lastESec = eSec;
                 if (eSec > 0)
                 {
-                    skillELabel.text = $"[E]\n{eSec}s";
+                    skillELabel.text = $"E\n{eSec}s";
                 }
                 else
                 {
-                    skillELabel.text = "[E]\n스턴";
+                    skillELabel.text = "E\n스턴";
                 }
             }
         }

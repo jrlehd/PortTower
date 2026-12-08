@@ -278,6 +278,8 @@ public class WaveManager : MonoBehaviour
     //스테이지 클리어 처리
     void ClearStage()
     {
+        SaveManager.SaveStage(MainManager.instance.currentStage);
+
         if (MainManager.instance.currentStage >= MainManager.instance.maxStages)
         {
             MainManager.instance.TriggerGameClear();

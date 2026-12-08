@@ -11,5 +11,27 @@
             <ui:Button name="ContinueButton" text="Continue" class="title-menu-btn" />
             <ui:Button name="QuitButton" text="Quit" class="title-menu-btn" />
         </ui:VisualElement>
+
+        <ui:Label text="© 2026 Gidong Portfolio. All rights reserved." class="copyright-text" />
+
+        <ui:VisualElement name="TitleUnlockPanel" class="title-unlock-panel">
+            <ui:Label text="타워 해금 현황" class="title-unlock-header" />
+            <ui:VisualElement name="TitleTowerRow0" class="title-unlock-row">
+                <ui:Label text="룩 타워" class="title-unlock-name" />
+                <ui:Label name="TitleTowerStatus0" text="해금됨" class="title-unlock-status" />
+            </ui:VisualElement>
+            <ui:VisualElement name="TitleTowerRow1" class="title-unlock-row">
+                <ui:Label text="비숍 타워" class="title-unlock-name" />
+                <ui:Label name="TitleTowerStatus1" text="해금됨" class="title-unlock-status" />
+            </ui:VisualElement>
+            <ui:VisualElement name="TitleTowerRow2" class="title-unlock-row">
+                <ui:Label text="나이트 타워" class="title-unlock-name" />
+                <ui:Label name="TitleTowerStatus2" text="잠김 (1판 플레이)" class="title-unlock-status" />
+            </ui:VisualElement>
+            <ui:VisualElement name="TitleTowerRow3" class="title-unlock-row">
+                <ui:Label text="퀸 타워" class="title-unlock-name" />
+                <ui:Label name="TitleTowerStatus3" text="잠김" class="title-unlock-status" />
+            </ui:VisualElement>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

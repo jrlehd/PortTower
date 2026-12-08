@@ -945,7 +945,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameUIController
   waveManager: {fileID: 1737080300}
   towerBuilder: {fileID: 1737080299}
-  minimapTexture: {fileID: 0}
 --- !u!1931382934 &578769227
 PanelRenderer:
   m_ObjectHideFlags: 0
@@ -1889,7 +1888,7 @@ MonoBehaviour:
   gameUI: {fileID: 578769226}
   towerCost: 10
   refundGold: 5
-  towerSpawnOffset: {x: 0, y: 0.3, z: 0}
+  towerSpawnOffset: {x: -0.04, y: 0.5, z: 0}
   isMenuOpen: 0
   towerCells: []
   placedTowers: []

@@ -4,12 +4,14 @@ using UnityEngine;
 public class KnightTower : TowerBase
 {
     public GameObject bulletPrefab;
+    public Animator effectAnim;
     Animator anim;
 
     void Start()
     {
         attackInterval = 0.15f;
         attackDamage = 1;
+        BalanceXmlManager.ApplyToTower(this);
         anim = GetComponent<Animator>();
     }
 
@@ -21,7 +23,11 @@ public class KnightTower : TowerBase
             return;
         }
 
-        if (anim != null)
+        if (effectAnim != null)
+        {
+            effectAnim.SetTrigger("Attack");
+        }
+        else if (anim != null)
         {
             anim.SetTrigger("Attack");
         }

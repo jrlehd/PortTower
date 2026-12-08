@@ -4,6 +4,7 @@ using UnityEngine;
 public class RookTower : TowerBase
 {
     public GameObject projectilePrefab;
+    public Animator effectAnim;
     public float fireDelay = 0.35f;
     Animator anim;
     bool isWaitingFire;
@@ -14,6 +15,7 @@ public class RookTower : TowerBase
     {
         attackInterval = 2f;
         attackDamage = 12;
+        BalanceXmlManager.ApplyToTower(this);
         anim = GetComponent<Animator>();
     }
 
@@ -41,7 +43,11 @@ public class RookTower : TowerBase
             return;
         }
 
-        if (anim != null)
+        if (effectAnim != null)
+        {
+            effectAnim.SetTrigger("Attack");
+        }
+        else if (anim != null)
         {
             anim.SetTrigger("Attack");
         }

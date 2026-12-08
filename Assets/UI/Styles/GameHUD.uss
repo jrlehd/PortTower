@@ -38,11 +38,24 @@
 }
 
 .hud-gold-icon {
-    width: 24px;
-    height: 24px;
-    margin-right: 6px;
-    background-image: url("/Assets/Art/UI/Gold_Coin.png");
-    -unity-background-scale-mode: scale-to-fit;
+    width: 22px;
+    height: 22px;
+    margin-right: 7px;
+    border-radius: 11px;
+    background-color: rgb(240, 190, 55);
+    border-width: 2px;
+    border-color: rgb(255, 232, 130);
+    justify-content: center;
+    align-items: center;
+}
+
+.hud-gold-icon-text {
+    color: rgb(65, 42, 8);
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    margin: 0;
+    padding: 0;
 }
 
 .hud-gold {
@@ -82,45 +95,148 @@
 }
 
 .skill-box {
-    width: 72px;
-    height: 72px;
-    justify-content: flex-end;
+    width: 68px;
+    height: 68px;
+    justify-content: center;
     align-items: center;
-    padding-bottom: 5px;
-    background-color: rgba(18, 24, 34, 0.9);
-    -unity-background-scale-mode: scale-to-fit;
-    margin: 0 8px;
+    padding: 6px 4px;
+    background-color: rgba(20, 26, 38, 0.92);
+    margin: 0 7px;
     border-radius: 10px;
+    border-width: 1.5px;
+    border-color: rgba(140, 175, 215, 0.45);
+    transition-property: scale, border-color;
+    transition-duration: 0.15s;
+}
+
+.skill-box-q {
+    border-color: rgba(245, 200, 90, 0.6);
+}
+
+.skill-box-space {
+    border-color: rgba(105, 205, 245, 0.6);
+}
+
+.skill-box-e {
+    border-color: rgba(140, 225, 255, 0.6);
+}
+
+.skill-icon-wrap {
+    width: 24px;
+    height: 22px;
+    margin-bottom: 4px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+}
+
+.skill-glyph-q {
+    width: 14px;
+    height: 14px;
+    background-color: rgba(250, 210, 95, 0.25);
     border-width: 2px;
-    border-color: rgba(110, 200, 255, 0.65);
+    border-color: rgb(250, 210, 95);
+    rotate: 45deg;
 }
 
-#SkillQBox {
-    background-image: url("/Assets/Art/UI/Skill_UI_Icons_Sheet.png#Skill_UI_Icons_Sheet_0");
+.skill-glyph-space-1 {
+    width: 10px;
+    height: 10px;
+    border-top-width: 2.5px;
+    border-right-width: 2.5px;
+    border-color: rgb(115, 215, 250);
+    rotate: 45deg;
+    margin-right: -3px;
 }
 
-#SkillSpaceBox {
-    background-image: url("/Assets/Art/UI/Skill_UI_Icons_Sheet.png#Skill_UI_Icons_Sheet_1");
+.skill-glyph-space-2 {
+    width: 10px;
+    height: 10px;
+    border-top-width: 2.5px;
+    border-right-width: 2.5px;
+    border-color: rgb(180, 238, 255);
+    rotate: 45deg;
 }
 
-#SkillEBox {
-    background-image: url("/Assets/Art/UI/Skill_UI_Icons_Sheet.png#Skill_UI_Icons_Sheet_2");
+.skill-glyph-e {
+    width: 14px;
+    height: 14px;
+    border-width: 2px;
+    border-color: rgb(155, 230, 255);
+    background-color: rgba(155, 230, 255, 0.25);
+    border-radius: 3px;
+    rotate: 45deg;
 }
 
 .skill-box:hover {
-    border-color: rgb(255, 220, 100);
+    border-color: rgb(255, 225, 125);
     scale: 1.06 1.06;
 }
 
 .skill-text {
-    color: rgb(255, 250, 230);
-    font-size: 12px;
+    color: rgb(225, 235, 248);
+    font-size: 11px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 1);
-    background-color: rgba(10, 14, 22, 0.68);
-    padding: 1px 5px;
-    border-radius: 4px;
+    margin: 0;
+    padding: 0;
+}
+
+.tutorial-player-hint {
+    position: absolute;
+    padding: 6px 12px;
+    background-color: rgba(14, 18, 28, 0.92);
+    border-width: 1.5px;
+    border-color: rgb(255, 215, 100);
+    border-radius: 8px;
+    opacity: 0;
+    translate: 0 6px;
+    transition-property: opacity, translate;
+    transition-duration: 0.45s;
+    transition-timing-function: ease-out;
+}
+
+.tutorial-player-hint-show {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.tutorial-hint-text {
+    color: rgb(255, 245, 205);
+    font-size: 13px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.tutorial-tile-hint {
+    position: absolute;
+}
+
+.tutorial-arrow-box {
+    align-items: center;
+    margin-bottom: 6px;
+    padding: 4px 10px;
+    background-color: rgba(14, 18, 28, 0.85);
+    border-radius: 6px;
+    border-width: 1px;
+    border-color: rgba(255, 215, 100, 0.65);
+    opacity: 1;
+    translate: 0 0;
+    transition-property: opacity, translate;
+    transition-duration: 0.5s;
+    transition-timing-function: ease-in-out;
+}
+
+.tutorial-arrow-blink {
+    opacity: 0.25;
+    translate: 0 -6px;
+}
+
+.tutorial-arrow-text {
+    color: rgb(255, 225, 115);
+    font-size: 13px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
 }
 
 .overlay-panel {
@@ -515,52 +631,22 @@
 
 .radial-node-btn {
     position: absolute;
-    width: 76px;
-    height: 76px;
-    padding-top: 38px;
+    width: 72px;
+    height: 58px;
     font-size: 12px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 1);
-    color: rgb(255, 255, 255);
-    background-color: rgba(24, 32, 48, 0.92);
-    -unity-background-scale-mode: scale-to-fit;
-    border-width: 2px;
-    border-color: rgb(135, 175, 235);
-    border-radius: 38px;
-}
-
-#TowerBtn0 {
-    background-image: url("/Assets/Art/UI/Tower_UI_Icons_Sheet.png#Tower_UI_Icons_Sheet_0");
-}
-
-#TowerBtn1 {
-    background-image: url("/Assets/Art/UI/Tower_UI_Icons_Sheet.png#Tower_UI_Icons_Sheet_1");
-}
-
-#TowerBtn2 {
-    background-image: url("/Assets/Art/UI/Tower_UI_Icons_Sheet.png#Tower_UI_Icons_Sheet_2");
-}
-
-#TowerBtn3 {
-    background-image: url("/Assets/Art/UI/Tower_UI_Icons_Sheet.png#Tower_UI_Icons_Sheet_3");
-}
-
-#UpgradeTowerButton {
-    background-image: url("/Assets/Art/UI/Tower_UI_Icons_Sheet.png#Tower_UI_Icons_Sheet_4");
-}
-
-#RelocateButton {
-    background-image: url("/Assets/Art/UI/Tower_UI_Icons_Sheet.png#Tower_UI_Icons_Sheet_5");
-}
-
-#DemolishButton {
-    background-image: url("/Assets/Art/UI/Tower_UI_Icons_Sheet.png#Tower_UI_Icons_Sheet_6");
+    color: rgb(235, 240, 248);
+    background-color: rgba(30, 38, 52, 0.94);
+    border-width: 1.5px;
+    border-color: rgba(145, 175, 215, 0.65);
+    border-radius: 12px;
 }
 
 .radial-node-btn:hover {
-    scale: 1.08 1.08;
-    border-color: rgb(255, 215, 110);
+    scale: 1.06 1.06;
+    background-color: rgba(45, 58, 80, 0.98);
+    border-color: rgb(240, 205, 110);
 }
 
 .radial-btn-selected {
@@ -684,4 +770,99 @@
     border-width: 1px;
     border-color: rgba(255, 210, 110, 0.65);
     border-radius: 8px;
+}
+
+.debug-top-btn {
+    height: 36px;
+    padding: 0 10px;
+    margin-right: 8px;
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: rgb(255, 225, 130);
+    background-color: rgba(25, 34, 50, 0.9);
+    border-radius: 6px;
+    border-width: 1px;
+    border-color: rgba(255, 210, 100, 0.55);
+}
+
+.debug-top-btn:hover {
+    background-color: rgb(45, 62, 90);
+}
+
+.debug-card {
+    background-color: rgba(20, 25, 36, 0.97);
+    padding: 20px 24px;
+    border-radius: 12px;
+    border-width: 2px;
+    border-color: rgb(255, 205, 95);
+    width: 640px;
+}
+
+.debug-section-title {
+    color: rgb(160, 210, 255);
+    font-size: 13px;
+    -unity-font-style: bold;
+    margin-top: 8px;
+    margin-bottom: 6px;
+}
+
+.debug-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.debug-row-label {
+    width: 55px;
+    color: rgb(255, 240, 190);
+    font-size: 13px;
+    -unity-font-style: bold;
+}
+
+.debug-field {
+    flex-grow: 1;
+    margin-right: 6px;
+}
+
+.debug-field > Label {
+    min-width: 34px;
+    color: rgb(200, 210, 225);
+    font-size: 11px;
+}
+
+.debug-status-label {
+    color: rgb(140, 235, 175);
+    font-size: 11px;
+    margin-top: 8px;
+    margin-bottom: 10px;
+    white-space: normal;
+}
+
+.debug-btn-row {
+    flex-direction: row;
+    justify-content: center;
+}
+
+.debug-action-btn {
+    width: 120px;
+    height: 40px;
+    margin: 0 5px;
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    background-color: rgb(55, 115, 195);
+    border-radius: 8px;
+    border-width: 0;
+}
+
+.debug-save-btn {
+    width: 120px;
+    height: 40px;
+    margin: 0 5px;
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    background-color: rgb(45, 145, 85);
+    border-radius: 8px;
+    border-width: 0;
 }

@@ -43,6 +43,50 @@ public class TitleUIController : MonoBehaviour
         }
 
         RefreshContinueButton();
+        RefreshTowerUnlockList();
+    }
+
+    //타이틀 오른쪽 타워 해금 현황 갱신
+    void RefreshTowerUnlockList()
+    {
+        if (root == null)
+        {
+            return;
+        }
+
+        for (int i = 0; i < 4; i++)
+        {
+            VisualElement row = root.Q<VisualElement>($"TitleTowerRow{i}");
+            Label statusLabel = root.Q<Label>($"TitleTowerStatus{i}");
+            bool isUnlocked = i < 2;
+
+            if (MainManager.instance != null && i < MainManager.instance.unlockedTowers.Count)
+            {
+                isUnlocked = MainManager.instance.unlockedTowers[i];
+            }
+
+            if (row != null)
+            {
+                row.EnableInClassList("title-unlock-row-locked", !isUnlocked);
+            }
+
+            if (statusLabel != null)
+            {
+                statusLabel.EnableInClassList("title-unlock-status-locked", !isUnlocked);
+                if (isUnlocked == true)
+                {
+                    statusLabel.text = "해금됨";
+                }
+                else if (i == 2)
+                {
+                    statusLabel.text = "잠김 (1판 플레이)";
+                }
+                else
+                {
+                    statusLabel.text = "잠김";
+                }
+            }
+        }
     }
 
     //이어하기 버튼 활성화 여부 갱신
@@ -93,9 +137,7 @@ public class TitleUIController : MonoBehaviour
     void OnQuitClicked(ClickEvent evt)
     {
         Debug.Log("게임 종료가 호출되었습니다.");
-        // Application.Quit();
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.ExitPlaymode();
-#endif
+        // Application.Quit(); //빌드 이후 끌때 사용
+        UnityEditor.EditorApplication.ExitPlaymode(); //유니티 플레이모드에서 사용
     }
 }

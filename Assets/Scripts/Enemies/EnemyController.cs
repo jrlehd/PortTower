@@ -39,6 +39,7 @@ public class EnemyController : MonoBehaviour
         {
             originalColor = sr.color;
         }
+        BalanceXmlManager.ApplyToEnemy(this);
     }
 
     void Start()
@@ -361,6 +362,7 @@ public class EnemyController : MonoBehaviour
             return;
         }
         isDead = true;
+        gameObject.tag = "Untagged";
 
         if (MainManager.instance != null)
         {
@@ -378,6 +380,7 @@ public class EnemyController : MonoBehaviour
             return;
         }
         isDead = true;
+        gameObject.tag = "Untagged";
 
         int finalReward = rewardGold;
         if (MainManager.instance != null)

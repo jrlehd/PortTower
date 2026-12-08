@@ -294,7 +294,6 @@ public class MainManager : MonoBehaviour
         currentWave = 1;
         currentGold = startingGold;
         isStageCleared = false;
-        SaveManager.SaveStage(currentStage);
         Debug.Log($"스테이지 {currentStage} 진입!");
     }
 

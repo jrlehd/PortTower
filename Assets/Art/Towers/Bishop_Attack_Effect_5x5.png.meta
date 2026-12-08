@@ -1,0 +1,1088 @@
+fileFormatVersion: 2
+guid: db26bfac26e089b4eb9831f05b3c0358
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1007721738438257823
+    second: Bishop_Attack_Effect_5x5_0
+  - first:
+      213: -6146418708750962414
+    second: Bishop_Attack_Effect_5x5_1
+  - first:
+      213: -2514744955643580501
+    second: Bishop_Attack_Effect_5x5_2
+  - first:
+      213: 7955002426469801870
+    second: Bishop_Attack_Effect_5x5_3
+  - first:
+      213: 5943985375025440132
+    second: Bishop_Attack_Effect_5x5_4
+  - first:
+      213: 934162350177046502
+    second: Bishop_Attack_Effect_5x5_5
+  - first:
+      213: 2563823983272843079
+    second: Bishop_Attack_Effect_5x5_6
+  - first:
+      213: 1864785272628234690
+    second: Bishop_Attack_Effect_5x5_7
+  - first:
+      213: 2105037649183332290
+    second: Bishop_Attack_Effect_5x5_8
+  - first:
+      213: 2318289478640755295
+    second: Bishop_Attack_Effect_5x5_9
+  - first:
+      213: -7013962463678437386
+    second: Bishop_Attack_Effect_5x5_10
+  - first:
+      213: -1181091028346388242
+    second: Bishop_Attack_Effect_5x5_11
+  - first:
+      213: 4396101630839594369
+    second: Bishop_Attack_Effect_5x5_12
+  - first:
+      213: 8885451618665941482
+    second: Bishop_Attack_Effect_5x5_13
+  - first:
+      213: 2341712848214580341
+    second: Bishop_Attack_Effect_5x5_14
+  - first:
+      213: 182601265496643228
+    second: Bishop_Attack_Effect_5x5_15
+  - first:
+      213: 163394353937982251
+    second: Bishop_Attack_Effect_5x5_16
+  - first:
+      213: -1865465090667454490
+    second: Bishop_Attack_Effect_5x5_17
+  - first:
+      213: -7951728625012362462
+    second: Bishop_Attack_Effect_5x5_18
+  - first:
+      213: -9221263714845872941
+    second: Bishop_Attack_Effect_5x5_19
+  - first:
+      213: 3680165627255072865
+    second: Bishop_Attack_Effect_5x5_20
+  - first:
+      213: -76345966281166020
+    second: Bishop_Attack_Effect_5x5_21
+  - first:
+      213: -3971341858005394522
+    second: Bishop_Attack_Effect_5x5_22
+  - first:
+      213: 2154780808279380768
+    second: Bishop_Attack_Effect_5x5_23
+  - first:
+      213: 1370213070113389381
+    second: Bishop_Attack_Effect_5x5_24
+  - first:
+      213: -7458046496793393327
+    second: Bishop_Attack_Effect_5x5_25
+  - first:
+      213: 3304875100376192616
+    second: Bishop_Attack_Effect_5x5_26
+  - first:
+      213: 2241231816844293603
+    second: Bishop_Attack_Effect_5x5_27
+  - first:
+      213: -2238542992139925277
+    second: Bishop_Attack_Effect_5x5_28
+  - first:
+      213: -4317173255405636637
+    second: Bishop_Attack_Effect_5x5_29
+  - first:
+      213: 7857364493513227591
+    second: Bishop_Attack_Effect_5x5_30
+  - first:
+      213: 7625525911442951477
+    second: Bishop_Attack_Effect_5x5_31
+  - first:
+      213: -1400439395703549106
+    second: Bishop_Attack_Effect_5x5_32
+  - first:
+      213: -8424112410784647742
+    second: Bishop_Attack_Effect_5x5_33
+  - first:
+      213: -5567892625431091279
+    second: Bishop_Attack_Effect_5x5_34
+  - first:
+      213: -6288783775245643364
+    second: Bishop_Attack_Effect_5x5_35
+  - first:
+      213: 547913097868073631
+    second: Bishop_Attack_Effect_5x5_36
+  - first:
+      213: 7002004067186425986
+    second: Bishop_Attack_Effect_5x5_37
+  - first:
+      213: 7776878450266504920
+    second: Bishop_Attack_Effect_5x5_38
+  - first:
+      213: -3924201418818801710
+    second: Bishop_Attack_Effect_5x5_39
+  - first:
+      213: -965955480097904149
+    second: Bishop_Attack_Effect_5x5_40
+  - first:
+      213: 6382197489392322292
+    second: Bishop_Attack_Effect_5x5_41
+  - first:
+      213: -7804096189711477419
+    second: Bishop_Attack_Effect_5x5_42
+  - first:
+      213: 6800648097721290864
+    second: Bishop_Attack_Effect_5x5_43
+  - first:
+      213: -9126082354753884810
+    second: Bishop_Attack_Effect_5x5_44
+  - first:
+      213: -7655799856488258009
+    second: Bishop_Attack_Effect_5x5_45
+  - first:
+      213: 5131069967582208887
+    second: Bishop_Attack_Effect_5x5_46
+  - first:
+      213: 4018209482304691870
+    second: Bishop_Attack_Effect_5x5_47
+  - first:
+      213: -181135898368842539
+    second: Bishop_Attack_Effect_5x5_48
+  - first:
+      213: 7415771049405231346
+    second: Bishop_Attack_Effect_5x5_49
+  - first:
+      213: 7733851925532637204
+    second: Bishop_Attack_Effect_5x5_50
+  - first:
+      213: -6042350672827305084
+    second: Bishop_Attack_Effect_5x5_51
+  - first:
+      213: 8841905769078523113
+    second: Bishop_Attack_Effect_5x5_52
+  - first:
+      213: 6676014199109679504
+    second: Bishop_Attack_Effect_5x5_53
+  - first:
+      213: 4749481920126451814
+    second: Bishop_Attack_Effect_5x5_54
+  - first:
+      213: -6301518584427138237
+    second: Bishop_Attack_Effect_5x5_55
+  - first:
+      213: -5150725918495526551
+    second: Bishop_Attack_Effect_5x5_56
+  - first:
+      213: -4194866825362357188
+    second: Bishop_Attack_Effect_5x5_57
+  - first:
+      213: 5890039102657425199
+    second: Bishop_Attack_Effect_5x5_58
+  - first:
+      213: 4051287634536302429
+    second: Bishop_Attack_Effect_5x5_59
+  - first:
+      213: 2071538449378521707
+    second: Bishop_Attack_Effect_5x5_60
+  - first:
+      213: -5921040793058880398
+    second: Bishop_Attack_Effect_5x5_61
+  - first:
+      213: 6588241952830518757
+    second: Bishop_Attack_Effect_5x5_62
+  - first:
+      213: -3273514502357580623
+    second: Bishop_Attack_Effect_5x5_63
+  - first:
+      213: 1042589520925348103
+    second: Bishop_Attack_Effect_5x5_64
+  - first:
+      213: 2336291771291020880
+    second: Bishop_Attack_Effect_5x5_65
+  - first:
+      213: -5104148564927086136
+    second: Bishop_Attack_Effect_5x5_66
+  - first:
+      213: 3548336680070337057
+    second: Bishop_Attack_Effect_5x5_67
+  - first:
+      213: -1941664271768111331
+    second: Bishop_Attack_Effect_5x5_68
+  - first:
+      213: 5435400407114782671
+    second: Bishop_Attack_Effect_5x5_69
+  - first:
+      213: 2302183331584621480
+    second: Bishop_Attack_Effect_5x5_70
+  - first:
+      213: 3385506211897236990
+    second: Bishop_Attack_Effect_5x5_71
+  - first:
+      213: 4107288705588983851
+    second: Bishop_Attack_Effect_5x5_72
+  - first:
+      213: 550062921843748915
+    second: Bishop_Attack_Effect_5x5_73
+  - first:
+      213: -408453215487045900
+    second: Bishop_Attack_Effect_5x5_74
+  - first:
+      213: 6206773604235577267
+    second: Bishop_Attack_Effect_5x5_75
+  - first:
+      213: -6259093244075172266
+    second: Bishop_Attack_Effect_5x5_76
+  - first:
+      213: -7301910957796692665
+    second: Bishop_Attack_Effect_5x5_77
+  - first:
+      213: -4857062569629244844
+    second: Bishop_Attack_Effect_5x5_78
+  - first:
+      213: -994257730659154056
+    second: Bishop_Attack_Effect_5x5_79
+  - first:
+      213: -3863111759788517144
+    second: Bishop_Attack_Effect_5x5_80
+  - first:
+      213: 6894527205125009655
+    second: Bishop_Attack_Effect_5x5_81
+  - first:
+      213: 373089543156551042
+    second: Bishop_Attack_Effect_5x5_82
+  - first:
+      213: -6074639122009150292
+    second: Bishop_Attack_Effect_5x5_83
+  - first:
+      213: 2827459570296491168
+    second: Bishop_Attack_Effect_5x5_84
+  - first:
+      213: 3936104385360726434
+    second: Bishop_Attack_Effect_5x5_85
+  - first:
+      213: -2383557061292585511
+    second: Bishop_Attack_Effect_5x5_86
+  - first:
+      213: 133577852175358889
+    second: Bishop_Attack_Effect_5x5_87
+  - first:
+      213: 7862140251381481788
+    second: Bishop_Attack_Effect_5x5_88
+  - first:
+      213: 1799946440097026551
+    second: Bishop_Attack_Effect_5x5_89
+  - first:
+      213: -5344594219082779362
+    second: Bishop_Attack_Effect_5x5_90
+  - first:
+      213: -7282713993305866941
+    second: Bishop_Attack_Effect_5x5_91
+  - first:
+      213: -8308688885185445521
+    second: Bishop_Attack_Effect_5x5_92
+  - first:
+      213: -2684985588221701784
+    second: Bishop_Attack_Effect_5x5_93
+  - first:
+      213: 8611965721461212953
+    second: Bishop_Attack_Effect_5x5_94
+  - first:
+      213: 8480978380252184275
+    second: Bishop_Attack_Effect_5x5_95
+  - first:
+      213: 615068677148859158
+    second: Bishop_Attack_Effect_5x5_96
+  - first:
+      213: 2602945309656449901
+    second: Bishop_Attack_Effect_5x5_97
+  - first:
+      213: 1379530584266678178
+    second: Bishop_Attack_Effect_5x5_98
+  - first:
+      213: -8455755906641113711
+    second: Bishop_Attack_Effect_5x5_99
+  - first:
+      213: 5569600503767033292
+    second: Bishop_Attack_Effect_5x5_100
+  - first:
+      213: -4789924185147081511
+    second: Bishop_Attack_Effect_5x5_101
+  - first:
+      213: -7180912159977875392
+    second: Bishop_Attack_Effect_5x5_102
+  - first:
+      213: 3913461994338469862
+    second: Bishop_Attack_Effect_5x5_103
+  - first:
+      213: -499687300690229325
+    second: Bishop_Attack_Effect_5x5_104
+  - first:
+      213: -7909485380294449205
+    second: Bishop_Attack_Effect_5x5_105
+  - first:
+      213: 8529343317836583618
+    second: Bishop_Attack_Effect_5x5_106
+  - first:
+      213: 1125498568332449369
+    second: Bishop_Attack_Effect_5x5_107
+  - first:
+      213: -6243743850723842839
+    second: Bishop_Attack_Effect_5x5_108
+  - first:
+      213: -7238209292119479995
+    second: Bishop_Attack_Effect_5x5_109
+  - first:
+      213: 2155312744230433951
+    second: Bishop_Attack_Effect_5x5_110
+  - first:
+      213: 4696296935969463879
+    second: Bishop_Attack_Effect_5x5_111
+  - first:
+      213: -7826310896221791593
+    second: Bishop_Attack_Effect_5x5_112
+  - first:
+      213: -2096998629481333115
+    second: Bishop_Attack_Effect_5x5_113
+  - first:
+      213: 1441850345927141097
+    second: Bishop_Attack_Effect_5x5_114
+  - first:
+      213: 3561621818801400032
+    second: Bishop_Attack_Effect_5x5_115
+  - first:
+      213: -6879659944067903997
+    second: Bishop_Attack_Effect_5x5_116
+  - first:
+      213: 8414891903335068228
+    second: Bishop_Attack_Effect_5x5_117
+  - first:
+      213: -3697236100714007203
+    second: Bishop_Attack_Effect_5x5_118
+  - first:
+      213: -8573936246216784125
+    second: Bishop_Attack_Effect_5x5_119
+  - first:
+      213: 9156181642172943564
+    second: Bishop_Attack_Effect_5x5_120
+  - first:
+      213: 848461588906869507
+    second: Bishop_Attack_Effect_5x5_121
+  - first:
+      213: -7600742093380507964
+    second: Bishop_Attack_Effect_5x5_122
+  - first:
+      213: -1940550713079982096
+    second: Bishop_Attack_Effect_5x5_123
+  - first:
+      213: 77518837241472607
+    second: Bishop_Attack_Effect_5x5_124
+  - first:
+      213: 1806718950566429137
+    second: Bishop_Attack_Effect_5x5_125
+  - first:
+      213: -5098645166244179627
+    second: Bishop_Attack_Effect_5x5_126
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Bishop_Attack_Effect_5x5_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 820
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9c2d0cf4952cfd00800000000000000
+      internalID: 1007721738438257823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bishop_Attack_Effect_5x5_1
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 820
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2117510efb883baa0800000000000000
+      internalID: -6146418708750962414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bishop_Attack_Effect_5x5_2
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 820
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bafa82a59c4d91dd0800000000000000
+      internalID: -2514744955643580501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bishop_Attack_Effect_5x5_3
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 820
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8f5a193f88d56e60800000000000000
+      internalID: 7955002426469801870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bishop_Attack_Effect_5x5_4
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 820
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 485228cb4374d7250800000000000000
+      internalID: 5943985375025440132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bishop_Attack_Effect_5x5_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 616
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6efc8d445bfc6fc00800000000000000
+      internalID: 934162350177046502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bishop_Attack_Effect_5x5_6
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 616
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 747da9d3458849320800000000000000
+      internalID: 2563823983272843079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bishop_Attack_Effect_5x5_7
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 616
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c9c26d435c01e910800000000000000
+      internalID: 1864785272628234690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bishop_Attack_Effect_5x5_8
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 616
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c75566c698963d10800000000000000
+      internalID: 2105037649183332290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bishop_Attack_Effect_5x5_9
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 616
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5268ec7ff73c2020800000000000000
+      internalID: 2318289478640755295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bishop_Attack_Effect_5x5_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 412
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f7e5840d4669ae90800000000000000
+      internalID: -7013962463678437386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bishop_Attack_Effect_5x5_11
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 412
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee04308a7fbeb9fe0800000000000000
+      internalID: -1181091028346388242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bishop_Attack_Effect_5x5_12
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 412
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18d95b64427120d30800000000000000
+      internalID: 4396101630839594369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bishop_Attack_Effect_5x5_13
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 412
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae9c0878b277f4b70800000000000000
+      internalID: 8885451618665941482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bishop_Attack_Effect_5x5_14
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 412
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57c5cc3bd6f6f7020800000000000000
+      internalID: 2341712848214580341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bishop_Attack_Effect_5x5_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 208
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c96d67d22eab88200800000000000000
+      internalID: 182601265496643228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bishop_Attack_Effect_5x5_16
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 208
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2327c89c4e744200800000000000000
+      internalID: 163394353937982251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bishop_Attack_Effect_5x5_17
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 208
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6efdfd932698c16e0800000000000000
+      internalID: -1865465090667454490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bishop_Attack_Effect_5x5_18
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 208
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22335d312f8c5a190800000000000000
+      internalID: -7951728625012362462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bishop_Attack_Effect_5x5_19
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 208
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dca968f18d770080800000000000000
+      internalID: -9221263714845872941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bishop_Attack_Effect_5x5_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 168242fb323921330800000000000000
+      internalID: 3680165627255072865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bishop_Attack_Effect_5x5_21
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 4
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c33f6c78fb3c0fef0800000000000000
+      internalID: -76345966281166020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bishop_Attack_Effect_5x5_22
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 4
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6abd2f70f95f2e8c0800000000000000
+      internalID: -3971341858005394522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bishop_Attack_Effect_5x5_23
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 4
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02352568ab157ed10800000000000000
+      internalID: 2154780808279380768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bishop_Attack_Effect_5x5_24
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 4
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54bb4be0789f30310800000000000000
+      internalID: 1370213070113389381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4ea87faed34a4214e8add41b267d2d62
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":5.0,"y":5.0},"gridSpriteSize":{"x":204.0,"y":204.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Bishop_Attack_Effect_5x5_0: 1007721738438257823
+      Bishop_Attack_Effect_5x5_1: -6146418708750962414
+      Bishop_Attack_Effect_5x5_10: -7013962463678437386
+      Bishop_Attack_Effect_5x5_11: -1181091028346388242
+      Bishop_Attack_Effect_5x5_12: 4396101630839594369
+      Bishop_Attack_Effect_5x5_13: 8885451618665941482
+      Bishop_Attack_Effect_5x5_14: 2341712848214580341
+      Bishop_Attack_Effect_5x5_15: 182601265496643228
+      Bishop_Attack_Effect_5x5_16: 163394353937982251
+      Bishop_Attack_Effect_5x5_17: -1865465090667454490
+      Bishop_Attack_Effect_5x5_18: -7951728625012362462
+      Bishop_Attack_Effect_5x5_19: -9221263714845872941
+      Bishop_Attack_Effect_5x5_2: -2514744955643580501
+      Bishop_Attack_Effect_5x5_20: 3680165627255072865
+      Bishop_Attack_Effect_5x5_21: -76345966281166020
+      Bishop_Attack_Effect_5x5_22: -3971341858005394522
+      Bishop_Attack_Effect_5x5_23: 2154780808279380768
+      Bishop_Attack_Effect_5x5_24: 1370213070113389381
+      Bishop_Attack_Effect_5x5_3: 7955002426469801870
+      Bishop_Attack_Effect_5x5_4: 5943985375025440132
+      Bishop_Attack_Effect_5x5_5: 934162350177046502
+      Bishop_Attack_Effect_5x5_6: 2563823983272843079
+      Bishop_Attack_Effect_5x5_7: 1864785272628234690
+      Bishop_Attack_Effect_5x5_8: 2105037649183332290
+      Bishop_Attack_Effect_5x5_9: 2318289478640755295
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

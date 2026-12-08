@@ -1,0 +1,1082 @@
+fileFormatVersion: 2
+guid: 8a73464f0489bc4459e40f9d2edf60e5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4762728492190573883
+    second: Rook_Attack_Effect_5x5_0
+  - first:
+      213: -8564184894615443468
+    second: Rook_Attack_Effect_5x5_1
+  - first:
+      213: 7493319618731295800
+    second: Rook_Attack_Effect_5x5_2
+  - first:
+      213: 2062801929544413775
+    second: Rook_Attack_Effect_5x5_3
+  - first:
+      213: -4520957612865840971
+    second: Rook_Attack_Effect_5x5_4
+  - first:
+      213: -6169126459179641245
+    second: Rook_Attack_Effect_5x5_5
+  - first:
+      213: -7201241737405245821
+    second: Rook_Attack_Effect_5x5_6
+  - first:
+      213: 8327429235966066888
+    second: Rook_Attack_Effect_5x5_7
+  - first:
+      213: -1930894259457511263
+    second: Rook_Attack_Effect_5x5_8
+  - first:
+      213: 2629912943208482019
+    second: Rook_Attack_Effect_5x5_9
+  - first:
+      213: -8836752356608366635
+    second: Rook_Attack_Effect_5x5_10
+  - first:
+      213: -8284771788172783321
+    second: Rook_Attack_Effect_5x5_11
+  - first:
+      213: -6221204177394781916
+    second: Rook_Attack_Effect_5x5_12
+  - first:
+      213: 7151309994426278259
+    second: Rook_Attack_Effect_5x5_13
+  - first:
+      213: 1033079286212692049
+    second: Rook_Attack_Effect_5x5_14
+  - first:
+      213: -2743858157144072713
+    second: Rook_Attack_Effect_5x5_15
+  - first:
+      213: 8977557487249285994
+    second: Rook_Attack_Effect_5x5_16
+  - first:
+      213: -3108603802019012969
+    second: Rook_Attack_Effect_5x5_17
+  - first:
+      213: -1005030990174072144
+    second: Rook_Attack_Effect_5x5_18
+  - first:
+      213: -4699110553365826193
+    second: Rook_Attack_Effect_5x5_19
+  - first:
+      213: 5051662985626329188
+    second: Rook_Attack_Effect_5x5_20
+  - first:
+      213: 6347544578063520577
+    second: Rook_Attack_Effect_5x5_21
+  - first:
+      213: -5692784695349153879
+    second: Rook_Attack_Effect_5x5_22
+  - first:
+      213: 2231960935171650594
+    second: Rook_Attack_Effect_5x5_23
+  - first:
+      213: 1055542966015794839
+    second: Rook_Attack_Effect_5x5_24
+  - first:
+      213: 6791217437498298488
+    second: Rook_Attack_Effect_5x5_25
+  - first:
+      213: 2545994012823566277
+    second: Rook_Attack_Effect_5x5_26
+  - first:
+      213: 8423855804255158332
+    second: Rook_Attack_Effect_5x5_27
+  - first:
+      213: 5716649982010528414
+    second: Rook_Attack_Effect_5x5_28
+  - first:
+      213: 2319152822301400980
+    second: Rook_Attack_Effect_5x5_29
+  - first:
+      213: 5240305030606235542
+    second: Rook_Attack_Effect_5x5_30
+  - first:
+      213: 1381219106991288155
+    second: Rook_Attack_Effect_5x5_31
+  - first:
+      213: 2850330755065699032
+    second: Rook_Attack_Effect_5x5_32
+  - first:
+      213: -1015148840725456375
+    second: Rook_Attack_Effect_5x5_33
+  - first:
+      213: -1312866398058606824
+    second: Rook_Attack_Effect_5x5_34
+  - first:
+      213: 6817898686015860278
+    second: Rook_Attack_Effect_5x5_35
+  - first:
+      213: 7251757168729175040
+    second: Rook_Attack_Effect_5x5_36
+  - first:
+      213: 2390335219517568446
+    second: Rook_Attack_Effect_5x5_37
+  - first:
+      213: -1001614386506541522
+    second: Rook_Attack_Effect_5x5_38
+  - first:
+      213: 3802012619754125185
+    second: Rook_Attack_Effect_5x5_39
+  - first:
+      213: -1495456973974345560
+    second: Rook_Attack_Effect_5x5_40
+  - first:
+      213: -3916718883359344333
+    second: Rook_Attack_Effect_5x5_41
+  - first:
+      213: -2226960386157861970
+    second: Rook_Attack_Effect_5x5_42
+  - first:
+      213: -3400234320301119194
+    second: Rook_Attack_Effect_5x5_43
+  - first:
+      213: -1016427923878148685
+    second: Rook_Attack_Effect_5x5_44
+  - first:
+      213: -5881474896392129680
+    second: Rook_Attack_Effect_5x5_45
+  - first:
+      213: 2210914132161522513
+    second: Rook_Attack_Effect_5x5_46
+  - first:
+      213: 7186933115780250432
+    second: Rook_Attack_Effect_5x5_47
+  - first:
+      213: -6882976396781260905
+    second: Rook_Attack_Effect_5x5_48
+  - first:
+      213: -4646834871383086024
+    second: Rook_Attack_Effect_5x5_49
+  - first:
+      213: -1936541455969911046
+    second: Rook_Attack_Effect_5x5_50
+  - first:
+      213: 3261850831107620084
+    second: Rook_Attack_Effect_5x5_51
+  - first:
+      213: 8995028957472402951
+    second: Rook_Attack_Effect_5x5_52
+  - first:
+      213: 1961094789127969513
+    second: Rook_Attack_Effect_5x5_53
+  - first:
+      213: -5783114637584678065
+    second: Rook_Attack_Effect_5x5_54
+  - first:
+      213: 3382573089079499097
+    second: Rook_Attack_Effect_5x5_55
+  - first:
+      213: 2119934820493115569
+    second: Rook_Attack_Effect_5x5_56
+  - first:
+      213: -3383270735693907020
+    second: Rook_Attack_Effect_5x5_57
+  - first:
+      213: 6557128484781594245
+    second: Rook_Attack_Effect_5x5_58
+  - first:
+      213: -5756547075379335152
+    second: Rook_Attack_Effect_5x5_59
+  - first:
+      213: -8089914972981035891
+    second: Rook_Attack_Effect_5x5_60
+  - first:
+      213: -3803350798753871617
+    second: Rook_Attack_Effect_5x5_61
+  - first:
+      213: -6311727256740105926
+    second: Rook_Attack_Effect_5x5_62
+  - first:
+      213: 8431532635588864757
+    second: Rook_Attack_Effect_5x5_63
+  - first:
+      213: 8104160168109093764
+    second: Rook_Attack_Effect_5x5_64
+  - first:
+      213: 7877985939205002144
+    second: Rook_Attack_Effect_5x5_65
+  - first:
+      213: 3836735905381929073
+    second: Rook_Attack_Effect_5x5_66
+  - first:
+      213: -8925176291624651360
+    second: Rook_Attack_Effect_5x5_67
+  - first:
+      213: -172736973272296284
+    second: Rook_Attack_Effect_5x5_68
+  - first:
+      213: -8777335138360962253
+    second: Rook_Attack_Effect_5x5_69
+  - first:
+      213: 5677411231968785858
+    second: Rook_Attack_Effect_5x5_70
+  - first:
+      213: -1652690776353593512
+    second: Rook_Attack_Effect_5x5_71
+  - first:
+      213: -7137585727388684649
+    second: Rook_Attack_Effect_5x5_72
+  - first:
+      213: 3952202968446066048
+    second: Rook_Attack_Effect_5x5_73
+  - first:
+      213: 7587691076120741139
+    second: Rook_Attack_Effect_5x5_74
+  - first:
+      213: -7465266531558678552
+    second: Rook_Attack_Effect_5x5_75
+  - first:
+      213: -187063782301274975
+    second: Rook_Attack_Effect_5x5_76
+  - first:
+      213: 86281351487749278
+    second: Rook_Attack_Effect_5x5_77
+  - first:
+      213: -9171843615789011474
+    second: Rook_Attack_Effect_5x5_78
+  - first:
+      213: -8989215122067572996
+    second: Rook_Attack_Effect_5x5_79
+  - first:
+      213: 6379726300239394394
+    second: Rook_Attack_Effect_5x5_80
+  - first:
+      213: -7722552857752357755
+    second: Rook_Attack_Effect_5x5_81
+  - first:
+      213: 47410878491819825
+    second: Rook_Attack_Effect_5x5_82
+  - first:
+      213: 391782742702351363
+    second: Rook_Attack_Effect_5x5_83
+  - first:
+      213: -5610004322038124763
+    second: Rook_Attack_Effect_5x5_84
+  - first:
+      213: -3983618394478941834
+    second: Rook_Attack_Effect_5x5_85
+  - first:
+      213: -2491546140820181510
+    second: Rook_Attack_Effect_5x5_86
+  - first:
+      213: 7282364970199459489
+    second: Rook_Attack_Effect_5x5_87
+  - first:
+      213: 1267618565946406015
+    second: Rook_Attack_Effect_5x5_88
+  - first:
+      213: -5669982595146943063
+    second: Rook_Attack_Effect_5x5_89
+  - first:
+      213: 1721750230068884347
+    second: Rook_Attack_Effect_5x5_90
+  - first:
+      213: -493596383115110193
+    second: Rook_Attack_Effect_5x5_91
+  - first:
+      213: 7394823113661535317
+    second: Rook_Attack_Effect_5x5_92
+  - first:
+      213: 3777830992130687735
+    second: Rook_Attack_Effect_5x5_93
+  - first:
+      213: 1573115138891713480
+    second: Rook_Attack_Effect_5x5_94
+  - first:
+      213: 950949453574958876
+    second: Rook_Attack_Effect_5x5_95
+  - first:
+      213: 459163981578876150
+    second: Rook_Attack_Effect_5x5_96
+  - first:
+      213: 6197539906302403954
+    second: Rook_Attack_Effect_5x5_97
+  - first:
+      213: -8322114710018957991
+    second: Rook_Attack_Effect_5x5_98
+  - first:
+      213: 4211209380531820811
+    second: Rook_Attack_Effect_5x5_99
+  - first:
+      213: -164819250796646218
+    second: Rook_Attack_Effect_5x5_100
+  - first:
+      213: -4469189025089924355
+    second: Rook_Attack_Effect_5x5_101
+  - first:
+      213: 6847156479397807759
+    second: Rook_Attack_Effect_5x5_102
+  - first:
+      213: -4219083899837861163
+    second: Rook_Attack_Effect_5x5_103
+  - first:
+      213: 1126990110249895761
+    second: Rook_Attack_Effect_5x5_104
+  - first:
+      213: 4300794330063663154
+    second: Rook_Attack_Effect_5x5_105
+  - first:
+      213: -1590937383591950343
+    second: Rook_Attack_Effect_5x5_106
+  - first:
+      213: 4661775036495069988
+    second: Rook_Attack_Effect_5x5_107
+  - first:
+      213: 3495609789297512564
+    second: Rook_Attack_Effect_5x5_108
+  - first:
+      213: -5434010989032372244
+    second: Rook_Attack_Effect_5x5_109
+  - first:
+      213: 6666969049196921670
+    second: Rook_Attack_Effect_5x5_110
+  - first:
+      213: -8003106710167061639
+    second: Rook_Attack_Effect_5x5_111
+  - first:
+      213: 886615909382011277
+    second: Rook_Attack_Effect_5x5_112
+  - first:
+      213: 731252831229370502
+    second: Rook_Attack_Effect_5x5_113
+  - first:
+      213: 5754040832377848599
+    second: Rook_Attack_Effect_5x5_114
+  - first:
+      213: -5335305465423223858
+    second: Rook_Attack_Effect_5x5_115
+  - first:
+      213: 818689458366340277
+    second: Rook_Attack_Effect_5x5_116
+  - first:
+      213: -9193809309938810658
+    second: Rook_Attack_Effect_5x5_117
+  - first:
+      213: -3423858004137638209
+    second: Rook_Attack_Effect_5x5_118
+  - first:
+      213: -5277673463446881833
+    second: Rook_Attack_Effect_5x5_119
+  - first:
+      213: 4142027872486850142
+    second: Rook_Attack_Effect_5x5_120
+  - first:
+      213: -4766963489678740503
+    second: Rook_Attack_Effect_5x5_121
+  - first:
+      213: -7193180804172543302
+    second: Rook_Attack_Effect_5x5_122
+  - first:
+      213: -2417760240433895133
+    second: Rook_Attack_Effect_5x5_123
+  - first:
+      213: 2685281925214912925
+    second: Rook_Attack_Effect_5x5_124
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Rook_Attack_Effect_5x5_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 820
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b35a6a2645c981240800000000000000
+      internalID: 4762728492190573883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rook_Attack_Effect_5x5_1
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 820
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f72ead9637e52980800000000000000
+      internalID: -8564184894615443468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rook_Attack_Effect_5x5_2
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 820
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 834c1feed7e9df760800000000000000
+      internalID: 7493319618731295800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rook_Attack_Effect_5x5_3
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 820
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f423c7cfc6b80ac10800000000000000
+      internalID: 2062801929544413775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rook_Attack_Effect_5x5_4
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 820
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b8988011055241c0800000000000000
+      internalID: -4520957612865840971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rook_Attack_Effect_5x5_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 616
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 366522abb2cd26aa0800000000000000
+      internalID: -6169126459179641245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rook_Attack_Effect_5x5_6
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 616
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3865e3c2bcc001c90800000000000000
+      internalID: -7201241737405245821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rook_Attack_Effect_5x5_7
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 616
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c0c5fdf4c8f09370800000000000000
+      internalID: 8327429235966066888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rook_Attack_Effect_5x5_8
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 616
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a0b13eb6e51435e0800000000000000
+      internalID: -1930894259457511263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rook_Attack_Effect_5x5_9
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 616
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e4c42253e35f7420800000000000000
+      internalID: 2629912943208482019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rook_Attack_Effect_5x5_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 412
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d723400d8c8d5580800000000000000
+      internalID: -8836752356608366635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rook_Attack_Effect_5x5_11
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 412
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72198c804f3960d80800000000000000
+      internalID: -8284771788172783321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rook_Attack_Effect_5x5_12
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 412
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 421353313c7d9a9a0800000000000000
+      internalID: -6221204177394781916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rook_Attack_Effect_5x5_13
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 412
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 371aa78fc8e8e3360800000000000000
+      internalID: 7151309994426278259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rook_Attack_Effect_5x5_14
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 412
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1588587232c365e00800000000000000
+      internalID: 1033079286212692049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rook_Attack_Effect_5x5_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 208
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fd9e5d2b8bdbe9d0800000000000000
+      internalID: -2743858157144072713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rook_Attack_Effect_5x5_16
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 208
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a63642238f0b69c70800000000000000
+      internalID: 8977557487249285994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rook_Attack_Effect_5x5_17
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 208
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79e5a39ef450cd4d0800000000000000
+      internalID: -3108603802019012969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rook_Attack_Effect_5x5_18
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 208
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b25a6aa3a96d02f0800000000000000
+      internalID: -1005030990174072144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rook_Attack_Effect_5x5_19
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 208
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f65375249d769ceb0800000000000000
+      internalID: -4699110553365826193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rook_Attack_Effect_5x5_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4602f3778bc1b1640800000000000000
+      internalID: 5051662985626329188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rook_Attack_Effect_5x5_21
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 4
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 143de6bb922071850800000000000000
+      internalID: 6347544578063520577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rook_Attack_Effect_5x5_22
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 4
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9afeee23b7a2ff0b0800000000000000
+      internalID: -5692784695349153879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rook_Attack_Effect_5x5_23
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 4
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 224747525a489fe10800000000000000
+      internalID: 2231960935171650594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rook_Attack_Effect_5x5_24
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 4
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79e988e2cba06ae00800000000000000
+      internalID: 1055542966015794839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 08c167959709c7b439dfd131f99382d9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":5.0,"y":5.0},"gridSpriteSize":{"x":204.0,"y":204.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Rook_Attack_Effect_5x5_0: 4762728492190573883
+      Rook_Attack_Effect_5x5_1: -8564184894615443468
+      Rook_Attack_Effect_5x5_10: -8836752356608366635
+      Rook_Attack_Effect_5x5_11: -8284771788172783321
+      Rook_Attack_Effect_5x5_12: -6221204177394781916
+      Rook_Attack_Effect_5x5_13: 7151309994426278259
+      Rook_Attack_Effect_5x5_14: 1033079286212692049
+      Rook_Attack_Effect_5x5_15: -2743858157144072713
+      Rook_Attack_Effect_5x5_16: 8977557487249285994
+      Rook_Attack_Effect_5x5_17: -3108603802019012969
+      Rook_Attack_Effect_5x5_18: -1005030990174072144
+      Rook_Attack_Effect_5x5_19: -4699110553365826193
+      Rook_Attack_Effect_5x5_2: 7493319618731295800
+      Rook_Attack_Effect_5x5_20: 5051662985626329188
+      Rook_Attack_Effect_5x5_21: 6347544578063520577
+      Rook_Attack_Effect_5x5_22: -5692784695349153879
+      Rook_Attack_Effect_5x5_23: 2231960935171650594
+      Rook_Attack_Effect_5x5_24: 1055542966015794839
+      Rook_Attack_Effect_5x5_3: 2062801929544413775
+      Rook_Attack_Effect_5x5_4: -4520957612865840971
+      Rook_Attack_Effect_5x5_5: -6169126459179641245
+      Rook_Attack_Effect_5x5_6: -7201241737405245821
+      Rook_Attack_Effect_5x5_7: 8327429235966066888
+      Rook_Attack_Effect_5x5_8: -1930894259457511263
+      Rook_Attack_Effect_5x5_9: 2629912943208482019
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

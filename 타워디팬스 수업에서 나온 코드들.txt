@@ -23,6 +23,7 @@ public class GameManager : MonoBehaviour
     Button nextBtn;
 
     public string nextSceneName = "Stage2";
+    public int stageNumber = 1;
 
     void Awake()
     {
@@ -93,7 +94,7 @@ public class GameManager : MonoBehaviour
             Time.timeScale = 0; //Time.deltaTime은 Time.deltaTime * Time.timeScale = 1/60 * 1 이였으니 Time.timeScale을 0으로 바꾸면 전부 다 멈춤.
             resultText.text = "GameClear!";
             resultPanel.style.display = DisplayStyle.Flex;
-            //게임 클리어시 다음판으로 넘어가는 기능 추가
+            SaveManager.SaveStage(stageNumber);
         }
     }
 
@@ -123,13 +124,12 @@ public class GameManager : MonoBehaviour
                 Time.timeScale = 0; //Time.deltaTime은 Time.deltaTime * Time.timeScale = 1/60 * 1 이였으니 Time.timeScale을 0으로 바꾸면 전부 다 멈춤.
                 resultText.text = "GameClear!";
                 resultPanel.style.display = DisplayStyle.Flex;
-                //게임 클리어시 다음판으로 넘어가는 기능 추가
+                SaveManager.SaveStage(stageNumber);
             }
         }
         UpdateHUD();
     }
 }
-
 
 using UnityEngine;
 
@@ -137,6 +137,10 @@ public class TowerUpgrade : MonoBehaviour
 {
     public int level = 1; //현재 레벨
     public int maxLevel = 3; //최대 레벨
+
+    //타워 기능 추가용 파라미터
+    string towerType = "Normal";
+
 
     TowerAttack towerAttak; //사거리, 데미지, 공격속도 패러미터가 있음
     SpriteRenderer renderer; //모양, 색상 패러미터가 있음
@@ -168,6 +172,28 @@ public class TowerUpgrade : MonoBehaviour
             renderer.color = Color.black;
             towerAttak.LevelUp(5, 4.0f, 0.6f);
         }
+    }
+
+    public void UpgradeSplash()
+    {
+        if(level != 1)
+        {
+            return;
+        }
+        level = 2;
+        towerType = "Splash";
+        renderer.color = Color.red;
+    }
+
+    public void UpgradeElectric()
+    {
+        if (level != 1)
+        {
+            return;
+        }
+        level = 2;
+        towerType = "Electric";
+        renderer.color = Color.blue;
     }
 }
 
@@ -260,6 +286,8 @@ public class TowerManager : MonoBehaviour
     Button upgradeBtn;
     Button sellBtn;
     Button closeBtn;
+    Button splashBtn;
+    Button electricBtn;
 
     //타워 선택을 위한 변수
     Vector3Int selectedCellpos;//마지막으로 클릭된 타워가 포함되어있는 타일 좌표
@@ -267,20 +295,25 @@ public class TowerManager : MonoBehaviour
 
     void Start()
     {
-        panelRenderer.RegisterUIReloadCallback(Test); //UI가 그려지기 직전에 실행할 함수.
+        panelRenderer.RegisterUIReloadCallback(OnUIReload); //UI가 그려지기 직전에 실행할 함수.
     }
 
-    void Test(PanelRenderer renderer, VisualElement root, int version) //메서드 이름은 아무거나 상관없음, 매개변수는 패널렌더러, 루트, 버전이 반드시 들어가야함
+    void OnUIReload(PanelRenderer renderer, VisualElement root, int version) //메서드 이름은 아무거나 상관없음, 매개변수는 패널렌더러, 루트, 버전이 반드시 들어가야함
     {
         panel = root.Q<VisualElement>("Panel");
         infoText = root.Q<Label>("InfoText");
         upgradeBtn = root.Q<Button>("UpgradeBtn");
         sellBtn = root.Q<Button>("SellBtn");
         closeBtn = root.Q<Button>("CloseBtn");
+        splashBtn = root.Q<Button>("SplashBtn");
+        electricBtn = root.Q<Button>("ElectricBtn");
+        
 
         upgradeBtn.clicked += TowerUpgrade;
         sellBtn.clicked += Sell;
         closeBtn.clicked += ClosePanel;
+	splashBtn.clicked += SplashUpgrade;
+	electricBtn.clicked += ElectricUpgrade;
 
         ClosePanel();
     }
@@ -319,6 +352,26 @@ public class TowerManager : MonoBehaviour
         if(GameManager.instance.BuyGold(30) == true)
         {
             upgrade.Upgrade();
+            InfoText();
+        }
+    }
+
+    void SplashUpgrade()
+    {
+        TowerUpgrade upgrade = selectedTower.GetComponent<TowerUpgrade>();
+        if(GameManager.instance.BuyGold(30) == true)
+        {
+            upgrade.UpgradeSplash();
+            InfoText();
+        }
+    }
+
+    void ElectricUpgrade()
+    {
+        TowerUpgrade upgrade = selectedTower.GetComponent<TowerUpgrade>();
+        if(GameManager.instance.BuyGold(30) == true)
+        {
+            upgrade.UpgradeElectric();
             InfoText();
         }
     }
@@ -548,6 +601,16 @@ public class MainMenuManager : MonoBehaviour
         stage1Btn.clicked += Stage1;
         stage2Btn.clicked += Stage2;
         quitBtn.clicked += Quit;
+
+        int cleared = SaveManager.LoadSave();
+        if(cleared >= 1)
+        {
+            stage2Btn.SetEnabled(true);
+        }
+        else
+        {
+            stage2Btn.SetEnabled(false);
+        }
     }
 
     void Quit()
@@ -1063,6 +1126,45 @@ public class MainMenuManager : MonoBehaviour
     color: #94A3B8;
     scale: 1 1;
     translate: 0 0;
+}
+
+
+using UnityEngine;
+using System.IO;
+
+public static class SaveManager //static 으로 만든 이유는 세이브를 관할하는 스크립트가 여러개면 안되니깐.
+{
+    static string GetSavePath()
+    {
+        return Path.Combine(Application.persistentDataPath, "save.txt");
+    }
+
+    public static int LoadSave()
+    {
+        string path = GetSavePath();
+        Debug.Log(path);
+        if (File.Exists(path) == false)
+        {
+            return 0;
+        }
+
+        string text = File.ReadAllText(path);
+        int stage = int.Parse(text);
+        return stage;
+    }
+
+    public static void SaveStage(int stage)
+    {
+        int currentClear = LoadSave(); //기존에 클리어한 값을 받아옴
+
+        if(stage <= currentClear)
+        {
+            return;
+        }
+
+        string path = GetSavePath();
+        File.WriteAllText(path, stage+"");
+    }
 }
 
 

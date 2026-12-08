@@ -7,17 +7,39 @@ public class BishopTower : TowerBase
     public int maxBounces = 3;
     public float bounceRange = 3.2f;
     public Sprite lightningSprite;
+    public Animator effectAnim;
+    public float fireDelay = 0.45f;
     Animator anim;
+    bool isWaitingFire;
+    float fireTimer;
+    EnemyController pendingTarget;
 
     void Start()
     {
         attackRange = 4.2f;
         attackInterval = 2.0f;
         attackDamage = 20;
+        BalanceXmlManager.ApplyToTower(this);
         anim = GetComponent<Animator>();
     }
 
-    //연쇄 번개 발사
+    //공격 선딜레이 후 연쇄 번개 발사
+    protected override void OnTowerUpdate()
+    {
+        if (isWaitingFire == false)
+        {
+            return;
+        }
+
+        fireTimer -= Time.deltaTime;
+        if (fireTimer <= 0f)
+        {
+            isWaitingFire = false;
+            FireChainLightning();
+        }
+    }
+
+    //연쇄 번개 발사 예약 (이펙트 먼저 재생)
     public override void Attack()
     {
         if (currentTarget == null)
@@ -25,9 +47,27 @@ public class BishopTower : TowerBase
             return;
         }
 
-        if (anim != null)
+        if (effectAnim != null)
+        {
+            effectAnim.SetTrigger("Attack");
+        }
+        else if (anim != null)
         {
             anim.SetTrigger("Attack");
+        }
+
+        pendingTarget = currentTarget;
+        isWaitingFire = true;
+        fireTimer = fireDelay;
+    }
+
+    //실제 연쇄 번개 발사
+    void FireChainLightning()
+    {
+        EnemyController targetToHit = pendingTarget != null ? pendingTarget : currentTarget;
+        if (targetToHit == null)
+        {
+            return;
         }
 
         if (lightningSprite != null)
@@ -35,12 +75,12 @@ public class BishopTower : TowerBase
             GameObject boltObj = new GameObject("Bishop_Lightning_Bolt");
             boltObj.transform.position = transform.position;
             ChainLightningProjectile bolt = boltObj.AddComponent<ChainLightningProjectile>();
-            bolt.Init(currentTarget, GetFinalDamage(), maxBounces, bounceRange, lightningSprite);
+            bolt.Init(targetToHit, GetFinalDamage(), maxBounces, bounceRange, lightningSprite);
             return;
         }
 
         List<EnemyController> hitEnemies = new List<EnemyController>();
-        EnemyController target = currentTarget;
+        EnemyController target = targetToHit;
         Vector3 prevPos = transform.position;
         int currentDamage = GetFinalDamage();
 
@@ -64,21 +104,19 @@ public class BishopTower : TowerBase
     //다음 연쇄 대상 탐색
     EnemyController FindNextBounceTarget(Vector3 originPos, List<EnemyController> hitEnemies)
     {
-        List<Collider2D> hits = new List<Collider2D>();
-        Physics2D.OverlapCircle(originPos, bounceRange, new ContactFilter2D().NoFilter(), hits);
-
+        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
         EnemyController nextTarget = null;
-        float minDistance = float.MaxValue;
+        float shortestDistance = bounceRange;
 
-        for (int i = 0; i < hits.Count; i++)
+        for (int i = 0; i < enemies.Length; i++)
         {
-            EnemyController enemy = hits[i].GetComponent<EnemyController>();
+            EnemyController enemy = enemies[i].GetComponent<EnemyController>();
             if (enemy != null && hitEnemies.Contains(enemy) == false)
             {
                 float dist = Vector2.Distance(originPos, enemy.transform.position);
-                if (dist < minDistance)
+                if (dist <= shortestDistance)
                 {
-                    minDistance = dist;
+                    shortestDistance = dist;
                     nextTarget = enemy;
                 }
             }

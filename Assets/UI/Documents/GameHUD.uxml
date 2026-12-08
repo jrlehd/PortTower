@@ -4,12 +4,15 @@
         <ui:VisualElement class="top-area">
             <ui:VisualElement name="TopHudRow" class="top-hud-row">
                 <ui:VisualElement name="TopLeftHud" class="top-left-hud">
-                    <ui:VisualElement name="GoldIcon" class="hud-gold-icon" />
+                    <ui:VisualElement name="GoldIcon" class="hud-gold-icon">
+                        <ui:Label text="G" class="hud-gold-icon-text" />
+                    </ui:VisualElement>
                     <ui:Label name="GoldLabel" text="골드: 0" class="hud-text hud-gold" />
                     <ui:Label name="WaveLabel" text="웨이브 1 / 3" class="hud-text hud-wave" />
                     <ui:Label name="HealthLabel" text="체력: 10" class="hud-text hud-health" />
                 </ui:VisualElement>
                 <ui:VisualElement name="TopRightHud" class="top-right-hud">
+                    <ui:Button name="DebugButton" text="Debug" class="debug-top-btn" />
                     <ui:Button name="MenuButton" text="≡" class="menu-icon-btn" />
                 </ui:VisualElement>
             </ui:VisualElement>
@@ -24,20 +27,41 @@
             <ui:Label name="PortalGuideLabel" text="➡" class="portal-guide-text" />
         </ui:VisualElement>
 
+        <ui:VisualElement name="PlayerMoveTutorial" class="tutorial-player-hint hidden">
+            <ui:Label text="WASD / 마우스 우클릭 (Here!) 이동" class="tutorial-hint-text" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="TileTutorialArrow" class="tutorial-tile-hint tutorial-arrow-box hidden">
+            <ui:Label text="타일 클릭해서 타워 설치!&#10;▼" class="tutorial-arrow-text" />
+        </ui:VisualElement>
+
         <ui:VisualElement name="SkillArea" class="bottom-skill-area">
+            <ui:VisualElement name="SkillTutorialArrow" class="tutorial-arrow-box hidden">
+                <ui:Label text="스킬을 사용해보세요! (Q / Space / E)&#10;▼" class="tutorial-arrow-text" />
+            </ui:VisualElement>
             <ui:VisualElement name="SkillTooltipBox" class="skill-tooltip-box hidden">
                 <ui:Label name="SkillTooltipTitle" text="왕의 칙령 [Q]" class="tooltip-title" />
                 <ui:Label name="SkillTooltipDesc" text="주변 타워의 공속과 사거리를 5초간 2배로 증가시킵니다." class="tooltip-desc" />
             </ui:VisualElement>
             <ui:VisualElement name="SkillBar" class="bottom-skill-bar">
-                <ui:VisualElement name="SkillQBox" class="skill-box">
-                    <ui:Label name="SkillQLabel" text="[Q]&#10;칙령" class="skill-text" />
+                <ui:VisualElement name="SkillQBox" class="skill-box skill-box-q">
+                    <ui:VisualElement class="skill-icon-wrap" picking-mode="Ignore">
+                        <ui:VisualElement class="skill-glyph-q" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label name="SkillQLabel" text="Q&#10;타워강화" class="skill-text" />
                 </ui:VisualElement>
-                <ui:VisualElement name="SkillSpaceBox" class="skill-box">
-                    <ui:Label name="SkillSpaceLabel" text="[Space]&#10;넉백" class="skill-text" />
+                <ui:VisualElement name="SkillSpaceBox" class="skill-box skill-box-space">
+                    <ui:VisualElement class="skill-icon-wrap" picking-mode="Ignore">
+                        <ui:VisualElement class="skill-glyph-space-1" picking-mode="Ignore" />
+                        <ui:VisualElement class="skill-glyph-space-2" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label name="SkillSpaceLabel" text="Space&#10;넉백" class="skill-text" />
                 </ui:VisualElement>
-                <ui:VisualElement name="SkillEBox" class="skill-box">
-                    <ui:Label name="SkillELabel" text="[E]&#10;스턴" class="skill-text" />
+                <ui:VisualElement name="SkillEBox" class="skill-box skill-box-e">
+                    <ui:VisualElement class="skill-icon-wrap" picking-mode="Ignore">
+                        <ui:VisualElement class="skill-glyph-e" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label name="SkillELabel" text="E&#10;스턴" class="skill-text" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
@@ -143,6 +167,55 @@
                 <ui:Button name="LabBtn3" text="퀸 타워" class="lab-btn" />
             </ui:VisualElement>
             <ui:Button name="CloseLabButton" text="닫기" class="close-btn" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="DebugBalancePanel" class="overlay-panel hidden">
+        <ui:VisualElement class="debug-card">
+            <ui:Label text="디버그 밸런스 조정 (XML 저장/불러오기)" class="menu-title" />
+            <ui:Label text="타워 스탯 (가격 / 공격력 / 사거리 / 공속간격)" class="debug-section-title" />
+            <ui:VisualElement class="debug-row">
+                <ui:Label text="룩" class="debug-row-label" />
+                <ui:TextField name="DbgRookCost" label="가격" class="debug-field" />
+                <ui:TextField name="DbgRookDmg" label="공격" class="debug-field" />
+                <ui:TextField name="DbgRookRange" label="범위" class="debug-field" />
+                <ui:TextField name="DbgRookInterval" label="공속" class="debug-field" />
+            </ui:VisualElement>
+            <ui:VisualElement class="debug-row">
+                <ui:Label text="비숍" class="debug-row-label" />
+                <ui:TextField name="DbgBishopCost" label="가격" class="debug-field" />
+                <ui:TextField name="DbgBishopDmg" label="공격" class="debug-field" />
+                <ui:TextField name="DbgBishopRange" label="범위" class="debug-field" />
+                <ui:TextField name="DbgBishopInterval" label="공속" class="debug-field" />
+            </ui:VisualElement>
+            <ui:VisualElement class="debug-row">
+                <ui:Label text="나이트" class="debug-row-label" />
+                <ui:TextField name="DbgKnightCost" label="가격" class="debug-field" />
+                <ui:TextField name="DbgKnightDmg" label="공격" class="debug-field" />
+                <ui:TextField name="DbgKnightRange" label="범위" class="debug-field" />
+                <ui:TextField name="DbgKnightInterval" label="공속" class="debug-field" />
+            </ui:VisualElement>
+
+            <ui:Label text="적 스탯 (체력 / 이동속도 / 보상골드)" class="debug-section-title" />
+            <ui:VisualElement class="debug-row">
+                <ui:Label text="폰" class="debug-row-label" />
+                <ui:TextField name="DbgPawnHp" label="체력" class="debug-field" />
+                <ui:TextField name="DbgPawnSpeed" label="이속" class="debug-field" />
+                <ui:TextField name="DbgPawnGold" label="골드" class="debug-field" />
+            </ui:VisualElement>
+            <ui:VisualElement class="debug-row">
+                <ui:Label text="보스" class="debug-row-label" />
+                <ui:TextField name="DbgBossHp" label="체력" class="debug-field" />
+                <ui:TextField name="DbgBossSpeed" label="이속" class="debug-field" />
+                <ui:TextField name="DbgBossGold" label="골드" class="debug-field" />
+            </ui:VisualElement>
+
+            <ui:Label name="DebugStatusLabel" text="XML 파일 경로" class="debug-status-label" />
+            <ui:VisualElement class="debug-btn-row">
+                <ui:Button name="DebugApplyButton" text="적용" class="debug-action-btn" />
+                <ui:Button name="DebugSaveXmlButton" text="XML 저장" class="debug-save-btn" />
+                <ui:Button name="DebugLoadXmlButton" text="XML 불러오기" class="debug-action-btn" />
+                <ui:Button name="DebugCloseButton" text="닫기" class="close-btn" />
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

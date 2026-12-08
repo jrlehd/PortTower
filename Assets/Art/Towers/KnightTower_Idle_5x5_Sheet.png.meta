@@ -123,7 +123,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 200
+  spritePixelsToUnits: 120
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -188,10 +188,10 @@ TextureImporter:
       name: KnightTower_Idle_5x5_Sheet_1
       rect:
         serializedVersion: 2
-        x: 249
-        y: 827
-        width: 123
-        height: 193
+        x: 204
+        y: 820
+        width: 204
+        height: 204
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -210,10 +210,10 @@ TextureImporter:
       name: KnightTower_Idle_5x5_Sheet_2
       rect:
         serializedVersion: 2
-        x: 453
-        y: 827
-        width: 123
-        height: 193
+        x: 408
+        y: 820
+        width: 204
+        height: 204
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -232,10 +232,10 @@ TextureImporter:
       name: KnightTower_Idle_5x5_Sheet_3
       rect:
         serializedVersion: 2
-        x: 658
-        y: 827
-        width: 123
-        height: 193
+        x: 612
+        y: 820
+        width: 204
+        height: 204
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -254,10 +254,10 @@ TextureImporter:
       name: KnightTower_Idle_5x5_Sheet_4
       rect:
         serializedVersion: 2
-        x: 861
-        y: 827
-        width: 123
-        height: 193
+        x: 816
+        y: 820
+        width: 204
+        height: 204
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -276,10 +276,10 @@ TextureImporter:
       name: KnightTower_Idle_5x5_Sheet_5
       rect:
         serializedVersion: 2
-        x: 45
-        y: 624
-        width: 123
-        height: 192
+        x: 0
+        y: 616
+        width: 204
+        height: 204
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -298,10 +298,10 @@ TextureImporter:
       name: KnightTower_Idle_5x5_Sheet_6
       rect:
         serializedVersion: 2
-        x: 249
-        y: 624
-        width: 123
-        height: 192
+        x: 204
+        y: 616
+        width: 204
+        height: 204
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -320,10 +320,10 @@ TextureImporter:
       name: KnightTower_Idle_5x5_Sheet_7
       rect:
         serializedVersion: 2
-        x: 453
-        y: 624
-        width: 123
-        height: 192
+        x: 408
+        y: 616
+        width: 204
+        height: 204
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -342,10 +342,10 @@ TextureImporter:
       name: KnightTower_Idle_5x5_Sheet_8
       rect:
         serializedVersion: 2
-        x: 658
-        y: 624
-        width: 123
-        height: 192
+        x: 612
+        y: 616
+        width: 204
+        height: 204
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -364,10 +364,10 @@ TextureImporter:
       name: KnightTower_Idle_5x5_Sheet_9
       rect:
         serializedVersion: 2
-        x: 861
-        y: 624
-        width: 123
-        height: 192
+        x: 816
+        y: 616
+        width: 204
+        height: 204
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -386,10 +386,10 @@ TextureImporter:
       name: KnightTower_Idle_5x5_Sheet_10
       rect:
         serializedVersion: 2
-        x: 45
-        y: 420
-        width: 123
-        height: 192
+        x: 0
+        y: 412
+        width: 204
+        height: 204
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -408,10 +408,10 @@ TextureImporter:
       name: KnightTower_Idle_5x5_Sheet_11
       rect:
         serializedVersion: 2
-        x: 249
-        y: 420
-        width: 123
-        height: 192
+        x: 204
+        y: 412
+        width: 204
+        height: 204
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -430,10 +430,10 @@ TextureImporter:
       name: KnightTower_Idle_5x5_Sheet_12
       rect:
         serializedVersion: 2
-        x: 453
-        y: 420
-        width: 123
-        height: 192
+        x: 408
+        y: 412
+        width: 204
+        height: 204
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -452,10 +452,10 @@ TextureImporter:
       name: KnightTower_Idle_5x5_Sheet_13
       rect:
         serializedVersion: 2
-        x: 657
-        y: 420
-        width: 124
-        height: 192
+        x: 612
+        y: 412
+        width: 204
+        height: 204
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -474,10 +474,10 @@ TextureImporter:
       name: KnightTower_Idle_5x5_Sheet_14
       rect:
         serializedVersion: 2
-        x: 861
-        y: 420
-        width: 123
-        height: 192
+        x: 816
+        y: 412
+        width: 204
+        height: 204
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -496,10 +496,10 @@ TextureImporter:
       name: KnightTower_Idle_5x5_Sheet_15
       rect:
         serializedVersion: 2
-        x: 45
-        y: 216
-        width: 123
-        height: 193
+        x: 0
+        y: 208
+        width: 204
+        height: 204
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -518,10 +518,10 @@ TextureImporter:
       name: KnightTower_Idle_5x5_Sheet_16
       rect:
         serializedVersion: 2
-        x: 249
-        y: 216
-        width: 123
-        height: 193
+        x: 204
+        y: 208
+        width: 204
+        height: 204
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -540,10 +540,10 @@ TextureImporter:
       name: KnightTower_Idle_5x5_Sheet_17
       rect:
         serializedVersion: 2
-        x: 453
-        y: 216
-        width: 123
-        height: 193
+        x: 408
+        y: 208
+        width: 204
+        height: 204
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -562,10 +562,10 @@ TextureImporter:
       name: KnightTower_Idle_5x5_Sheet_18
       rect:
         serializedVersion: 2
-        x: 658
-        y: 216
-        width: 123
-        height: 193
+        x: 612
+        y: 208
+        width: 204
+        height: 204
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -584,10 +584,10 @@ TextureImporter:
       name: KnightTower_Idle_5x5_Sheet_19
       rect:
         serializedVersion: 2
-        x: 861
-        y: 216
-        width: 123
-        height: 193
+        x: 816
+        y: 208
+        width: 204
+        height: 204
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -606,10 +606,10 @@ TextureImporter:
       name: KnightTower_Idle_5x5_Sheet_20
       rect:
         serializedVersion: 2
-        x: 45
-        y: 13
-        width: 123
-        height: 193
+        x: 0
+        y: 4
+        width: 204
+        height: 204
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -628,10 +628,10 @@ TextureImporter:
       name: KnightTower_Idle_5x5_Sheet_21
       rect:
         serializedVersion: 2
-        x: 249
-        y: 13
-        width: 123
-        height: 193
+        x: 204
+        y: 4
+        width: 204
+        height: 204
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -650,10 +650,10 @@ TextureImporter:
       name: KnightTower_Idle_5x5_Sheet_22
       rect:
         serializedVersion: 2
-        x: 453
-        y: 13
-        width: 123
-        height: 192
+        x: 408
+        y: 4
+        width: 204
+        height: 204
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -672,10 +672,10 @@ TextureImporter:
       name: KnightTower_Idle_5x5_Sheet_23
       rect:
         serializedVersion: 2
-        x: 658
-        y: 13
-        width: 123
-        height: 192
+        x: 612
+        y: 4
+        width: 204
+        height: 204
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -694,10 +694,10 @@ TextureImporter:
       name: KnightTower_Idle_5x5_Sheet_24
       rect:
         serializedVersion: 2
-        x: 861
-        y: 13
-        width: 123
-        height: 193
+        x: 816
+        y: 4
+        width: 204
+        height: 204
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -708,6 +708,28 @@ TextureImporter:
       bones: []
       spriteID: 72c93589d12f1e2d0800000000000000
       internalID: -3251051247061197785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KnightTower_Idle_5x5_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 820
+        width: 204
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c858421507dc21a4f9ad99e952030114
+      internalID: 306050016968424048
       vertices: []
       indices: 
       edges: []
@@ -724,7 +746,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":5.0,"y":5.0},"gridSpriteSize":{"x":204.0,"y":204.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       KnightTower_Idle_5x5_Sheet_0: 306050016968424048
       KnightTower_Idle_5x5_Sheet_1: 714193838760095511

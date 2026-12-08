@@ -1,23 +1,22 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-//비숍 타워 연쇄 번개 투사체
+//비숍 타워 연쇄 번개 투사체 (수업 코드 방식)
 public class ChainLightningProjectile : MonoBehaviour
 {
     public float moveSpeed = 18f;
-    EnemyController currentTarget;
-    int currentDamage;
-    int maxHits;
-    int hitCount;
-    float chainRange;
-    List<EnemyController> hitEnemies = new List<EnemyController>();
+    Transform target;
+    int dmg;
+    int remainBounce = 2;
+    float chainRange = 3.2f;
+    List<Transform> hitEnemies = new List<Transform>();
 
     //연쇄 번개 초기화
     public void Init(EnemyController firstTarget, int startDamage, int maxBounceCount, float bounceRadius, Sprite sprite)
     {
-        currentTarget = firstTarget;
-        currentDamage = startDamage;
-        maxHits = maxBounceCount;
+        target = firstTarget.transform;
+        dmg = startDamage;
+        remainBounce = maxBounceCount - 1;
         chainRange = bounceRadius;
 
         SpriteRenderer sr = gameObject.AddComponent<SpriteRenderer>();
@@ -33,74 +32,70 @@ public class ChainLightningProjectile : MonoBehaviour
             return;
         }
 
-        if (currentTarget == null)
+        if (target == null)
         {
             Destroy(gameObject);
             return;
         }
 
-        Vector3 targetPos = currentTarget.transform.position;
-        Vector2 dir = ((Vector2)targetPos - (Vector2)transform.position);
-        if (dir.sqrMagnitude > 0.0001f)
-        {
-            float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-            transform.rotation = Quaternion.Euler(0f, 0f, angle);
-        }
+        transform.right = target.position - transform.position;
+        transform.position = Vector2.MoveTowards(transform.position, target.position, moveSpeed * Time.deltaTime);
 
-        transform.position = Vector2.MoveTowards(transform.position, targetPos, moveSpeed * Time.deltaTime);
-        if (Vector2.Distance(transform.position, targetPos) <= 0.2f)
+        float distance = Vector2.Distance(transform.position, target.position);
+        if (distance <= 0.2f)
         {
-            HitCurrentTarget();
+            Hit();
         }
     }
 
-    //현재 대상 타격 후 다음 적 탐색
-    void HitCurrentTarget()
+    //대상 타격 후 다음 적 찾기
+    void Hit()
     {
-        if (currentTarget != null)
+        EnemyController enemy = target.GetComponent<EnemyController>();
+        if (enemy != null)
         {
-            hitEnemies.Add(currentTarget);
-            currentTarget.TakeDamage(currentDamage);
+            enemy.TakeDamage(dmg);
         }
+        hitEnemies.Add(target);
 
-        hitCount++;
-        if (hitCount >= maxHits)
+        if (remainBounce > 0)
         {
-            Destroy(gameObject);
-            return;
-        }
-
-        currentDamage = Mathf.Max(1, currentDamage / 2);
-        currentTarget = FindNextTarget(transform.position);
-        if (currentTarget == null)
-        {
-            Destroy(gameObject);
-        }
-    }
-
-    //아직 맞지 않은 가장 가까운 다음 적 탐색
-    EnemyController FindNextTarget(Vector3 originPos)
-    {
-        List<Collider2D> hits = new List<Collider2D>();
-        Physics2D.OverlapCircle(originPos, chainRange, new ContactFilter2D().NoFilter(), hits);
-
-        EnemyController nextTarget = null;
-        float minDistance = float.MaxValue;
-
-        for (int i = 0; i < hits.Count; i++)
-        {
-            EnemyController enemy = hits[i].GetComponent<EnemyController>();
-            if (enemy != null && hitEnemies.Contains(enemy) == false)
+            Transform nextTarget = FindNextTarget();
+            if (nextTarget != null)
             {
-                float dist = Vector2.Distance(originPos, enemy.transform.position);
-                if (dist < minDistance)
-                {
-                    minDistance = dist;
-                    nextTarget = enemy;
-                }
+                target = nextTarget;
+                remainBounce--;
+                dmg = Mathf.Max(1, dmg / 2);
+                return;
             }
         }
 
-        return nextTarget;
+        Destroy(gameObject);
+    }
+
+    //현재 적 주변에서 아직 안 맞은 가장 가까운 적 찾기
+    Transform FindNextTarget()
+    {
+        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
+        Transform nearest = null;
+        float shortestRange = chainRange;
+
+        for (int i = 0; i < enemies.Length; i++)
+        {
+            Transform enemyTrans = enemies[i].transform;
+            if (hitEnemies.Contains(enemyTrans) == true)
+            {
+                continue;
+            }
+
+            float dist = Vector2.Distance(target.position, enemyTrans.position);
+            if (dist <= shortestRange)
+            {
+                shortestRange = dist;
+                nearest = enemyTrans;
+            }
+        }
+
+        return nearest;
     }
 }

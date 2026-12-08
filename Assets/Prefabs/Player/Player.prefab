@@ -186,10 +186,12 @@ MonoBehaviour:
   mapRenderer: {fileID: 0}
   towerBuilder: {fileID: 0}
   playerMargin: 0.5
-  moveSpeed: 5
+  moveSpeed: 3
   attackRange: 2
+  attackAngle: 110
   attackDamage: 5
   attackCooldown: 0.7
+  attackHitDelay: 0.2
   minX: -15
   maxX: 15
   minY: -10

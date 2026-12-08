@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 4105259434852705967}
   m_Layer: 0
   m_Name: Boss
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -174,13 +174,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   path: {fileID: 0}
   goldPrefab: {fileID: 869468375653966494, guid: 4a24e473f9ba6e94b94d441edc948331, type: 3}
-  moveSpeed: 0.85
+  moveSpeed: 0.425
   verticalSpeedRatio: 0.75
-  maxHealth: 260
+  maxHealth: 780
   currentHealth: 0
   rewardGold: 10
   dieDelay: 0.6
-  pathSpread: 0.35
+  pathSpread: 0
 --- !u!95 &4105259434852705967
 Animator:
   serializedVersion: 7

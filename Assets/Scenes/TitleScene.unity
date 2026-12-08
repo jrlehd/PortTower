@@ -385,6 +385,7 @@ MonoBehaviour:
   maxStages: 2
   currentWave: 0
   currentGold: 0
+  startingGold: 20
   remainingEnemies: 0
   baseHealth: 10
   playerDamageBonus: 0
