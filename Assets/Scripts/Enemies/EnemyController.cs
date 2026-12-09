@@ -39,7 +39,6 @@ public class EnemyController : MonoBehaviour
         {
             originalColor = sr.color;
         }
-        BalanceXmlManager.ApplyToEnemy(this);
     }
 
     void Start()

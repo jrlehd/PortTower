@@ -19,7 +19,6 @@ public class BishopTower : TowerBase
         attackRange = 4.2f;
         attackInterval = 2.0f;
         attackDamage = 20;
-        BalanceXmlManager.ApplyToTower(this);
         anim = GetComponent<Animator>();
     }
 

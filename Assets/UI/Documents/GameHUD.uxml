@@ -12,7 +12,6 @@
                     <ui:Label name="HealthLabel" text="체력: 10" class="hud-text hud-health" />
                 </ui:VisualElement>
                 <ui:VisualElement name="TopRightHud" class="top-right-hud">
-                    <ui:Button name="DebugButton" text="Debug" class="debug-top-btn" />
                     <ui:Button name="MenuButton" text="≡" class="menu-icon-btn" />
                 </ui:VisualElement>
             </ui:VisualElement>
@@ -167,55 +166,6 @@
                 <ui:Button name="LabBtn3" text="퀸 타워" class="lab-btn" />
             </ui:VisualElement>
             <ui:Button name="CloseLabButton" text="닫기" class="close-btn" />
-        </ui:VisualElement>
-    </ui:VisualElement>
-    <ui:VisualElement name="DebugBalancePanel" class="overlay-panel hidden">
-        <ui:VisualElement class="debug-card">
-            <ui:Label text="디버그 밸런스 조정 (XML 저장/불러오기)" class="menu-title" />
-            <ui:Label text="타워 스탯 (가격 / 공격력 / 사거리 / 공속간격)" class="debug-section-title" />
-            <ui:VisualElement class="debug-row">
-                <ui:Label text="룩" class="debug-row-label" />
-                <ui:TextField name="DbgRookCost" label="가격" class="debug-field" />
-                <ui:TextField name="DbgRookDmg" label="공격" class="debug-field" />
-                <ui:TextField name="DbgRookRange" label="범위" class="debug-field" />
-                <ui:TextField name="DbgRookInterval" label="공속" class="debug-field" />
-            </ui:VisualElement>
-            <ui:VisualElement class="debug-row">
-                <ui:Label text="비숍" class="debug-row-label" />
-                <ui:TextField name="DbgBishopCost" label="가격" class="debug-field" />
-                <ui:TextField name="DbgBishopDmg" label="공격" class="debug-field" />
-                <ui:TextField name="DbgBishopRange" label="범위" class="debug-field" />
-                <ui:TextField name="DbgBishopInterval" label="공속" class="debug-field" />
-            </ui:VisualElement>
-            <ui:VisualElement class="debug-row">
-                <ui:Label text="나이트" class="debug-row-label" />
-                <ui:TextField name="DbgKnightCost" label="가격" class="debug-field" />
-                <ui:TextField name="DbgKnightDmg" label="공격" class="debug-field" />
-                <ui:TextField name="DbgKnightRange" label="범위" class="debug-field" />
-                <ui:TextField name="DbgKnightInterval" label="공속" class="debug-field" />
-            </ui:VisualElement>
-
-            <ui:Label text="적 스탯 (체력 / 이동속도 / 보상골드)" class="debug-section-title" />
-            <ui:VisualElement class="debug-row">
-                <ui:Label text="폰" class="debug-row-label" />
-                <ui:TextField name="DbgPawnHp" label="체력" class="debug-field" />
-                <ui:TextField name="DbgPawnSpeed" label="이속" class="debug-field" />
-                <ui:TextField name="DbgPawnGold" label="골드" class="debug-field" />
-            </ui:VisualElement>
-            <ui:VisualElement class="debug-row">
-                <ui:Label text="보스" class="debug-row-label" />
-                <ui:TextField name="DbgBossHp" label="체력" class="debug-field" />
-                <ui:TextField name="DbgBossSpeed" label="이속" class="debug-field" />
-                <ui:TextField name="DbgBossGold" label="골드" class="debug-field" />
-            </ui:VisualElement>
-
-            <ui:Label name="DebugStatusLabel" text="XML 파일 경로" class="debug-status-label" />
-            <ui:VisualElement class="debug-btn-row">
-                <ui:Button name="DebugApplyButton" text="적용" class="debug-action-btn" />
-                <ui:Button name="DebugSaveXmlButton" text="XML 저장" class="debug-save-btn" />
-                <ui:Button name="DebugLoadXmlButton" text="XML 불러오기" class="debug-action-btn" />
-                <ui:Button name="DebugCloseButton" text="닫기" class="close-btn" />
-            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

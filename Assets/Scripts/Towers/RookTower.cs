@@ -15,7 +15,6 @@ public class RookTower : TowerBase
     {
         attackInterval = 2f;
         attackDamage = 12;
-        BalanceXmlManager.ApplyToTower(this);
         anim = GetComponent<Animator>();
     }
 
