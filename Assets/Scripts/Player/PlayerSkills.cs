@@ -28,6 +28,7 @@ public class PlayerSkills : MonoBehaviour
 
     void Start()
     {
+        BalanceJsonManager.ApplyToSkills(this);
         qTimer = skillCooldown;
         wTimer = skillCooldown;
         eTimer = skillCooldown;
@@ -72,6 +73,38 @@ public class PlayerSkills : MonoBehaviour
         else if (Keyboard.current.eKey.wasPressedThisFrame == true && eTimer >= finalCooldown)
         {
             UseStunDart();
+        }
+    }
+
+    //데모 영상용 자동 스킬 시전 (0: Q, 1: Space, 2: E)
+    public void CastSkillAtWorldPos(int skillIndex, Vector3 targetWorldPos)
+    {
+        if (skillIndex == 0)
+        {
+            UseOverclock();
+            return;
+        }
+
+        Vector2 dir = ((Vector2)targetWorldPos - (Vector2)transform.position);
+        Vector2 aimDir = dir != Vector2.zero ? dir.normalized : Vector2.right;
+        FaceDirection(aimDir.x);
+        if (anim != null) anim.SetTrigger("Skill");
+
+        if (skillIndex == 1)
+        {
+            wTimer = 0f;
+            GameObject waveObj = new GameObject("Skill_Space_Wave_Effect");
+            waveObj.transform.position = transform.position;
+            PlayerSkillEffect effect = waveObj.AddComponent<PlayerSkillEffect>();
+            effect.InitKnockbackWave(spaceWaveSprite, aimDir, skillRange, knockbackDistance);
+        }
+        else if (skillIndex == 2)
+        {
+            eTimer = 0f;
+            GameObject frostObj = new GameObject("Skill_E_Frost_Effect");
+            frostObj.transform.position = transform.position;
+            PlayerSkillEffect effect = frostObj.AddComponent<PlayerSkillEffect>();
+            effect.InitFrostDart(eFrostSprite, targetWorldPos, 1.8f, stunDuration);
         }
     }
 
@@ -153,7 +186,7 @@ public class PlayerSkills : MonoBehaviour
         {
             Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
             Vector2 dir = (Vector2)mouseWorldPos - (Vector2)transform.position;
-            if (dir.sqrMagnitude > 0.0001f)
+            if (dir != Vector2.zero)
             {
                 return dir.normalized;
             }

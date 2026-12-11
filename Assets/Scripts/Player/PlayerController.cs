@@ -9,13 +9,14 @@ public class PlayerController : MonoBehaviour
     public InputActionAsset iaa;
     public SpriteRenderer mapRenderer;
     public TowerBuilder towerBuilder;
+    public GameUIController gameUI;
     public float playerMargin = 0.5f;
     public float moveSpeed = 3.2f;
-    public float attackRange = 1.4f;
+    public float attackRange = 1.15f;
     public float attackAngle = 110f;
     public int attackDamage = 5;
     public float attackCooldown = 0.9f;
-    public float attackHitDelay = 0.2f;
+    public float attackHitDelay = 0.42f;
     public float minX = -15f;
     public float maxX = 15f;
     public float minY = -10f;
@@ -31,6 +32,9 @@ public class PlayerController : MonoBehaviour
     Vector2 attackAimDir = Vector2.right;
     bool isMovingToTarget;
     bool isWaitingHit;
+    public bool isAutoMode;
+    Transform autoTarget;
+    int avoidTurnSign = 1;
     float attackTimer;
     float hitDelayTimer;
 
@@ -58,7 +62,12 @@ public class PlayerController : MonoBehaviour
         {
             towerBuilder = FindFirstObjectByType<TowerBuilder>();
         }
+        if (gameUI == null)
+        {
+            gameUI = FindAnyObjectByType<GameUIController>();
+        }
         UpdateMapBounds();
+        BalanceJsonManager.ApplyToPlayer(this);
     }
 
     //맵 크기에 맞춰 플레이어 이동 경계 자동 설정
@@ -98,6 +107,7 @@ public class PlayerController : MonoBehaviour
             return;
         }
         GetInput();
+        UpdateAutoCombat();
         UpdateAnimation();
         UpdateAttackHitDelay();
         CheckAttack();
@@ -137,6 +147,156 @@ public class PlayerController : MonoBehaviour
         }
         ApplyMovement();
         ClampPositionAndVelocity();
+    }
+
+    //오토 모드 토글
+    public void ToggleAutoMode()
+    {
+        isAutoMode = !isAutoMode;
+        if (isAutoMode == false)
+        {
+            autoTarget = null;
+            isMovingToTarget = false;
+            moveInput = Vector2.zero;
+        }
+    }
+
+    //오토 모드 강제 종료
+    public void StopAutoMode()
+    {
+        if (isAutoMode == false)
+        {
+            return;
+        }
+        isAutoMode = false;
+        autoTarget = null;
+        isMovingToTarget = false;
+        moveInput = Vector2.zero;
+    }
+
+    //완전 오토 (타겟 고정 추적 + 장애물 우회 + 자동 공격)
+    void UpdateAutoCombat()
+    {
+        if (isAutoMode == false)
+        {
+            return;
+        }
+
+        if (moveAction != null && moveAction.IsPressed() == true)
+        {
+            return;
+        }
+
+        //기존 타겟이 죽거나 사라졌을 때만 새 타겟 탐색
+        if (autoTarget == null || autoTarget.gameObject.activeInHierarchy == false || autoTarget.CompareTag("Enemy") == false)
+        {
+            autoTarget = FindNearestEnemy();
+        }
+
+        if (autoTarget == null)
+        {
+            isMovingToTarget = false;
+            moveInput = Vector2.zero;
+            return;
+        }
+
+        float dist = Vector2.Distance(transform.position, autoTarget.position);
+        if (dist <= attackRange * 0.9f)
+        {
+            isMovingToTarget = false;
+            moveInput = Vector2.zero;
+
+            float finalCooldown = attackCooldown;
+            if (MainManager.instance != null)
+            {
+                finalCooldown = Mathf.Max(0.2f, attackCooldown - MainManager.instance.playerCooldownBonus);
+            }
+
+            if (attackTimer >= finalCooldown && isWaitingHit == false)
+            {
+                attackTimer = 0f;
+                AttackAtWorldPos(autoTarget.position);
+            }
+        }
+        else
+        {
+            Vector2 desiredDir = ((Vector2)autoTarget.position - (Vector2)transform.position).normalized;
+            moveInput = GetAvoidanceDirection(desiredDir);
+            targetPos = (Vector2)transform.position + moveInput;
+            isMovingToTarget = true;
+        }
+    }
+
+    //가장 가까운 살아있는 적 찾기
+    Transform FindNearestEnemy()
+    {
+        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
+        Transform nearest = null;
+        float shortestDistance = float.MaxValue;
+
+        for (int i = 0; i < enemies.Length; i++)
+        {
+            float dist = Vector2.Distance(transform.position, enemies[i].transform.position);
+            if (dist < shortestDistance)
+            {
+                shortestDistance = dist;
+                nearest = enemies[i].transform;
+            }
+        }
+        return nearest;
+    }
+
+    //장애물(타일/콜라이더) 막힘 시 우회 방향 계산
+    Vector2 GetAvoidanceDirection(Vector2 desiredDir)
+    {
+        float checkDist = 0.7f;
+        if (IsDirectionBlocked(desiredDir, checkDist) == false)
+        {
+            return desiredDir;
+        }
+
+        float[] angles = { 35f, 70f, 105f, 140f };
+        for (int i = 0; i < angles.Length; i++)
+        {
+            Vector2 firstCand = RotateVector(desiredDir, angles[i] * avoidTurnSign);
+            if (IsDirectionBlocked(firstCand, checkDist) == false)
+            {
+                return firstCand;
+            }
+
+            Vector2 secondCand = RotateVector(desiredDir, -angles[i] * avoidTurnSign);
+            if (IsDirectionBlocked(secondCand, checkDist) == false)
+            {
+                avoidTurnSign = -avoidTurnSign;
+                return secondCand;
+            }
+        }
+
+        return desiredDir;
+    }
+
+    //진행 방향에 물리 콜라이더(장애물)가 있는지 확인
+    bool IsDirectionBlocked(Vector2 dir, float checkDist)
+    {
+        RaycastHit2D[] hits = Physics2D.CircleCastAll(transform.position, 0.28f, dir, checkDist);
+        for (int i = 0; i < hits.Length; i++)
+        {
+            Collider2D col = hits[i].collider;
+            if (col != null && col.isTrigger == false && col.transform.IsChildOf(transform) == false)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    //2D 벡터 회전
+    Vector2 RotateVector(Vector2 v, float degrees)
+    {
+        float rad = degrees * Mathf.Deg2Rad;
+        float cos = Mathf.Cos(rad);
+        float sin = Mathf.Sin(rad);
+        return new Vector2(v.x * cos - v.y * sin, v.x * sin + v.y * cos).normalized;
     }
 
     //입력 감지
@@ -244,6 +404,10 @@ public class PlayerController : MonoBehaviour
         attackTimer += Time.deltaTime;
         if (attackTimer >= finalCooldown && attackAction != null && attackAction.WasPressedThisFrame() == true)
         {
+            if (gameUI != null && gameUI.IsPointerOverUI() == true)
+            {
+                return;
+            }
             if (towerBuilder != null && (towerBuilder.isMenuOpen == true || towerBuilder.IsPointerOnBuildableTile() == true))
             {
                 return;
@@ -251,6 +415,21 @@ public class PlayerController : MonoBehaviour
             attackTimer = 0f;
             PerformAttack();
         }
+    }
+
+    //데모 영상용 자동 공격
+    public void AttackAtWorldPos(Vector3 targetWorldPos)
+    {
+        Vector2 dir = ((Vector2)targetWorldPos - (Vector2)transform.position);
+        attackAimDir = dir != Vector2.zero ? dir.normalized : GetFacingDirection();
+        if (sr != null)
+        {
+            if (attackAimDir.x < -0.01f) sr.flipX = true;
+            else if (attackAimDir.x > 0.01f) sr.flipX = false;
+        }
+        if (anim != null) anim.SetTrigger("Attack");
+        isWaitingHit = true;
+        hitDelayTimer = attackHitDelay;
     }
 
     //기본 공격 시작 (마우스 방향 바라보고 애니메이션 재생)
@@ -285,7 +464,7 @@ public class PlayerController : MonoBehaviour
         {
             Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
             Vector2 dir = (Vector2)mouseWorldPos - (Vector2)transform.position;
-            if (dir.sqrMagnitude > 0.0001f)
+            if (dir != Vector2.zero)
             {
                 return dir.normalized;
             }
@@ -319,7 +498,7 @@ public class PlayerController : MonoBehaviour
         return Vector2.right;
     }
 
-    //주변 적에게 실제 대미지 적용 (앞쪽 부채꼴 범위)
+    //주변 적에게 실제 대미지 적용 (수업 코드 방식)
     void DealAttackDamage()
     {
         int finalDamage = attackDamage;
@@ -328,22 +507,23 @@ public class PlayerController : MonoBehaviour
             finalDamage += MainManager.instance.playerDamageBonus;
         }
 
-        List<Collider2D> hits = new List<Collider2D>();
-        Physics2D.OverlapCircle(transform.position, attackRange, new ContactFilter2D().NoFilter(), hits);
-
-        Vector2 facingDir = attackAimDir.sqrMagnitude > 0.0001f ? attackAimDir : GetFacingDirection();
+        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
+        Vector2 facingDir = attackAimDir != Vector2.zero ? attackAimDir : GetFacingDirection();
         float halfAngle = attackAngle * 0.5f;
 
-        for (int i = 0; i < hits.Count; i++)
+        for (int i = 0; i < enemies.Length; i++)
         {
-            EnemyController enemy = hits[i].GetComponent<EnemyController>();
-            if (enemy != null)
+            float dist = Vector2.Distance(transform.position, enemies[i].transform.position);
+            if (dist <= attackRange)
             {
-                Vector2 dirToEnemy = ((Vector2)enemy.transform.position - (Vector2)transform.position).normalized;
-                float angle = Vector2.Angle(facingDir, dirToEnemy);
-                if (angle <= halfAngle)
+                Vector2 dirToEnemy = ((Vector2)enemies[i].transform.position - (Vector2)transform.position).normalized;
+                if (Vector2.Angle(facingDir, dirToEnemy) <= halfAngle)
                 {
-                    enemy.TakeDamage(finalDamage);
+                    EnemyController enemy = enemies[i].GetComponent<EnemyController>();
+                    if (enemy != null)
+                    {
+                        enemy.TakeDamage(finalDamage);
+                    }
                 }
             }
         }
@@ -353,7 +533,7 @@ public class PlayerController : MonoBehaviour
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
-        Vector2 facingDir = attackAimDir.sqrMagnitude > 0.0001f ? attackAimDir : GetFacingDirection();
+        Vector2 facingDir = attackAimDir != Vector2.zero ? attackAimDir : GetFacingDirection();
         float halfAngle = attackAngle * 0.5f;
         Vector3 leftRay = Quaternion.Euler(0f, 0f, halfAngle) * facingDir * attackRange;
         Vector3 rightRay = Quaternion.Euler(0f, 0f, -halfAngle) * facingDir * attackRange;

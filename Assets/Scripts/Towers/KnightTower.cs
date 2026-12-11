@@ -11,6 +11,7 @@ public class KnightTower : TowerBase
     {
         attackInterval = 0.15f;
         attackDamage = 1;
+        BalanceJsonManager.ApplyToTower(this);
         anim = GetComponent<Animator>();
     }
 

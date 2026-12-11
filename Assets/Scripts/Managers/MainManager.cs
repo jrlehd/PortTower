@@ -203,7 +203,7 @@ public class MainManager : MonoBehaviour
         savedTowerIds.Clear();
         savedTowerLevels.Clear();
 
-        TowerBuilder tb = FindFirstObjectByType<TowerBuilder>();
+        TowerBuilder tb = FindAnyObjectByType<TowerBuilder>();
         if (tb == null)
         {
             return;

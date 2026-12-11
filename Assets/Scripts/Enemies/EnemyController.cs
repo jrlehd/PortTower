@@ -5,6 +5,7 @@ public class EnemyController : MonoBehaviour
 {
     public WaypointPath path;
     public GameObject goldPrefab;
+    public GameObject hitEffectPrefab;
     public float moveSpeed = 3f;
     public float verticalSpeedRatio = 0.75f;
     public int maxHealth = 10;
@@ -12,6 +13,7 @@ public class EnemyController : MonoBehaviour
     public int rewardGold = 10;
     public float dieDelay = 0.6f;
     public float pathSpread = 0.35f;
+    public float pathYOffset = 0f;
     int currentWaypointIndex;
     float speedMultiplier = 1f;
     float speedTimer;
@@ -28,7 +30,6 @@ public class EnemyController : MonoBehaviour
     float hpBarFillHeight = 0.09f;
     float hpBarFillY;
     Color originalColor = Color.white;
-    static Sprite sharedBarSprite;
 
     void Awake()
     {
@@ -39,12 +40,13 @@ public class EnemyController : MonoBehaviour
         {
             originalColor = sr.color;
         }
+        BalanceJsonManager.ApplyToEnemy(this);
     }
 
     void Start()
     {
         currentHealth = maxHealth;
-        pathOffset = new Vector2(Random.Range(-pathSpread, pathSpread), Random.Range(-pathSpread, pathSpread));
+        pathOffset = new Vector2(Random.Range(-pathSpread, pathSpread), Random.Range(-pathSpread, pathSpread) + pathYOffset);
         InitPathPosition();
 
         Transform prefabFill = transform.Find("HPBar/Fill");
@@ -61,49 +63,6 @@ public class EnemyController : MonoBehaviour
             }
             UpdateHealthBar();
         }
-        else
-        {
-            CreateHealthBar();
-        }
-    }
-
-    //적 머리 위 체력바 생성
-    void CreateHealthBar()
-    {
-        if (sharedBarSprite == null)
-        {
-            Texture2D tex = new Texture2D(2, 2);
-            tex.SetPixel(0, 0, Color.white);
-            tex.SetPixel(1, 0, Color.white);
-            tex.SetPixel(0, 1, Color.white);
-            tex.SetPixel(1, 1, Color.white);
-            tex.Apply();
-            sharedBarSprite = Sprite.Create(tex, new Rect(0, 0, 2, 2), new Vector2(0.5f, 0.5f), 2f);
-        }
-        Sprite barSprite = sharedBarSprite;
-
-        hpBarRoot = new GameObject("EnemyHpBar");
-        hpBarRoot.transform.SetParent(transform);
-        hpBarRoot.transform.localPosition = new Vector3(0f, 0.65f, 0f);
-
-        GameObject bgObj = new GameObject("Bg");
-        bgObj.transform.SetParent(hpBarRoot.transform);
-        bgObj.transform.localPosition = Vector3.zero;
-        bgObj.transform.localScale = new Vector3(0.95f, 0.14f, 1f);
-        SpriteRenderer bgSr = bgObj.AddComponent<SpriteRenderer>();
-        bgSr.sprite = barSprite;
-        bgSr.color = new Color(0.1f, 0.1f, 0.1f, 0.85f);
-        bgSr.sortingOrder = 19;
-
-        GameObject fillObj = new GameObject("Fill");
-        fillObj.transform.SetParent(hpBarRoot.transform);
-        fillObj.transform.localPosition = Vector3.zero;
-        fillObj.transform.localScale = new Vector3(0.9f, 0.09f, 1f);
-        SpriteRenderer fillSr = fillObj.AddComponent<SpriteRenderer>();
-        fillSr.sprite = barSprite;
-        fillSr.color = new Color(0.25f, 0.9f, 0.35f, 1f);
-        fillSr.sortingOrder = 20;
-        hpBarFill = fillObj.transform;
     }
 
     //체력바 갱신
@@ -332,6 +291,10 @@ public class EnemyController : MonoBehaviour
         {
             sr.color = new Color(1f, 0.35f, 0.35f, 1f);
             hitFlashTimer = 0.1f;
+        }
+        if (hitEffectPrefab != null)
+        {
+            Instantiate(hitEffectPrefab, transform.position, Quaternion.identity);
         }
 
         if (currentHealth <= 0)

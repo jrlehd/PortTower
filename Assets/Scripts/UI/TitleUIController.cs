@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 //타이틀 시작 화면 UI 컨트롤러
@@ -9,6 +10,8 @@ public class TitleUIController : MonoBehaviour
     Button newGameButton;
     Button continueButton;
     Button quitButton;
+    Button debugButton;
+    DebugBalanceUI debugBalanceUI = new DebugBalanceUI();
 
     void Start()
     {
@@ -19,6 +22,14 @@ public class TitleUIController : MonoBehaviour
         }
     }
 
+    void Update()
+    {
+        if (Keyboard.current != null && Keyboard.current.f1Key.wasPressedThisFrame == true)
+        {
+            debugBalanceUI.TogglePanel();
+        }
+    }
+
     //UI 로드 콜백
     void OnUIReload(PanelRenderer renderer, VisualElement root, int version)
     {
@@ -26,6 +37,7 @@ public class TitleUIController : MonoBehaviour
         newGameButton = root.Q<Button>("NewGameButton");
         continueButton = root.Q<Button>("ContinueButton");
         quitButton = root.Q<Button>("QuitButton");
+        debugButton = root.Q<Button>("DebugButton");
 
         if (newGameButton != null)
         {
@@ -42,6 +54,12 @@ public class TitleUIController : MonoBehaviour
             quitButton.RegisterCallback<ClickEvent>(OnQuitClicked);
         }
 
+        if (debugButton != null)
+        {
+            debugButton.RegisterCallback<ClickEvent>(OnDebugClicked);
+        }
+
+        debugBalanceUI.Init(root);
         RefreshContinueButton();
         RefreshTowerUnlockList();
     }
@@ -113,6 +131,12 @@ public class TitleUIController : MonoBehaviour
             continueButton.SetEnabled(false);
             continueButton.AddToClassList("title-menu-btn-disabled");
         }
+    }
+
+    //Debug 클릭
+    void OnDebugClicked(ClickEvent evt)
+    {
+        debugBalanceUI.TogglePanel();
     }
 
     //New Game 클릭

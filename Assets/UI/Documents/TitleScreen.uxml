@@ -14,6 +14,8 @@
 
         <ui:Label text="© 2026 Gidong Portfolio. All rights reserved." class="copyright-text" />
 
+        <ui:Button name="DebugButton" text="Debug (F1)" class="title-debug-btn" />
+
         <ui:VisualElement name="TitleUnlockPanel" class="title-unlock-panel">
             <ui:Label text="타워 해금 현황" class="title-unlock-header" />
             <ui:VisualElement name="TitleTowerRow0" class="title-unlock-row">
@@ -31,6 +33,69 @@
             <ui:VisualElement name="TitleTowerRow3" class="title-unlock-row">
                 <ui:Label text="퀸 타워" class="title-unlock-name" />
                 <ui:Label name="TitleTowerStatus3" text="잠김" class="title-unlock-status" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="DebugBalancePanel" class="overlay-panel hidden">
+            <ui:VisualElement class="debug-card">
+                <ui:Label text="디버그 밸런스 조정 (JSON 저장/불러오기)" class="menu-title" />
+                <ui:Label text="타워 스탯 (가격 / 공격력 / 사거리 / 공속간격)" class="debug-section-title" />
+                <ui:VisualElement class="debug-row">
+                    <ui:Label text="룩" class="debug-row-label" />
+                    <ui:TextField name="DbgRookCost" label="가격" class="debug-field" />
+                    <ui:TextField name="DbgRookDmg" label="공격" class="debug-field" />
+                    <ui:TextField name="DbgRookRange" label="범위" class="debug-field" />
+                    <ui:TextField name="DbgRookInterval" label="공속" class="debug-field" />
+                </ui:VisualElement>
+                <ui:VisualElement class="debug-row">
+                    <ui:Label text="비숍" class="debug-row-label" />
+                    <ui:TextField name="DbgBishopCost" label="가격" class="debug-field" />
+                    <ui:TextField name="DbgBishopDmg" label="공격" class="debug-field" />
+                    <ui:TextField name="DbgBishopRange" label="범위" class="debug-field" />
+                    <ui:TextField name="DbgBishopInterval" label="공속" class="debug-field" />
+                </ui:VisualElement>
+                <ui:VisualElement class="debug-row">
+                    <ui:Label text="나이트" class="debug-row-label" />
+                    <ui:TextField name="DbgKnightCost" label="가격" class="debug-field" />
+                    <ui:TextField name="DbgKnightDmg" label="공격" class="debug-field" />
+                    <ui:TextField name="DbgKnightRange" label="범위" class="debug-field" />
+                    <ui:TextField name="DbgKnightInterval" label="공속" class="debug-field" />
+                </ui:VisualElement>
+
+                <ui:Label text="적 스탯 (체력 / 이동속도 / 보상골드)" class="debug-section-title" />
+                <ui:VisualElement class="debug-row">
+                    <ui:Label text="폰" class="debug-row-label" />
+                    <ui:TextField name="DbgPawnHp" label="체력" class="debug-field" />
+                    <ui:TextField name="DbgPawnSpeed" label="이속" class="debug-field" />
+                    <ui:TextField name="DbgPawnGold" label="골드" class="debug-field" />
+                </ui:VisualElement>
+                <ui:VisualElement class="debug-row">
+                    <ui:Label text="보스" class="debug-row-label" />
+                    <ui:TextField name="DbgBossHp" label="체력" class="debug-field" />
+                    <ui:TextField name="DbgBossSpeed" label="이속" class="debug-field" />
+                    <ui:TextField name="DbgBossGold" label="골드" class="debug-field" />
+                </ui:VisualElement>
+
+                <ui:Label text="킹 &amp; 웨이브 (이속 / 평타 / 스킬쿨 / 스폰 / 대기)" class="debug-section-title" />
+                <ui:VisualElement class="debug-row">
+                    <ui:Label text="킹" class="debug-row-label" />
+                    <ui:TextField name="DbgKingSpeed" label="이속" class="debug-field" />
+                    <ui:TextField name="DbgKingDmg" label="평타" class="debug-field" />
+                    <ui:TextField name="DbgKingCd" label="스킬쿨" class="debug-field" />
+                </ui:VisualElement>
+                <ui:VisualElement class="debug-row">
+                    <ui:Label text="웨이브" class="debug-row-label" />
+                    <ui:TextField name="DbgWaveSpawn" label="스폰" class="debug-field" />
+                    <ui:TextField name="DbgWaveDelay" label="대기" class="debug-field" />
+                </ui:VisualElement>
+
+                <ui:Label name="DebugStatusLabel" text="JSON 파일 경로" class="debug-status-label" />
+                <ui:VisualElement class="debug-btn-row">
+                    <ui:Button name="DebugApplyButton" text="적용" class="debug-action-btn" />
+                    <ui:Button name="DebugSaveJsonButton" text="JSON 저장" class="debug-save-btn" />
+                    <ui:Button name="DebugLoadJsonButton" text="JSON 불러오기" class="debug-action-btn" />
+                    <ui:Button name="DebugCloseButton" text="닫기" class="close-btn" />
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

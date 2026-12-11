@@ -143,3 +143,167 @@
     color: rgb(175, 180, 190);
     background-color: rgba(65, 70, 82, 0.45);
 }
+
+.hidden {
+    display: none;
+}
+
+.title-debug-btn {
+    position: absolute;
+    right: 48px;
+    top: 32px;
+    height: 36px;
+    padding: 0 14px;
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: rgb(255, 225, 130);
+    background-color: rgba(14, 18, 28, 0.85);
+    border-radius: 7px;
+    border-width: 1.5px;
+    border-color: rgba(240, 200, 100, 0.65);
+}
+
+.title-debug-btn:hover {
+    background-color: rgb(35, 48, 72);
+}
+
+.overlay-panel {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(10, 12, 18, 0.88);
+    justify-content: center;
+    align-items: center;
+}
+
+.menu-title {
+    color: rgb(255, 255, 255);
+    font-size: 20px;
+    -unity-font-style: bold;
+    margin-bottom: 10px;
+}
+
+.debug-card {
+    background-color: rgba(20, 25, 36, 0.97);
+    padding: 18px 22px;
+    border-radius: 12px;
+    border-width: 2px;
+    border-color: rgb(255, 205, 95);
+    width: 660px;
+}
+
+.debug-section-title {
+    color: rgb(160, 210, 255);
+    font-size: 13px;
+    -unity-font-style: bold;
+    margin-top: 6px;
+    margin-bottom: 4px;
+}
+
+.debug-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.debug-row-label {
+    width: 55px;
+    color: rgb(255, 240, 190);
+    font-size: 13px;
+    -unity-font-style: bold;
+}
+
+.debug-field {
+    width: 126px;
+    height: 26px;
+    flex-grow: 0;
+    flex-shrink: 0;
+    align-items: center;
+    margin-right: 8px;
+}
+
+.debug-field > Label {
+    width: 44px;
+    min-width: 44px;
+    height: 24px;
+    margin: 0 4px 0 0;
+    padding: 0;
+    -unity-text-align: middle-left;
+    color: rgb(200, 210, 225);
+    font-size: 12px;
+}
+
+.debug-field #unity-text-input {
+    width: 74px;
+    min-width: 74px;
+    max-width: 74px;
+    height: 24px;
+    flex-grow: 0;
+    flex-shrink: 0;
+    overflow: hidden;
+    background-color: rgb(28, 34, 48);
+    color: rgb(255, 245, 210);
+    border-width: 1px;
+    border-color: rgba(160, 195, 240, 0.55);
+    border-radius: 4px;
+    padding: 2px 6px;
+    margin: 0;
+}
+
+.debug-field #unity-text-input TextElement {
+    color: rgb(255, 245, 210);
+    -unity-text-align: middle-left;
+    margin: 0;
+    padding: 0;
+}
+
+.debug-status-label {
+    color: rgb(140, 235, 175);
+    font-size: 11px;
+    margin-top: 6px;
+    margin-bottom: 8px;
+    white-space: normal;
+}
+
+.debug-btn-row {
+    flex-direction: row;
+    justify-content: center;
+}
+
+.debug-action-btn {
+    width: 125px;
+    height: 38px;
+    margin: 0 5px;
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    background-color: rgb(55, 115, 195);
+    border-radius: 8px;
+    border-width: 0;
+}
+
+.debug-save-btn {
+    width: 125px;
+    height: 38px;
+    margin: 0 5px;
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    background-color: rgb(45, 145, 85);
+    border-radius: 8px;
+    border-width: 0;
+}
+
+.close-btn {
+    width: 110px;
+    height: 38px;
+    margin: 0 5px;
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: rgb(225, 225, 225);
+    background-color: rgb(70, 75, 90);
+    border-radius: 8px;
+    border-width: 0;
+}

@@ -174,6 +174,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   path: {fileID: 0}
   goldPrefab: {fileID: 869468375653966494, guid: 4a24e473f9ba6e94b94d441edc948331, type: 3}
+  hitEffectPrefab: {fileID: 5524248597167472924, guid: 006da6cc916de8444b921f015067229c, type: 3}
   moveSpeed: 0.425
   verticalSpeedRatio: 0.75
   maxHealth: 780
@@ -181,6 +182,7 @@ MonoBehaviour:
   rewardGold: 10
   dieDelay: 0.6
   pathSpread: 0
+  pathYOffset: 0.4
 --- !u!95 &4105259434852705967
 Animator:
   serializedVersion: 7

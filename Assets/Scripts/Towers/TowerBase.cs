@@ -25,7 +25,6 @@ public class TowerBase : MonoBehaviour
     float buildBarMaxWidth = 1f;
     float buildBarHeight = 0.11f;
     float buildBarFillY;
-    static Sprite sharedBarSprite;
 
     void Awake()
     {
@@ -97,43 +96,7 @@ public class TowerBase : MonoBehaviour
             buildBarRoot.SetActive(true);
             buildBarFill.localScale = new Vector3(0f, buildBarHeight, 1f);
             buildBarFill.localPosition = new Vector3(-buildBarMaxWidth * 0.5f, buildBarFillY, 0f);
-            return;
         }
-
-        if (sharedBarSprite == null)
-        {
-            Texture2D tex = new Texture2D(2, 2);
-            tex.SetPixel(0, 0, Color.white);
-            tex.SetPixel(1, 0, Color.white);
-            tex.SetPixel(0, 1, Color.white);
-            tex.SetPixel(1, 1, Color.white);
-            tex.Apply();
-            sharedBarSprite = Sprite.Create(tex, new Rect(0, 0, 2, 2), new Vector2(0.5f, 0.5f), 2f);
-        }
-        Sprite barSprite = sharedBarSprite;
-
-        buildBarRoot = new GameObject("BuildProgressBar");
-        buildBarRoot.transform.SetParent(transform);
-        buildBarRoot.transform.localPosition = new Vector3(0f, buildBarOffsetY, 0f);
-
-        GameObject bgObj = new GameObject("Bg");
-        bgObj.transform.SetParent(buildBarRoot.transform);
-        bgObj.transform.localPosition = Vector3.zero;
-        bgObj.transform.localScale = new Vector3(1.1f, 0.16f, 1f);
-        SpriteRenderer bgSr = bgObj.AddComponent<SpriteRenderer>();
-        bgSr.sprite = barSprite;
-        bgSr.color = new Color(0.1f, 0.1f, 0.15f, 0.9f);
-        bgSr.sortingOrder = 19;
-
-        GameObject fillObj = new GameObject("Fill");
-        fillObj.transform.SetParent(buildBarRoot.transform);
-        fillObj.transform.localPosition = new Vector3(-0.5f, 0f, 0f);
-        fillObj.transform.localScale = new Vector3(0f, 0.11f, 1f);
-        SpriteRenderer fillSr = fillObj.AddComponent<SpriteRenderer>();
-        fillSr.sprite = barSprite;
-        fillSr.color = new Color(1f, 0.82f, 0.25f, 1f);
-        fillSr.sortingOrder = 20;
-        buildBarFill = fillObj.transform;
     }
 
     //건설 게이지 갱신

@@ -207,6 +207,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   path: {fileID: 0}
   goldPrefab: {fileID: 869468375653966494, guid: 4a24e473f9ba6e94b94d441edc948331, type: 3}
+  hitEffectPrefab: {fileID: 5524248597167472924, guid: 006da6cc916de8444b921f015067229c, type: 3}
   moveSpeed: 0.55
   verticalSpeedRatio: 0.75
   maxHealth: 96

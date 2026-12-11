@@ -213,7 +213,7 @@ public class TowerBuilder : MonoBehaviour
             return false;
         }
 
-        int finalCost = GetFinalTowerCost();
+        int finalCost = GetFinalTowerCost(towerIndex);
         if (MainManager.instance.UseGold(finalCost) == true)
         {
             Vector3 tileCenter = GetCellWorldCenter(cellPos);
@@ -236,14 +236,15 @@ public class TowerBuilder : MonoBehaviour
     }
 
     //할인 적용된 타워 비용 반환
-    public int GetFinalTowerCost()
+    public int GetFinalTowerCost(int towerIndex = -1)
     {
+        int baseCost = towerIndex >= 0 ? BalanceJsonManager.GetTowerCost(towerIndex, towerCost) : towerCost;
         int discount = 0;
         if (MainManager.instance != null)
         {
             discount = MainManager.instance.towerCostDiscount;
         }
-        return Mathf.Max(2, towerCost - discount);
+        return Mathf.Max(2, baseCost - discount);
     }
 
     //재배치 모드 시작

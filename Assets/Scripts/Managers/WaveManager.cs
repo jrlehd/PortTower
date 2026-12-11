@@ -27,6 +27,7 @@ public class WaveManager : MonoBehaviour
 
     void Start()
     {
+        BalanceJsonManager.ApplyToWave(this);
         if (portalObject != null)
         {
             portalObject.SetActive(false);
@@ -136,7 +137,7 @@ public class WaveManager : MonoBehaviour
             MainManager.instance.currentWave = waveNumber;
         }
 
-        currentWaveTargetCount = baseEnemiesPerWave + (waveNumber - 1) * 2 + stageBonus;
+        currentWaveTargetCount = baseEnemiesPerWave + (waveNumber - 1) * 3 + stageBonus;
         spawnedCount = 0;
         spawnTimer = 0f;
         isSpawning = true;
@@ -278,6 +279,12 @@ public class WaveManager : MonoBehaviour
     //스테이지 클리어 처리
     void ClearStage()
     {
+        PlayerController pc = FindAnyObjectByType<PlayerController>();
+        if (pc != null)
+        {
+            pc.StopAutoMode();
+        }
+
         SaveManager.SaveStage(MainManager.instance.currentStage);
 
         if (MainManager.instance.currentStage >= MainManager.instance.maxStages)

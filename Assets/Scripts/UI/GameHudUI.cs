@@ -12,10 +12,12 @@ public class GameHudUI
     Camera mainCamera;
     CameraController cameraController;
     PlayerSkills playerSkills;
+    PlayerController playerController;
     TowerBuilder towerBuilder;
     VisualElement waveWaitBar;
     VisualElement portalGuideBar;
     VisualElement skillTooltipBox;
+    VisualElement autoToggleBox;
     VisualElement playerMoveTutorial;
     VisualElement skillTutorialArrow;
     VisualElement tileTutorialArrow;
@@ -28,6 +30,8 @@ public class GameHudUI
     Label skillQLabel;
     Label skillSpaceLabel;
     Label skillELabel;
+    Label autoToggleLabel;
+    bool lastAutoState;
     int lastWave = -1;
     int lastGold = -1;
     int lastHealth = -1;
@@ -44,12 +48,13 @@ public class GameHudUI
     float tutorialTimer;
     float blinkTimer;
     Vector3 tutorialTileWorldPos;
-    List<string> skillTitles = new List<string> { "왕의 칙령 [Q]", "진형 압축 넉백 [Space]", "서리 스턴 다트 [E]" };
+    List<string> skillTitles = new List<string> { "왕의 칙령 [Q]", "진형 압축 넉백 [Space]", "서리 스턴 다트 [E]", "자동 전투 [AUTO]" };
     List<string> skillDescs = new List<string>
     {
         "주변 아군 타워를 5초간 오버클럭하여 공속과 사거리를 2배로 높입니다.",
         "주변 적들을 마우스 커서 방향으로 강하게 밀쳐내 진형을 압축합니다.",
-        "마우스 커서 위치 반경의 적들을 2.5초간 빙결시켜 정지시킵니다."
+        "마우스 커서 위치 반경의 적들을 2.5초간 빙결시켜 정지시킵니다.",
+        "가장 가까운 적을 자동으로 추적해 기본 공격합니다. (스테이지 종료 시 해제)"
     };
 
     //UI 요소 연결 및 초기화
@@ -77,6 +82,9 @@ public class GameHudUI
         skillQLabel = root.Q<Label>("SkillQLabel");
         skillSpaceLabel = root.Q<Label>("SkillSpaceLabel");
         skillELabel = root.Q<Label>("SkillELabel");
+        autoToggleBox = root.Q<VisualElement>("AutoToggleBox");
+        autoToggleLabel = root.Q<Label>("AutoToggleLabel");
+        playerController = Object.FindAnyObjectByType<PlayerController>();
 
         VisualElement skillArea = root.Q<VisualElement>("SkillArea");
         if (skillArea != null)
@@ -91,6 +99,23 @@ public class GameHudUI
         RegisterSkillHover("SkillQBox", 0);
         RegisterSkillHover("SkillSpaceBox", 1);
         RegisterSkillHover("SkillEBox", 2);
+        RegisterSkillHover("AutoToggleBox", 3);
+
+        if (autoToggleBox != null)
+        {
+            autoToggleBox.RegisterCallback<ClickEvent>(evt =>
+            {
+                if (playerController == null)
+                {
+                    playerController = Object.FindAnyObjectByType<PlayerController>();
+                }
+                if (playerController != null)
+                {
+                    playerController.ToggleAutoMode();
+                    UpdateAutoToggleUI();
+                }
+            });
+        }
 
         Label portalGuideLabel = root.Q<Label>("PortalGuideLabel");
         if (portalGuideBar != null)
@@ -190,6 +215,7 @@ public class GameHudUI
         UpdateWaveWaitUI();
         UpdatePortalGuideUI();
         UpdateSkillCooldownUI();
+        UpdateAutoToggleUI();
         UpdateStage1Tutorial();
     }
 
@@ -340,7 +366,7 @@ public class GameHudUI
     {
         if (playerSkills == null)
         {
-            playerSkills = Object.FindFirstObjectByType<PlayerSkills>();
+            playerSkills = Object.FindAnyObjectByType<PlayerSkills>();
         }
         if (playerSkills == null)
         {
@@ -411,6 +437,38 @@ public class GameHudUI
                     skillELabel.text = "E\n스턴";
                 }
             }
+        }
+    }
+
+    //오토 전투 버튼 상태 UI 갱신
+    void UpdateAutoToggleUI()
+    {
+        if (autoToggleBox == null || autoToggleLabel == null)
+        {
+            return;
+        }
+
+        if (playerController == null)
+        {
+            playerController = Object.FindAnyObjectByType<PlayerController>();
+        }
+
+        bool active = playerController != null && playerController.isAutoMode;
+        if (lastAutoState == active && ((active && autoToggleBox.ClassListContains("auto-active")) || (!active && !autoToggleBox.ClassListContains("auto-active"))))
+        {
+            return;
+        }
+
+        lastAutoState = active;
+        if (active == true)
+        {
+            autoToggleBox.AddToClassList("auto-active");
+            autoToggleLabel.text = "AUTO\nON";
+        }
+        else
+        {
+            autoToggleBox.RemoveFromClassList("auto-active");
+            autoToggleLabel.text = "AUTO\nOFF";
         }
     }
 

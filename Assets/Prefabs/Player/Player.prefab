@@ -187,11 +187,11 @@ MonoBehaviour:
   towerBuilder: {fileID: 0}
   playerMargin: 0.5
   moveSpeed: 3
-  attackRange: 2
+  attackRange: 1.15
   attackAngle: 110
   attackDamage: 5
   attackCooldown: 0.7
-  attackHitDelay: 0.2
+  attackHitDelay: 0.42
   minX: -15
   maxX: 15
   minY: -10

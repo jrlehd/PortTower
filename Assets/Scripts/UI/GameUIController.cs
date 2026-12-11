@@ -14,6 +14,7 @@ public class GameUIController : MonoBehaviour
     GameHudUI gameHudUI = new GameHudUI();
     TowerMenuUI towerMenuUI = new TowerMenuUI();
     AugmentAndLabUI augmentAndLabUI = new AugmentAndLabUI();
+    DebugBalanceUI debugBalanceUI = new DebugBalanceUI();
     VisualElement root;
     VisualElement startPanel;
     VisualElement gameOverPanel;
@@ -22,6 +23,7 @@ public class GameUIController : MonoBehaviour
     VisualElement pauseMenuPanel;
     VisualElement augmentPanel;
     VisualElement towerLabPanel;
+    VisualElement debugBalancePanel;
     VisualElement waveWaitBar;
     VisualElement topLeftHud;
     VisualElement skillBar;
@@ -32,6 +34,7 @@ public class GameUIController : MonoBehaviour
     Button clearRestartButton;
     Button closeUnlockButton;
     Button menuButton;
+    Button debugButton;
     Button resumeButton;
     Button pauseRestartButton;
     Button pauseToTitleButton;
@@ -66,6 +69,16 @@ public class GameUIController : MonoBehaviour
         CheckGameClear();
         CheckGameOver();
         CheckEscapeKey();
+        CheckDebugKey();
+    }
+
+    //F1 키로 디버그 밸런스 창 토글
+    void CheckDebugKey()
+    {
+        if (Keyboard.current != null && Keyboard.current.f1Key.wasPressedThisFrame == true)
+        {
+            debugBalanceUI.TogglePanel();
+        }
     }
 
     //UI 로드 콜백
@@ -79,6 +92,7 @@ public class GameUIController : MonoBehaviour
         pauseMenuPanel = root.Q<VisualElement>("PauseMenuPanel");
         augmentPanel = root.Q<VisualElement>("AugmentPanel");
         towerLabPanel = root.Q<VisualElement>("TowerLabPanel");
+        debugBalancePanel = root.Q<VisualElement>("DebugBalancePanel");
         waveWaitBar = root.Q<VisualElement>("WaveWaitBar");
         topLeftHud = root.Q<VisualElement>("TopLeftHud");
         skillBar = root.Q<VisualElement>("SkillBar");
@@ -92,6 +106,7 @@ public class GameUIController : MonoBehaviour
         clearRestartButton = root.Q<Button>("ClearRestartButton");
         closeUnlockButton = root.Q<Button>("CloseUnlockButton");
         menuButton = root.Q<Button>("MenuButton");
+        debugButton = root.Q<Button>("DebugButton");
         resumeButton = root.Q<Button>("ResumeButton");
         pauseRestartButton = root.Q<Button>("PauseRestartButton");
         pauseToTitleButton = root.Q<Button>("PauseToTitleButton");
@@ -104,6 +119,7 @@ public class GameUIController : MonoBehaviour
         gameHudUI.Init(root, waveManager, mainCamera, cameraController, playerSkills, towerBuilder);
         towerMenuUI.Init(root, towerBuilder, mainCamera);
         augmentAndLabUI.Init(root, towerBuilder, towerMenuUI);
+        debugBalanceUI.Init(root);
         RegisterButtonCallbacks();
 
         if (MainManager.instance != null && MainManager.instance.isGameActive == true)
@@ -173,6 +189,10 @@ public class GameUIController : MonoBehaviour
         {
             menuButton.RegisterCallback<ClickEvent>(OnMenuButtonClicked);
         }
+        if (debugButton != null)
+        {
+            debugButton.RegisterCallback<ClickEvent>(OnDebugButtonClicked);
+        }
         if (resumeButton != null)
         {
             resumeButton.RegisterCallback<ClickEvent>(OnResumeButtonClicked);
@@ -238,6 +258,7 @@ public class GameUIController : MonoBehaviour
         Vector2 panelPos = RuntimePanelUtils.ScreenToPanel(root.panel, topOriginPos);
 
         if (IsPanelPosOverElement(panelPos, topLeftHud) == true ||
+            IsPanelPosOverElement(panelPos, debugButton) == true ||
             IsPanelPosOverElement(panelPos, menuButton) == true ||
             IsPanelPosOverElement(panelPos, waveWaitBar) == true ||
             IsPanelPosOverElement(panelPos, skillBar) == true)
@@ -251,7 +272,8 @@ public class GameUIController : MonoBehaviour
             IsPanelPosOverElement(panelPos, unlockPanel) == true ||
             IsPanelPosOverElement(panelPos, pauseMenuPanel) == true ||
             IsPanelPosOverElement(panelPos, augmentPanel) == true ||
-            IsPanelPosOverElement(panelPos, towerLabPanel) == true)
+            IsPanelPosOverElement(panelPos, towerLabPanel) == true ||
+            IsPanelPosOverElement(panelPos, debugBalancePanel) == true)
         {
             return true;
         }
@@ -474,6 +496,12 @@ public class GameUIController : MonoBehaviour
     void OnMenuButtonClicked(ClickEvent evt)
     {
         TogglePauseMenu();
+    }
+
+    //디버그 밸런스 버튼 클릭
+    void OnDebugButtonClicked(ClickEvent evt)
+    {
+        debugBalanceUI.TogglePanel();
     }
 
     //일시정지 계속하기 버튼 클릭

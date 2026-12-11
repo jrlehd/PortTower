@@ -38,15 +38,14 @@ public class PlayerSkillEffect : MonoBehaviour
     public void InitKnockbackWave(Sprite sprite, Vector2 direction, float radius, float pushDistance)
     {
         effectType = EffectType.KnockbackWave;
-        moveDir = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector2.right;
+        moveDir = direction != Vector2.zero ? direction.normalized : Vector2.right;
         maxRadius = radius;
         knockbackDistance = pushDistance;
         duration = 0.3f;
         SetupVisual(sprite, 15, new Color(0.55f, 0.9f, 1f, 0.95f));
         SetupTriggerCollider(0.55f);
         transform.localScale = new Vector3(0.25f, 0.25f, 1f);
-        float angle = Mathf.Atan2(moveDir.y, moveDir.x) * Mathf.Rad2Deg;
-        transform.rotation = Quaternion.Euler(0f, 0f, angle);
+        transform.right = moveDir;
     }
 
     //E 스턴 다트 초기화
@@ -172,7 +171,7 @@ public class PlayerSkillEffect : MonoBehaviour
         }
     }
 
-    //스턴 다트 적중 또는 목표 지점 폭발 처리
+    //스턴 다트 적중 또는 목표 지점 폭발 처리 (수업 코드 방식)
     void TriggerFrostBurst()
     {
         if (hasExploded == true)
@@ -182,18 +181,20 @@ public class PlayerSkillEffect : MonoBehaviour
         hasExploded = true;
         elapsed = 0f;
 
-        List<Collider2D> hits = new List<Collider2D>();
-        Physics2D.OverlapCircle(transform.position, maxRadius, new ContactFilter2D().NoFilter(), hits);
-
+        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
         int stunnedCount = 0;
-        for (int i = 0; i < hits.Count; i++)
+        for (int i = 0; i < enemies.Length; i++)
         {
-            EnemyController enemy = hits[i].GetComponent<EnemyController>();
-            if (enemy != null && hitEnemies.Contains(enemy) == false)
+            float dist = Vector2.Distance(transform.position, enemies[i].transform.position);
+            if (dist <= maxRadius)
             {
-                hitEnemies.Add(enemy);
-                enemy.ApplySpeedModifier(0f, stunDuration);
-                stunnedCount++;
+                EnemyController enemy = enemies[i].GetComponent<EnemyController>();
+                if (enemy != null && hitEnemies.Contains(enemy) == false)
+                {
+                    hitEnemies.Add(enemy);
+                    enemy.ApplySpeedModifier(0f, stunDuration);
+                    stunnedCount++;
+                }
             }
         }
 
