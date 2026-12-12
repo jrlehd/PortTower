@@ -19,21 +19,7 @@
     }
   </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <style>
-    * { border-radius: 0 !important; }
-    html { scroll-padding-top: 72px; }
-    body { -webkit-font-smoothing: antialiased; }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #fff; }
-    ::-webkit-scrollbar-thumb { background: #d1d5db; }
-    @media print {
-      .no-print { display: none !important; }
-      body { background: #fff !important; color: #000 !important; }
-      main { padding-top: 1rem !important; }
-      section { break-inside: avoid; }
-      a { color: inherit !important; text-decoration: none !important; }
-    }
-  </style>
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body class="bg-white text-neutral-900 font-sans min-h-screen selection:bg-neutral-900 selection:text-white">
   <header class="border-b border-neutral-200">
@@ -87,11 +73,8 @@
         </div>
       </div>
       <div class="md:col-span-4 flex md:justify-end">
-        <div class="w-40 sm:w-48 aspect-[3/4] border border-neutral-200 bg-neutral-100 flex items-center justify-center">
-          <div class="text-center">
-            <div class="text-5xl font-light tracking-tight text-neutral-400">GD</div>
-            <div class="text-[10px] tracking-[0.25em] text-neutral-400 mt-3">PORTFOLIO</div>
-          </div>
+        <div class="w-40 sm:w-48 aspect-[3/4] border border-neutral-200 bg-neutral-100 overflow-hidden">
+          <img src="./assets/profile.jpg" alt="정기동 프로필 사진" class="w-full h-full object-cover object-top" />
         </div>
       </div>
     </section>
@@ -146,7 +129,7 @@
         <article class="space-y-2">
           <div class="flex flex-wrap justify-between gap-2 text-xs text-neutral-400 font-mono">
             <span>큐라엘 (Curael) · 웹사이트 / 쇼핑몰 운영 및 데이터 관리</span>
-            <span>근무 기간 확인 필요</span>
+            <span>2025.06 — 2025.11</span>
           </div>
           <h4 class="text-lg font-bold">주식회사 큐라엘</h4>
           <p class="text-sm text-neutral-600 leading-6">
@@ -168,7 +151,7 @@
         <article class="space-y-2">
           <div class="flex flex-wrap justify-between gap-2 text-xs text-neutral-400 font-mono">
             <span>더원테크 · 인턴</span>
-            <span>약 2개월 · 근무 시기 확인 필요</span>
+            <span>2023.06 — 2023.07 (약 2개월)</span>
           </div>
           <h4 class="text-lg font-bold">더원테크 (The One Tech)</h4>
           <p class="text-sm text-neutral-600 leading-6">
@@ -187,7 +170,7 @@
         <article class="space-y-2">
           <div class="flex flex-wrap justify-between gap-2 text-xs text-neutral-400 font-mono">
             <span>메디오피스 (Medioffice) · 행사 운영 지원</span>
-            <span>활동 기간 확인 필요</span>
+            <span>2020.06 — 2020.12</span>
           </div>
           <h4 class="text-lg font-bold">메디오피스 (Medioffice)</h4>
           <p class="text-sm text-neutral-600 leading-6">
@@ -241,47 +224,54 @@
             <div class="border border-neutral-200 bg-neutral-950 relative overflow-hidden">
               <div id="sliderTrack" class="flex transition-transform duration-300 ease-in-out aspect-video">
                 <!-- 1. 25초 플레이 영상 슬라이드 -->
-                <div class="min-w-full h-full relative bg-black flex items-center justify-center">
-                  <!-- TODO: 준비한 25초 영상 파일 경로로 src를 교체하세요 -->
-                  <video id="slideVideo" class="w-full h-full object-cover" loop playsinline muted>
-                    <source src="./assets/porttower-demo.mp4" type="video/mp4">
-                  </video>
-                  <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
-                    <button id="videoToggleBtn" class="px-3.5 py-1.5 bg-white text-neutral-950 text-xs font-semibold hover:bg-neutral-200 transition">
-                      <span id="videoStatusText">동영상 재생</span>
-                    </button>
+                <div class="min-w-full h-full bg-black flex flex-col">
+                  <div class="relative flex-1 min-h-0 bg-black flex items-center justify-center">
+                    <video id="slideVideo" class="w-full h-full object-contain cursor-pointer" loop playsinline muted>
+                      <source src="./assets/porttower-demo.mp4" type="video/mp4">
+                    </video>
                   </div>
-                  <div class="absolute bottom-0 left-0 right-0 bg-neutral-950/80 px-3 py-2 text-xs text-neutral-300 border-t border-neutral-800 flex justify-between items-center">
+                  <div class="bg-neutral-900 px-3 py-1.5 border-t border-neutral-800 flex items-center gap-3 shrink-0 no-print">
+                    <button id="videoToggleBtn" class="px-2.5 py-1 bg-white text-neutral-950 text-xs font-semibold hover:bg-neutral-200 transition inline-flex items-center gap-1.5 shrink-0">
+                      <i id="videoPlayIcon" class="fa-solid fa-play text-[10px]"></i>
+                      <span id="videoStatusText">재생</span>
+                    </button>
+                    <input id="videoSeekBar" type="range" min="0" max="100" value="0" step="0.1" aria-label="동영상 재생 위치" class="video-seek-bar flex-1" />
+                    <span id="videoTimeText" class="font-mono text-[11px] text-neutral-400 shrink-0">00:00 / 00:00</span>
+                  </div>
+                  <div class="bg-neutral-950 px-3 py-2 text-xs text-neutral-300 border-t border-neutral-800 flex justify-between items-center shrink-0">
                     <span>[시연 영상 · 25s] 킹 조작 · 스킬(Q/Space/E) · 타워 건설 및 웨이브 방어</span>
                     <span class="font-mono text-neutral-400">VIDEO 01</span>
                   </div>
                 </div>
 
                 <!-- 2. 스크린샷 1 -->
-                <div class="min-w-full h-full relative bg-neutral-900">
-                  <!-- TODO: 스크린샷 1 이미지 경로로 src를 교체하세요 -->
-                  <img src="https://placehold.co/1280x720/171717/ffffff?text=Screenshot+01:+In-Game+Combat+%26+HUD" alt="인게임 전투 및 HUD 스크린샷" class="w-full h-full object-cover" />
-                  <div class="absolute bottom-0 left-0 right-0 bg-neutral-950/80 px-3 py-2 text-xs text-neutral-300 border-t border-neutral-800 flex justify-between items-center">
+                <div class="min-w-full h-full bg-neutral-900 flex flex-col">
+                  <div class="relative flex-1 min-h-0 bg-black flex items-center justify-center">
+                    <img src="./assets/screenshot-01.png" alt="인게임 전투 및 HUD 스크린샷" class="w-full h-full object-contain" />
+                  </div>
+                  <div class="bg-neutral-950 px-3 py-2 text-xs text-neutral-300 border-t border-neutral-800 flex justify-between items-center shrink-0">
                     <span>[스크린샷 1] UI Toolkit(UXML/USS) 기반 튜토리얼 · 스킬 HUD · 타워 배치</span>
                     <span class="font-mono text-neutral-400">IMG 01</span>
                   </div>
                 </div>
 
                 <!-- 3. 스크린샷 2 -->
-                <div class="min-w-full h-full relative bg-neutral-900">
-                  <!-- TODO: 스크린샷 2 이미지 경로로 src를 교체하세요 -->
-                  <img src="https://placehold.co/1280x720/262626/ffffff?text=Screenshot+02:+Chess+Augment+Cards" alt="체스 증강 선택 UI 스크린샷" class="w-full h-full object-cover" />
-                  <div class="absolute bottom-0 left-0 right-0 bg-neutral-950/80 px-3 py-2 text-xs text-neutral-300 border-t border-neutral-800 flex justify-between items-center">
+                <div class="min-w-full h-full bg-neutral-900 flex flex-col">
+                  <div class="relative flex-1 min-h-0 bg-black flex items-center justify-center">
+                    <img src="./assets/screenshot-02.png" alt="체스 증강 선택 UI 스크린샷" class="w-full h-full object-contain" />
+                  </div>
+                  <div class="bg-neutral-950 px-3 py-2 text-xs text-neutral-300 border-t border-neutral-800 flex justify-between items-center shrink-0">
                     <span>[스크린샷 2] 스테이지 클리어 체스 증강(캐슬링·앙파상·퀸스 갬빗) 선택 UI</span>
                     <span class="font-mono text-neutral-400">IMG 02</span>
                   </div>
                 </div>
 
                 <!-- 4. 스크린샷 3 -->
-                <div class="min-w-full h-full relative bg-neutral-900">
-                  <!-- TODO: 스크린샷 3 이미지 경로로 src를 교체하세요 -->
-                  <img src="https://placehold.co/1280x720/404040/ffffff?text=Screenshot+03:+Title+%26+Debug+JSON+Tool" alt="타이틀 및 디버그 밸런스 툴 스크린샷" class="w-full h-full object-cover" />
-                  <div class="absolute bottom-0 left-0 right-0 bg-neutral-950/80 px-3 py-2 text-xs text-neutral-300 border-t border-neutral-800 flex justify-between items-center">
+                <div class="min-w-full h-full bg-neutral-900 flex flex-col">
+                  <div class="relative flex-1 min-h-0 bg-black flex items-center justify-center">
+                    <img src="./assets/screenshot-03.png" alt="타이틀 및 디버그 밸런스 툴 스크린샷" class="w-full h-full object-contain" />
+                  </div>
+                  <div class="bg-neutral-950 px-3 py-2 text-xs text-neutral-300 border-t border-neutral-800 flex justify-between items-center shrink-0">
                     <span>[스크린샷 3] 타이틀 타워 해금 현황 &amp; JSON 밸런스 디버그 패널</span>
                     <span class="font-mono text-neutral-400">IMG 03</span>
                   </div>
@@ -308,34 +298,34 @@
 
         <div class="border-t border-neutral-100"></div>
 
-        <!-- Project 02: WanderSeoul (기존 설명 유지, 미디어 없음) -->
+        <!-- Project 02: curael-homepage (미디어 없음) -->
         <article class="space-y-3">
           <div class="flex flex-wrap justify-between gap-2 text-xs text-neutral-400 font-mono">
-            <span>02 / Team Project · Recommendation Service</span>
-            <span>AI·데이터 분석 교육 과정 중 · 기간 확인 필요</span>
+            <span>02 / Web Frontend · Brand Website</span>
+            <span>큐라엘 실무 프로젝트</span>
           </div>
           <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h4 class="text-xl font-bold">WanderSeoul</h4>
-            <a href="https://github.com/wjdengus98/WanderSeoul" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1">
+            <h4 class="text-xl font-bold">CURAEL 공식 홈페이지 구축</h4>
+            <a href="https://github.com/jrlehd/curael-homepage" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1">
               <span>GitHub</span>
               <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
             </a>
           </div>
           <p class="text-sm text-neutral-600 leading-6">
-            서울을 방문하는 외국인 관광객을 위한 여행 추천 서비스 팀 프로젝트입니다.
-            외국인 관광객의 실제 요구와 여행 경험을 파악하고 이를 서비스 기획에 반영하는 데 참여했습니다.
+            통합 암 케어 브랜드 CURAEL(curael.co.kr)의 공식 웹 프론트엔드 구축 프로젝트입니다.
+            회사 소개, 제품, 연구개발, 열방상담소 및 문의 페이지까지 브랜드 접점을 반응형 웹으로 구현했습니다.
           </p>
           <ul class="list-disc list-inside text-sm text-neutral-600 space-y-1.5 leading-6">
-            <li>명동을 방문한 외국인 관광객을 대상으로 직접 인터뷰 진행</li>
-            <li>관광객의 선호, 여행 중 불편 사항 및 정보 탐색 방식 조사</li>
-            <li>조사 내용을 바탕으로 외국인 사용자 관점의 여행 추천 서비스 방향 논의</li>
-            <li>교육 과정에서 협업 필터링, 자연어 처리 등 AI·데이터 분석 기법 학습</li>
+            <li>React(Vite)와 Tailwind CSS 기반 PC/모바일 반응형 UI 및 공통 컴포넌트(Header/Footer/FloatingBanner) 구현</li>
+            <li>Fullpage.js 기반 섹션 스크롤 및 Framer Motion을 활용한 화면 전환 인터랙션 구성</li>
+            <li>SEO 메타데이터 자동 삽입 및 GitHub–Vercel 연동 자동 배포 파이프라인 구축</li>
           </ul>
           <div class="flex flex-wrap gap-1.5 pt-1">
-            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">User Research</span>
-            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Service Planning</span>
-            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Data Analysis</span>
-            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Collaborative Filtering 학습</span>
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">React (Vite)</span>
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Tailwind CSS</span>
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Framer Motion</span>
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Fullpage.js</span>
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Vercel</span>
           </div>
         </article>
 
@@ -345,7 +335,7 @@
         <article class="space-y-3">
           <div class="flex flex-wrap justify-between gap-2 text-xs text-neutral-400 font-mono">
             <span>03 / Data Automation · Desktop GUI (EXE)</span>
-            <span>큐라엘 실무 프로젝트 · 기간 확인 필요</span>
+            <span>큐라엘 실무 프로젝트</span>
           </div>
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <h4 class="text-xl font-bold">CURAEL 환자 데이터 자동화 파이프라인</h4>
@@ -375,34 +365,34 @@
 
         <div class="border-t border-neutral-100"></div>
 
-        <!-- Project 04: curael-homepage (미디어 없음) -->
+        <!-- Project 04: WanderSeoul (가장 이전 프로젝트 → 하단 배치) -->
         <article class="space-y-3">
           <div class="flex flex-wrap justify-between gap-2 text-xs text-neutral-400 font-mono">
-            <span>04 / Web Frontend · Brand Website</span>
-            <span>큐라엘 실무 프로젝트 · 기간 확인 필요</span>
+            <span>04 / Team Project · Recommendation Service</span>
+            <span>AI·데이터 분석 교육 과정</span>
           </div>
           <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h4 class="text-xl font-bold">CURAEL 공식 홈페이지 구축</h4>
-            <a href="https://github.com/jrlehd/curael-homepage" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1">
+            <h4 class="text-xl font-bold">WanderSeoul</h4>
+            <a href="https://github.com/wjdengus98/WanderSeoul" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-neutral-700 hover:text-neutral-950 inline-flex items-center gap-1">
               <span>GitHub</span>
               <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
             </a>
           </div>
           <p class="text-sm text-neutral-600 leading-6">
-            통합 암 케어 브랜드 CURAEL(curael.co.kr)의 공식 웹 프론트엔드 구축 프로젝트입니다.
-            회사 소개, 제품, 연구개발, 열방상담소 및 문의 페이지까지 브랜드 접점을 반응형 웹으로 구현했습니다.
+            서울을 방문하는 외국인 관광객을 위한 여행 추천 서비스 팀 프로젝트입니다.
+            외국인 관광객의 실제 요구와 여행 경험을 파악하고 이를 서비스 기획에 반영하는 데 참여했습니다.
           </p>
           <ul class="list-disc list-inside text-sm text-neutral-600 space-y-1.5 leading-6">
-            <li>React(Vite)와 Tailwind CSS 기반 PC/모바일 반응형 UI 및 공통 컴포넌트(Header/Footer/FloatingBanner) 구현</li>
-            <li>Fullpage.js 기반 섹션 스크롤 및 Framer Motion을 활용한 화면 전환 인터랙션 구성</li>
-            <li>SEO 메타데이터 자동 삽입 및 GitHub–Vercel 연동 자동 배포 파이프라인 구축</li>
+            <li>명동을 방문한 외국인 관광객을 대상으로 직접 인터뷰 진행</li>
+            <li>관광객의 선호, 여행 중 불편 사항 및 정보 탐색 방식 조사</li>
+            <li>조사 내용을 바탕으로 외국인 사용자 관점의 여행 추천 서비스 방향 논의</li>
+            <li>교육 과정에서 협업 필터링, 자연어 처리 등 AI·데이터 분석 기법 학습</li>
           </ul>
           <div class="flex flex-wrap gap-1.5 pt-1">
-            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">React (Vite)</span>
-            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Tailwind CSS</span>
-            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Framer Motion</span>
-            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Fullpage.js</span>
-            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Vercel</span>
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">User Research</span>
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Service Planning</span>
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Data Analysis</span>
+            <span class="px-2 py-1 bg-neutral-100 text-xs text-neutral-600">Collaborative Filtering 학습</span>
           </div>
         </article>
       </div>
@@ -463,7 +453,7 @@
           </p>
         </article>
         <article class="space-y-1.5 border-t border-neutral-100 pt-6">
-          <span class="text-xs font-mono text-neutral-400">기간 확인 필요</span>
+          <span class="text-xs font-mono text-neutral-400">2022.09 — 2024.05</span>
           <h4 class="font-bold">미국 University of Minnesota · Carlson School of Management</h4>
           <p class="text-neutral-600 leading-6">
             경영정보시스템(Management Information Systems)을 공부하며 비즈니스와 IT의 융합,
@@ -471,14 +461,14 @@
           </p>
         </article>
         <article class="space-y-1.5 border-t border-neutral-100 pt-6">
-          <span class="text-xs font-mono text-neutral-400">이전 대학 과정 · 기간 확인 필요</span>
+          <span class="text-xs font-mono text-neutral-400">2016.09 — 2022.05</span>
           <h4 class="font-bold">Angelo State University · International Business</h4>
           <p class="text-neutral-600 leading-6">
             국제경영을 공부한 뒤 비즈니스와 IT를 함께 다루고자 경영정보시스템 분야로 학업 방향을 확장했습니다.
           </p>
         </article>
         <article class="space-y-1.5 border-t border-neutral-100 pt-6">
-          <span class="text-xs font-mono text-neutral-400">졸업 후 교육 · 기간 확인 필요</span>
+          <span class="text-xs font-mono text-neutral-400">2024.06 — 2024.12</span>
           <h4 class="font-bold">AI·데이터 분석 교육 과정</h4>
           <p class="text-neutral-600 leading-6">
             협업 필터링, 자연어 처리, AI 추천 시스템 관련 분석 기법 등을 학습했습니다.
@@ -486,27 +476,20 @@
           </p>
         </article>
         <article class="space-y-1.5 border-t border-neutral-100 pt-6">
-          <span class="text-xs font-mono text-neutral-400">활동 기간 확인 필요</span>
+          <span class="text-xs font-mono text-neutral-400">2022.09 — 2024.05</span>
           <h4 class="font-bold">KSEA · Korean-American Scientists and Engineers Association</h4>
           <p class="text-neutral-600 leading-6">
             행사 및 발표자 관련 활동에 참여하고, 글로벌 기업 관계자들과 AI 산업의 변화와 기술의 미래에 대해 의견을 나눴습니다.
           </p>
         </article>
         <article class="space-y-1.5 border-t border-neutral-100 pt-6">
-          <span class="text-xs font-mono text-neutral-400">활동 기간 확인 필요</span>
+          <span class="text-xs font-mono text-neutral-400">2024.01 — 2024.05</span>
           <h4 class="font-bold">AdWorlds · 마케팅 활동</h4>
           <p class="text-neutral-600 leading-6">
             기업별 마케팅 사례를 정기적으로 분석하고 관련 주제에 대해 의견을 나누며 소비자와 시장을 바라보는 관점을 넓혔습니다.
           </p>
         </article>
       </div>
-    </section>
-
-    <section class="border-t border-neutral-200 pt-8 mt-4">
-      <p class="text-xs text-neutral-400 leading-5">
-        이 페이지는 현재까지 공유된 경력과 프로젝트 정보를 바탕으로 구성한 포트폴리오입니다.
-        '기간 확인 필요'로 표시된 항목은 정확한 시작·종료 월을 확인한 뒤 업데이트하면 됩니다.
-      </p>
     </section>
   </main>
 
@@ -532,7 +515,37 @@
 
     const video = document.getElementById('slideVideo');
     const videoBtn = document.getElementById('videoToggleBtn');
+    const videoPlayIcon = document.getElementById('videoPlayIcon');
     const videoStatusText = document.getElementById('videoStatusText');
+    const videoSeekBar = document.getElementById('videoSeekBar');
+    const videoTimeText = document.getElementById('videoTimeText');
+
+    function formatTime(sec) {
+      if (!sec || isNaN(sec)) return '00:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function syncVideoButton(isPlaying) {
+      if (videoStatusText) videoStatusText.innerText = isPlaying ? '일시정지' : '재생';
+      if (videoPlayIcon) {
+        videoPlayIcon.className = isPlaying
+          ? 'fa-solid fa-pause text-[10px]'
+          : 'fa-solid fa-play text-[10px]';
+      }
+    }
+
+    function toggleVideoPlay() {
+      if (!video) return;
+      if (video.paused) {
+        video.play();
+        syncVideoButton(true);
+      } else {
+        video.pause();
+        syncVideoButton(false);
+      }
+    }
 
     function updateSlide() {
       sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
@@ -540,7 +553,7 @@
 
       if (currentSlide !== 0 && video && !video.paused) {
         video.pause();
-        videoStatusText.innerText = '동영상 재생';
+        syncVideoButton(false);
       }
     }
 
@@ -555,15 +568,31 @@
     });
 
     if (videoBtn && video) {
-      videoBtn.addEventListener('click', () => {
-        if (video.paused) {
-          video.play();
-          videoStatusText.innerText = '일시정지';
-        } else {
-          video.pause();
-          videoStatusText.innerText = '동영상 재생';
+      videoBtn.addEventListener('click', toggleVideoPlay);
+      video.addEventListener('click', toggleVideoPlay);
+
+      video.addEventListener('loadedmetadata', () => {
+        if (videoTimeText) {
+          videoTimeText.innerText = `${formatTime(0)} / ${formatTime(video.duration)}`;
         }
       });
+
+      video.addEventListener('timeupdate', () => {
+        if (!video.duration) return;
+        if (videoSeekBar) {
+          videoSeekBar.value = (video.currentTime / video.duration) * 100;
+        }
+        if (videoTimeText) {
+          videoTimeText.innerText = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
+        }
+      });
+
+      if (videoSeekBar) {
+        videoSeekBar.addEventListener('input', () => {
+          if (!video.duration) return;
+          video.currentTime = (videoSeekBar.value / 100) * video.duration;
+        });
+      }
     }
 
     // 2. 스크롤 네비게이션 동기화
