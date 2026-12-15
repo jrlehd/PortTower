@@ -19,6 +19,7 @@
 /[Oo]bj/
 /[Bb]uild/
 /[Bb]uilds/
+/CTDefense/
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
 *.log
